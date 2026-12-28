@@ -1,0 +1,2 @@
+# Batch A
+Fresh paused Judah, disposable save. E02 tests bilateral membership variables only, not consent or actual confederation. E07 ruler scope and E08 capital scope are experimental. Run event ny_lab_batch.2, .7, .8; save/reload then .12. PASS option must appear. E12 assumes same ruler and capital. Check error.log. E03–06 and E09–11 deferred pending local syntax audit. E01 remains separate. No automatic hooks or changes to existing files.
