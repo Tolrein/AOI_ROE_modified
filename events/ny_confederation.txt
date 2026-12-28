@@ -1,0 +1,108 @@
+﻿namespace = ny_conf
+
+ny_conf.1 = {
+ type = country_event
+ title = ny_conf_title1
+ desc = {
+  random_valid = {
+   triggered_desc = { trigger = { ny_conf_is_active = yes } desc = ny_conf_roster }
+   triggered_desc = { trigger = { NOT = { ny_conf_is_active = yes } exists = c:MAM c:MAM = { has_variable = ny_conf_pending } } desc = ny_conf_pending }
+   triggered_desc = { trigger = { NOT = { ny_conf_is_active = yes } NOT = { exists = c:MAM c:MAM = { has_variable = ny_conf_pending } } } desc = ny_conf_empty }
+  }
+ }
+ picture = welcoming_window_1
+ trigger = { OR = { tag = MAM tag = MAN } }
+ option = {
+  name = ny_conf_invite
+  trigger = { ny_conf_can_invite = yes }
+  set_variable = { name = ny_conf_pending days = 30 }
+  c:MAN = { trigger_event = { id = ny_conf.2 days = 2 } }
+ }
+ option = {
+  name = ny_conf_leave
+  trigger = { ny_conf_is_active = yes }
+  trigger_event = { id = ny_conf.6 }
+ }
+ option = {
+  name = ny_conf_close
+ }
+}
+
+ny_conf.2 = {
+ type = country_event
+ title = ny_conf_title2
+ desc = ny_conf_proposal
+ picture = welcoming_window_1
+ trigger = { tag = MAN exists = c:MAM c:MAM = { has_variable = ny_conf_pending } NOT = { ny_conf_is_active = yes } }
+ option = {
+  name = ny_conf_accept
+  trigger = { ny_conf_can_negotiate = yes }
+  ai_chance = { factor = 50 modifier = { factor = 4 alliance_with = c:MAM } }
+  c:MAM = { remove_variable = ny_conf_pending set_variable = { name = ny_conf_recess days = 90 } set_variable = { name = ny_conf_compact value = 1 } trigger_event = { id = ny_conf.3 } }
+ }
+ option = {
+  name = ny_conf_refuse
+  ai_chance = { factor = 35 }
+  c:MAM = { remove_variable = ny_conf_pending set_variable = { name = ny_conf_recess days = 90 } trigger_event = { id = ny_conf.4 } }
+ }
+}
+
+ny_conf.3 = {
+ type = country_event
+ title = ny_conf_title3
+ desc = ny_conf_reply3
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_conf_review
+  trigger = { is_ai = no }
+  trigger_event = { id = ny_conf.1 }
+ }
+ option = {
+  name = ny_conf_close
+ }
+}
+
+ny_conf.4 = {
+ type = country_event
+ title = ny_conf_title4
+ desc = ny_conf_reply4
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_conf_review
+  trigger = { is_ai = no }
+  trigger_event = { id = ny_conf.1 }
+ }
+ option = {
+  name = ny_conf_close
+ }
+}
+
+ny_conf.6 = {
+ type = country_event
+ title = ny_conf_title6
+ desc = ny_conf_withdrawdesc
+ picture = welcoming_window_1
+ trigger = { ny_conf_is_active = yes }
+ option = {
+  name = ny_conf_confirm
+  c:MAM = { remove_variable = ny_conf_compact set_variable = { name = ny_conf_recess days = 90 } }
+  if = { limit = { tag = MAM } c:MAN = { trigger_event = { id = ny_conf.7 } } } else = { c:MAM = { trigger_event = { id = ny_conf.7 } } } trigger_event = { id = ny_conf.1 }
+ }
+ option = {
+  name = ny_conf_stay
+  trigger_event = { id = ny_conf.1 }
+ }
+}
+
+ny_conf.7 = {
+ type = country_event
+ title = ny_conf_title7
+ desc = ny_conf_dissolved
+ picture = welcoming_window_1
+ trigger = { OR = { tag = MAM tag = MAN } }
+ option = {
+  name = ny_conf_close
+ }
+}

@@ -1,0 +1,14 @@
+﻿ny_conf_can_negotiate = {
+ exists = c:MAM exists = c:MAN c:MAM = { is_subject = no NOT = { war_with = c:MAN } } c:MAN = { is_subject = no }
+}
+ny_conf_is_active = {
+ exists = c:MAM exists = c:MAN
+ c:MAM = { has_variable = ny_conf_compact }
+}
+ny_conf_can_invite = {
+ tag = MAM
+ ny_conf_can_negotiate = yes
+ NOT = { has_variable = ny_conf_compact }
+ NOT = { has_variable = ny_conf_pending }
+ NOT = { has_variable = ny_conf_recess }
+}
