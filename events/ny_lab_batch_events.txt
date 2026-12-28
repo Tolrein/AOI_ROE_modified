@@ -1,0 +1,41 @@
+﻿namespace = ny_lab_batch
+ny_lab_batch.2 = {
+ type = country_event
+ title = ny_lab_batch.2.t
+ desc = ny_lab_batch.2.d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ immediate = { c:MAN = { set_variable = { name = ny_lab_member value = 1 } } set_variable = { name = ny_lab_member value = 1 } }
+ option = { name = ny_lab_batch.pass trigger = { var:ny_lab_member = 1 c:MAN = { var:ny_lab_member = 1 } } }
+ option = { name = ny_lab_batch.close }
+}
+ny_lab_batch.7 = {
+ type = country_event
+ title = ny_lab_batch.7.t
+ desc = ny_lab_batch.7.d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ immediate = { ruler = { set_variable = { name = ny_lab_character value = 42 } } }
+ option = { name = ny_lab_batch.pass trigger = { ruler = { var:ny_lab_character = 42 } } }
+ option = { name = ny_lab_batch.close }
+}
+ny_lab_batch.8 = {
+ type = country_event
+ title = ny_lab_batch.8.t
+ desc = ny_lab_batch.8.d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ immediate = { capital_scope = { set_variable = { name = ny_lab_territory value = 42 } } }
+ option = { name = ny_lab_batch.pass trigger = { capital_scope = { var:ny_lab_territory = 42 } } }
+ option = { name = ny_lab_batch.close }
+}
+ny_lab_batch.12 = {
+ type = country_event
+ title = ny_lab_batch.12.t
+ desc = ny_lab_batch.12.d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ 
+ option = { name = ny_lab_batch.pass trigger = { var:ny_lab_member = 1 c:MAN = { var:ny_lab_member = 1 } ruler = { var:ny_lab_character = 42 } capital_scope = { var:ny_lab_territory = 42 } } }
+ option = { name = ny_lab_batch.close }
+}
