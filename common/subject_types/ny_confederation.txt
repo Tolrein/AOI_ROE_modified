@@ -1,0 +1,22 @@
+# Experimental definition. Script-only until lifecycle and eligibility are tested.
+ny_tribal_confederate = {
+ subject_pays = subject_pays_vassal
+ joins_overlord_in_war = yes
+ protected_when_attacked = yes
+ has_overlords_ruler = no
+ can_be_integrated = no
+ costs_diplomatic_slot = no
+ subject_can_cancel = yes
+ has_limited_diplomacy = yes
+ subject_modifier = {
+  global_monthly_civilization = 0.01
+  army_maintenance_cost = -0.1
+ }
+ allow = { always = no }
+ diplo_chance = {
+  base = { offset = -100 }
+  current_strength = { scale = 0.5 }
+  potential_strength = { scale = 0.5 }
+  border_distance = { scale = 3 }
+ }
+}
