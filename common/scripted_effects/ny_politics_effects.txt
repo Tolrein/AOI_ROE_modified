@@ -1,0 +1,111 @@
+ny_initialize_politics = {
+ ny_initialize_country = yes
+ if = {
+  limit = { tag = MAM has_variable = ny_schema_version NOT = { has_variable = ny_politics_version } }
+  set_variable = { name = ny_levites_influence value = 45 }
+  set_variable = { name = ny_levites_loyalty value = 60 }
+  set_variable = { name = ny_levites_policy value = 1 }
+  set_variable = { name = ny_priests_influence value = 55 }
+  set_variable = { name = ny_priests_loyalty value = 65 }
+  set_variable = { name = ny_priests_policy value = 2 }
+  set_variable = { name = ny_elders_influence value = 70 }
+  set_variable = { name = ny_elders_loyalty value = 55 }
+  set_variable = { name = ny_elders_policy value = 0 }
+  set_variable = { name = ny_officials_influence value = 50 }
+  set_variable = { name = ny_officials_loyalty value = 75 }
+  set_variable = { name = ny_officials_policy value = 1 }
+  set_variable = { name = ny_warriors_influence value = 55 }
+  set_variable = { name = ny_warriors_loyalty value = 65 }
+  set_variable = { name = ny_warriors_policy value = 1 }
+  set_variable = { name = ny_prophets_influence value = 20 }
+  set_variable = { name = ny_prophets_loyalty value = 50 }
+  set_variable = { name = ny_prophets_policy value = 2 }
+  set_variable = { name = ny_scribes_influence value = 15 }
+  set_variable = { name = ny_scribes_loyalty value = 60 }
+  set_variable = { name = ny_scribes_policy value = 1 }
+  set_variable = { name = ny_landholders_influence value = 65 }
+  set_variable = { name = ny_landholders_loyalty value = 55 }
+  set_variable = { name = ny_landholders_policy value = 0 }
+  set_variable = { name = ny_merchants_influence value = 35 }
+  set_variable = { name = ny_merchants_loyalty value = 60 }
+  set_variable = { name = ny_merchants_policy value = 0 }
+  set_variable = { name = ny_politics_version value = 1 }
+ }
+}
+ny_politics_step = {
+ if = {
+  limit = { tag = MAM has_variable = ny_politics_version }
+  if = {
+   limit = { var:ny_levites_policy = var:ny_royal_religious_policy var:ny_levites_loyalty < 100 }
+   change_variable = { name = ny_levites_loyalty add = 1 }
+  }
+  else_if = {
+   limit = { NOT = { var:ny_levites_policy = var:ny_royal_religious_policy } var:ny_levites_loyalty > 0 }
+   change_variable = { name = ny_levites_loyalty add = -1 }
+  }
+  if = {
+   limit = { var:ny_priests_policy = var:ny_royal_religious_policy var:ny_priests_loyalty < 100 }
+   change_variable = { name = ny_priests_loyalty add = 1 }
+  }
+  else_if = {
+   limit = { NOT = { var:ny_priests_policy = var:ny_royal_religious_policy } var:ny_priests_loyalty > 0 }
+   change_variable = { name = ny_priests_loyalty add = -1 }
+  }
+  if = {
+   limit = { var:ny_elders_policy = var:ny_royal_religious_policy var:ny_elders_loyalty < 100 }
+   change_variable = { name = ny_elders_loyalty add = 1 }
+  }
+  else_if = {
+   limit = { NOT = { var:ny_elders_policy = var:ny_royal_religious_policy } var:ny_elders_loyalty > 0 }
+   change_variable = { name = ny_elders_loyalty add = -1 }
+  }
+  if = {
+   limit = { var:ny_officials_policy = var:ny_royal_religious_policy var:ny_officials_loyalty < 100 }
+   change_variable = { name = ny_officials_loyalty add = 1 }
+  }
+  else_if = {
+   limit = { NOT = { var:ny_officials_policy = var:ny_royal_religious_policy } var:ny_officials_loyalty > 0 }
+   change_variable = { name = ny_officials_loyalty add = -1 }
+  }
+  if = {
+   limit = { var:ny_warriors_policy = var:ny_royal_religious_policy var:ny_warriors_loyalty < 100 }
+   change_variable = { name = ny_warriors_loyalty add = 1 }
+  }
+  else_if = {
+   limit = { NOT = { var:ny_warriors_policy = var:ny_royal_religious_policy } var:ny_warriors_loyalty > 0 }
+   change_variable = { name = ny_warriors_loyalty add = -1 }
+  }
+  if = {
+   limit = { var:ny_prophets_policy = var:ny_royal_religious_policy var:ny_prophets_loyalty < 100 }
+   change_variable = { name = ny_prophets_loyalty add = 1 }
+  }
+  else_if = {
+   limit = { NOT = { var:ny_prophets_policy = var:ny_royal_religious_policy } var:ny_prophets_loyalty > 0 }
+   change_variable = { name = ny_prophets_loyalty add = -1 }
+  }
+  if = {
+   limit = { var:ny_scribes_policy = var:ny_royal_religious_policy var:ny_scribes_loyalty < 100 }
+   change_variable = { name = ny_scribes_loyalty add = 1 }
+  }
+  else_if = {
+   limit = { NOT = { var:ny_scribes_policy = var:ny_royal_religious_policy } var:ny_scribes_loyalty > 0 }
+   change_variable = { name = ny_scribes_loyalty add = -1 }
+  }
+  if = {
+   limit = { var:ny_landholders_policy = var:ny_royal_religious_policy var:ny_landholders_loyalty < 100 }
+   change_variable = { name = ny_landholders_loyalty add = 1 }
+  }
+  else_if = {
+   limit = { NOT = { var:ny_landholders_policy = var:ny_royal_religious_policy } var:ny_landholders_loyalty > 0 }
+   change_variable = { name = ny_landholders_loyalty add = -1 }
+  }
+  if = {
+   limit = { var:ny_merchants_policy = var:ny_royal_religious_policy var:ny_merchants_loyalty < 100 }
+   change_variable = { name = ny_merchants_loyalty add = 1 }
+  }
+  else_if = {
+   limit = { NOT = { var:ny_merchants_policy = var:ny_royal_religious_policy } var:ny_merchants_loyalty > 0 }
+   change_variable = { name = ny_merchants_loyalty add = -1 }
+  }
+ }
+}
