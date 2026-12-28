@@ -1,0 +1,11 @@
+﻿l_english:
+ ny_test.1.t:0 "NY Core: initialization"
+ ny_test.1.desc:0 "On a fresh Judah campaign, PASS appears only if the selected initial variables match."
+ ny_test.1.a:0 "PASS: initial values match"
+ ny_test.2.t:0 "NY Core: one simulation step"
+ ny_test.2.desc:0 "After exactly one step, PASS checks theology 59/26 and priest/elder loyalty 66/54."
+ ny_test.2.a:0 "PASS: step values match"
+ ny_test.3.t:0 "NY Core: persistence"
+ ny_test.3.desc:0 "After one step and save/reload, initialization must preserve the changed values."
+ ny_test.3.a:0 "PASS: changed values preserved"
+ ny_test.close:0 "Close / record result"
