@@ -1,0 +1,40 @@
+namespace = ny_test
+ny_test.1 = {
+ type = country_event
+ title = ny_test.1.t
+ desc = ny_test.1.desc
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ immediate = { ny_initialize_politics = yes }
+ option = {
+  name = ny_test.1.a
+  trigger = { has_variable = ny_schema_version has_variable = ny_politics_version var:ny_polytheism = 60 var:ny_priests_loyalty = 65 }
+ }
+ option = { name = ny_test.close }
+}
+ny_test.2 = {
+ type = country_event
+ title = ny_test.2.t
+ desc = ny_test.2.desc
+ picture = welcoming_window_1
+ trigger = { tag = MAM has_variable = ny_politics_version }
+ immediate = { ny_religion_step = yes ny_politics_step = yes }
+ option = {
+  name = ny_test.2.a
+  trigger = { var:ny_polytheism = 59 var:ny_henotheism = 26 var:ny_priests_loyalty = 66 var:ny_elders_loyalty = 54 }
+ }
+ option = { name = ny_test.close }
+}
+ny_test.3 = {
+ type = country_event
+ title = ny_test.3.t
+ desc = ny_test.3.desc
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ immediate = { ny_initialize_politics = yes }
+ option = {
+  name = ny_test.3.a
+  trigger = { var:ny_polytheism = 59 var:ny_henotheism = 26 var:ny_priests_loyalty = 66 var:ny_elders_loyalty = 54 }
+ }
+ option = { name = ny_test.close }
+}
