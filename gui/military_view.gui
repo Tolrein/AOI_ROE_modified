@@ -52,6 +52,8 @@ template military_bonus
 
 base_window = {
 	name = "military_view"
+
+
 	gfxtype = windowgfx
 	using = FadeStates
 	parentanchor = top|left
@@ -1909,4 +1911,14 @@ base_window = {
 			}
 		}
 	}
+ button = {
+  name = "ny_lab_counter_button"
+  position = { 12 48 }
+  tooltip = "ny_lab_panel_tip"
+  size = { 150 30 }
+  datacontext = "[GetScriptedGui('ny_lab_panel')]"
+  visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]"
+  text = "[GuiScope.SetRoot( Player.MakeScope ).ScriptValue('ny_lab_counter')|0]"
+  onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Player.MakeScope ).End )]"
+ }
 }

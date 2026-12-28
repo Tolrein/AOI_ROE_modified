@@ -1,0 +1,1 @@
+﻿ny_lab_panel = { scope = country is_shown = { tag = MAM has_variable = ny_lab_panel } is_valid = { has_variable = ny_lab_panel } effect = { change_variable = { name = ny_lab_clicks add = 1 } trigger_event = { id = ny_lab.106 } } }

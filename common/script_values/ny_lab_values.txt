@@ -1,0 +1,1 @@
+﻿ny_lab_counter = { value = var:ny_lab_clicks }

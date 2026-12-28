@@ -1,0 +1,21 @@
+﻿ny_lab_tribal = {
+	oratory_ideas = 1
+	civic_ideas = 1
+	military_ideas = 1
+	type = tribal
+
+
+
+	bonus = {
+		global_tribesmen_output = 0.2
+		global_pop_promotion_speed_modifier = 0.25
+	}
+	base = {
+		country_civilization_value = 10
+		levy_size_multiplier = 0.1
+	}
+
+	election_delay = 0
+
+	color = hsv { 0.731 0.641 0.783 }
+}

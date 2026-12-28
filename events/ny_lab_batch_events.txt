@@ -1,41 +1,83 @@
 ﻿namespace = ny_lab_batch
-ny_lab_batch.2 = {
- type = country_event
- title = ny_lab_batch.2.t
- desc = ny_lab_batch.2.d
- picture = welcoming_window_1
- trigger = { tag = MAM }
- immediate = { c:MAN = { set_variable = { name = ny_lab_member value = 1 } } set_variable = { name = ny_lab_member value = 1 } }
- option = { name = ny_lab_batch.pass trigger = { var:ny_lab_member = 1 c:MAN = { var:ny_lab_member = 1 } } }
- option = { name = ny_lab_batch.close }
-}
 ny_lab_batch.7 = {
  type = country_event
- title = ny_lab_batch.7.t
- desc = ny_lab_batch.7.d
+ title = ny_lab_legacy_7
+ desc = ny_lab_legacy_d7
  picture = welcoming_window_1
  trigger = { tag = MAM }
- immediate = { ruler = { set_variable = { name = ny_lab_character value = 42 } } }
- option = { name = ny_lab_batch.pass trigger = { ruler = { var:ny_lab_character = 42 } } }
- option = { name = ny_lab_batch.close }
+ option = {
+  name = ny_lab_choice_108
+  current_ruler = { set_variable = { name = ny_lab_character value = 42 } } if = { limit = { current_ruler = { var:ny_lab_character = 42 } } set_variable = { name = ny_lab_r7 value = 1 } } else = { set_variable = { name = ny_lab_r7 value = -1 } } trigger_event = { id = ny_lab.67 }
+ }
+ option = {
+  name = ny_lab_choice_109
+  trigger_event = { id = ny_lab.1 }
+ }
 }
 ny_lab_batch.8 = {
  type = country_event
- title = ny_lab_batch.8.t
- desc = ny_lab_batch.8.d
+ title = ny_lab_legacy_8
+ desc = ny_lab_legacy_d8
  picture = welcoming_window_1
  trigger = { tag = MAM }
- immediate = { capital_scope = { set_variable = { name = ny_lab_territory value = 42 } } }
- option = { name = ny_lab_batch.pass trigger = { capital_scope = { var:ny_lab_territory = 42 } } }
- option = { name = ny_lab_batch.close }
+ option = {
+  name = ny_lab_choice_112
+  capital_scope = { set_variable = { name = ny_lab_territory value = 42 } } if = { limit = { capital_scope = { var:ny_lab_territory = 42 } } set_variable = { name = ny_lab_r8 value = 1 } } else = { set_variable = { name = ny_lab_r8 value = -1 } } trigger_event = { id = ny_lab.68 }
+ }
+ option = {
+  name = ny_lab_choice_113
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+ny_lab_batch.2 = {
+ type = country_event
+ title = ny_lab_legacy_2
+ desc = ny_lab_legacy_d2
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_116
+  trigger = { is_subject = no c:MAN = { is_subject = no } NOT = { has_variable = ny_lab_member } }
+  set_variable = { name = ny_lab_invite value = 1 } trigger_event = { id = ny_lab.102 }
+ }
+ option = {
+  name = ny_lab_choice_117
+  trigger = { has_variable = ny_lab_invite is_subject = no c:MAN = { is_subject = no } }
+  set_variable = { name = ny_lab_member value = 1 } c:MAN = { set_variable = { name = ny_lab_member value = 1 } } remove_variable = ny_lab_invite if = { limit = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } } set_variable = { name = ny_lab_r2 value = 1 } } else = { set_variable = { name = ny_lab_r2 value = -1 } } trigger_event = { id = ny_lab.62 }
+ }
+ option = {
+  name = ny_lab_choice_118
+  trigger = { has_variable = ny_lab_invite }
+  remove_variable = ny_lab_invite if = { limit = { NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } set_variable = { name = ny_lab_r2 value = 1 } } else = { set_variable = { name = ny_lab_r2 value = -1 } } trigger_event = { id = ny_lab.62 }
+ }
+ option = {
+  name = ny_lab_choice_119
+  trigger = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } }
+  remove_variable = ny_lab_member c:MAN = { remove_variable = ny_lab_member } if = { limit = { NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } set_variable = { name = ny_lab_r2 value = 1 } } else = { set_variable = { name = ny_lab_r2 value = -1 } } trigger_event = { id = ny_lab.62 }
+ }
+ option = {
+  name = ny_lab_choice_120
+  trigger_event = { id = ny_lab.1 }
+ }
 }
 ny_lab_batch.12 = {
  type = country_event
- title = ny_lab_batch.12.t
- desc = ny_lab_batch.12.d
+ title = ny_lab_legacy_12
+ desc = ny_lab_legacy_d12
  picture = welcoming_window_1
  trigger = { tag = MAM }
- 
- option = { name = ny_lab_batch.pass trigger = { var:ny_lab_member = 1 c:MAN = { var:ny_lab_member = 1 } ruler = { var:ny_lab_character = 42 } capital_scope = { var:ny_lab_territory = 42 } } }
- option = { name = ny_lab_batch.close }
+ option = {
+  name = ny_lab_choice_146
+  trigger = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } current_ruler = { var:ny_lab_character = 42 } capital_scope = { var:ny_lab_territory = 42 } }
+  set_variable = { name = ny_lab_armed value = 1 } set_variable = { name = ny_lab_panel value = 1 }
+ }
+ option = {
+  name = ny_lab_choice_147
+  trigger = { has_variable = ny_lab_armed }
+   if = { limit = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } current_ruler = { var:ny_lab_character = 42 } capital_scope = { var:ny_lab_territory = 42 } has_variable = ny_lab_armed } set_variable = { name = ny_lab_r12 value = 1 } } else = { set_variable = { name = ny_lab_r12 value = -1 } } trigger_event = { id = ny_lab.72 }
+ }
+ option = {
+  name = ny_lab_choice_148
+  trigger_event = { id = ny_lab.1 }
+ }
 }

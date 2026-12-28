@@ -1,14 +1,22 @@
 ﻿namespace = ny_lab_alliance
 ny_lab_alliance.1 = {
  type = country_event
- title = ny_lab_alliance.1.t
- desc = ny_lab_alliance.1.desc
+ title = ny_lab_legacy_1
+ desc = ny_lab_legacy_d1
  picture = welcoming_window_1
  trigger = { tag = MAM }
  option = {
-  name = ny_lab_alliance.1.a
-  trigger = { tag = MAM }
-  add_alliance = c:MAN
+  name = ny_lab_choice_103
+  trigger = { is_subject = no c:MAN = { is_subject = no } NOT = { alliance_with = c:MAN } }
+  add_alliance = c:MAN if = { limit = { alliance_with = c:MAN } set_variable = { name = ny_lab_treaty value = 1 } } if = { limit = { alliance_with = c:MAN } set_variable = { name = ny_lab_r1 value = 1 } } else = { set_variable = { name = ny_lab_r1 value = -1 } } trigger_event = { id = ny_lab.61 }
  }
- option = { name = ny_lab_alliance.1.b }
+ option = {
+  name = ny_lab_choice_104
+  trigger = { has_variable = ny_lab_treaty alliance_with = c:MAN }
+  break_alliance = c:MAN remove_variable = ny_lab_treaty if = { limit = { NOT = { alliance_with = c:MAN } } set_variable = { name = ny_lab_r1 value = 1 } } else = { set_variable = { name = ny_lab_r1 value = -1 } } trigger_event = { id = ny_lab.61 }
+ }
+ option = {
+  name = ny_lab_choice_105
+  trigger_event = { id = ny_lab.1 }
+ }
 }

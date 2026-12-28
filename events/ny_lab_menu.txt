@@ -1,0 +1,888 @@
+﻿namespace = ny_lab
+ny_lab.1 = {
+ type = country_event
+ title = ny_lab_screen_1
+ desc = ny_lab_screen_1_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_1
+  trigger_event = { id = ny_lab.20 }
+ }
+ option = {
+  name = ny_lab_choice_2
+  trigger_event = { id = ny_lab.21 }
+ }
+ option = {
+  name = ny_lab_choice_3
+  trigger_event = { id = ny_lab.22 }
+ }
+ option = {
+  name = ny_lab_choice_4
+  trigger_event = { id = ny_lab.30 }
+ }
+ option = {
+  name = ny_lab_choice_5
+  trigger_event = { id = ny_lab.31 }
+ }
+ option = {
+  name = ny_lab_choice_6
+
+ }
+}
+
+ny_lab.20 = {
+ type = country_event
+ title = ny_lab_screen_20
+ desc = ny_lab_screen_20_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_7
+  trigger_event = { id = ny_lab.101 }
+ }
+ option = {
+  name = ny_lab_choice_8
+  trigger_event = { id = ny_lab.102 }
+ }
+ option = {
+  name = ny_lab_choice_9
+  trigger_event = { id = ny_lab.105 }
+ }
+ option = {
+  name = ny_lab_choice_10
+  trigger_event = { id = ny_lab.110 }
+ }
+ option = {
+  name = ny_lab_choice_11
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.21 = {
+ type = country_event
+ title = ny_lab_screen_21
+ desc = ny_lab_screen_21_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_12
+  trigger_event = { id = ny_lab.103 }
+ }
+ option = {
+  name = ny_lab_choice_13
+  trigger_event = { id = ny_lab.104 }
+ }
+ option = {
+  name = ny_lab_choice_14
+  trigger_event = { id = ny_lab.111 }
+ }
+ option = {
+  name = ny_lab_choice_15
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.22 = {
+ type = country_event
+ title = ny_lab_screen_22
+ desc = ny_lab_screen_22_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_16
+  trigger_event = { id = ny_lab.106 }
+ }
+ option = {
+  name = ny_lab_choice_17
+  trigger_event = { id = ny_lab.107 }
+ }
+ option = {
+  name = ny_lab_choice_18
+  trigger_event = { id = ny_lab.108 }
+ }
+ option = {
+  name = ny_lab_choice_19
+  trigger_event = { id = ny_lab.109 }
+ }
+ option = {
+  name = ny_lab_choice_20
+  trigger_event = { id = ny_lab.112 }
+ }
+ option = {
+  name = ny_lab_choice_21
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.61 = {
+ type = country_event
+ title = ny_lab_screen_61
+ desc = ny_lab_screen_61_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_22
+  trigger = { var:ny_lab_r1 = 1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_23
+  trigger = { var:ny_lab_r1 = -1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_24
+  trigger_event = { id = ny_lab.101 }
+ }
+}
+
+ny_lab.62 = {
+ type = country_event
+ title = ny_lab_screen_62
+ desc = ny_lab_screen_62_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_25
+  trigger = { var:ny_lab_r2 = 1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_26
+  trigger = { var:ny_lab_r2 = -1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_27
+  trigger_event = { id = ny_lab.102 }
+ }
+}
+
+ny_lab.63 = {
+ type = country_event
+ title = ny_lab_screen_63
+ desc = ny_lab_screen_63_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_28
+  trigger = { var:ny_lab_r3 = 1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_29
+  trigger = { var:ny_lab_r3 = -1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_30
+  trigger_event = { id = ny_lab.103 }
+ }
+}
+
+ny_lab.64 = {
+ type = country_event
+ title = ny_lab_screen_64
+ desc = ny_lab_screen_64_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_31
+  trigger = { var:ny_lab_r4 = 1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_32
+  trigger = { var:ny_lab_r4 = -1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_33
+  trigger_event = { id = ny_lab.104 }
+ }
+}
+
+ny_lab.65 = {
+ type = country_event
+ title = ny_lab_screen_65
+ desc = ny_lab_screen_65_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_34
+  trigger = { var:ny_lab_r5 = 1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_35
+  trigger = { var:ny_lab_r5 = -1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_36
+  trigger_event = { id = ny_lab.105 }
+ }
+}
+
+ny_lab.66 = {
+ type = country_event
+ title = ny_lab_screen_66
+ desc = ny_lab_screen_66_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_37
+  trigger = { var:ny_lab_r6 = 1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_38
+  trigger = { var:ny_lab_r6 = -1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_39
+  trigger_event = { id = ny_lab.106 }
+ }
+}
+
+ny_lab.67 = {
+ type = country_event
+ title = ny_lab_screen_67
+ desc = ny_lab_screen_67_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_40
+  trigger = { var:ny_lab_r7 = 1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_41
+  trigger = { var:ny_lab_r7 = -1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_42
+  trigger_event = { id = ny_lab.107 }
+ }
+}
+
+ny_lab.68 = {
+ type = country_event
+ title = ny_lab_screen_68
+ desc = ny_lab_screen_68_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_43
+  trigger = { var:ny_lab_r8 = 1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_44
+  trigger = { var:ny_lab_r8 = -1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_45
+  trigger_event = { id = ny_lab.108 }
+ }
+}
+
+ny_lab.69 = {
+ type = country_event
+ title = ny_lab_screen_69
+ desc = ny_lab_screen_69_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_46
+  trigger = { var:ny_lab_r9 = 1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_47
+  trigger = { var:ny_lab_r9 = -1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_48
+  trigger_event = { id = ny_lab.109 }
+ }
+}
+
+ny_lab.70 = {
+ type = country_event
+ title = ny_lab_screen_70
+ desc = ny_lab_screen_70_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_49
+  trigger = { var:ny_lab_r10 = 1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_50
+  trigger = { var:ny_lab_r10 = -1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_51
+  trigger_event = { id = ny_lab.110 }
+ }
+}
+
+ny_lab.71 = {
+ type = country_event
+ title = ny_lab_screen_71
+ desc = ny_lab_screen_71_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_52
+  trigger = { var:ny_lab_r11 = 1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_53
+  trigger = { var:ny_lab_r11 = -1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_54
+  trigger_event = { id = ny_lab.111 }
+ }
+}
+
+ny_lab.72 = {
+ type = country_event
+ title = ny_lab_screen_72
+ desc = ny_lab_screen_72_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_55
+  trigger = { var:ny_lab_r12 = 1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_56
+  trigger = { var:ny_lab_r12 = -1 }
+  trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_57
+  trigger_event = { id = ny_lab.112 }
+ }
+}
+
+ny_lab.30 = {
+ type = country_event
+ title = ny_lab_screen_30
+ desc = ny_lab_screen_30_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_58
+  trigger_event = { id = ny_lab.40 }
+ }
+ option = {
+  name = ny_lab_choice_59
+  trigger_event = { id = ny_lab.41 }
+ }
+ option = {
+  name = ny_lab_choice_60
+  trigger_event = { id = ny_lab.42 }
+ }
+ option = {
+  name = ny_lab_choice_61
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.40 = {
+ type = country_event
+ title = ny_lab_screen_40
+ desc = ny_lab_screen_40_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_62
+  trigger = { var:ny_lab_r1 = 1 }
+  trigger_event = { id = ny_lab.101 }
+ }
+ option = {
+  name = ny_lab_choice_63
+  trigger = { var:ny_lab_r1 = -1 }
+  trigger_event = { id = ny_lab.101 }
+ }
+ option = {
+  name = ny_lab_choice_64
+  trigger = { NOT = { has_variable = ny_lab_r1 } }
+  trigger_event = { id = ny_lab.101 }
+ }
+ option = {
+  name = ny_lab_choice_65
+  trigger = { var:ny_lab_r2 = 1 }
+  trigger_event = { id = ny_lab.102 }
+ }
+ option = {
+  name = ny_lab_choice_66
+  trigger = { var:ny_lab_r2 = -1 }
+  trigger_event = { id = ny_lab.102 }
+ }
+ option = {
+  name = ny_lab_choice_67
+  trigger = { NOT = { has_variable = ny_lab_r2 } }
+  trigger_event = { id = ny_lab.102 }
+ }
+ option = {
+  name = ny_lab_choice_68
+  trigger = { var:ny_lab_r5 = 1 }
+  trigger_event = { id = ny_lab.105 }
+ }
+ option = {
+  name = ny_lab_choice_69
+  trigger = { var:ny_lab_r5 = -1 }
+  trigger_event = { id = ny_lab.105 }
+ }
+ option = {
+  name = ny_lab_choice_70
+  trigger = { NOT = { has_variable = ny_lab_r5 } }
+  trigger_event = { id = ny_lab.105 }
+ }
+ option = {
+  name = ny_lab_choice_71
+  trigger = { var:ny_lab_r10 = 1 }
+  trigger_event = { id = ny_lab.110 }
+ }
+ option = {
+  name = ny_lab_choice_72
+  trigger = { var:ny_lab_r10 = -1 }
+  trigger_event = { id = ny_lab.110 }
+ }
+ option = {
+  name = ny_lab_choice_73
+  trigger = { NOT = { has_variable = ny_lab_r10 } }
+  trigger_event = { id = ny_lab.110 }
+ }
+ option = {
+  name = ny_lab_choice_74
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.41 = {
+ type = country_event
+ title = ny_lab_screen_41
+ desc = ny_lab_screen_41_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_75
+  trigger = { var:ny_lab_r3 = 1 }
+  trigger_event = { id = ny_lab.103 }
+ }
+ option = {
+  name = ny_lab_choice_76
+  trigger = { var:ny_lab_r3 = -1 }
+  trigger_event = { id = ny_lab.103 }
+ }
+ option = {
+  name = ny_lab_choice_77
+  trigger = { NOT = { has_variable = ny_lab_r3 } }
+  trigger_event = { id = ny_lab.103 }
+ }
+ option = {
+  name = ny_lab_choice_78
+  trigger = { var:ny_lab_r4 = 1 }
+  trigger_event = { id = ny_lab.104 }
+ }
+ option = {
+  name = ny_lab_choice_79
+  trigger = { var:ny_lab_r4 = -1 }
+  trigger_event = { id = ny_lab.104 }
+ }
+ option = {
+  name = ny_lab_choice_80
+  trigger = { NOT = { has_variable = ny_lab_r4 } }
+  trigger_event = { id = ny_lab.104 }
+ }
+ option = {
+  name = ny_lab_choice_81
+  trigger = { var:ny_lab_r11 = 1 }
+  trigger_event = { id = ny_lab.111 }
+ }
+ option = {
+  name = ny_lab_choice_82
+  trigger = { var:ny_lab_r11 = -1 }
+  trigger_event = { id = ny_lab.111 }
+ }
+ option = {
+  name = ny_lab_choice_83
+  trigger = { NOT = { has_variable = ny_lab_r11 } }
+  trigger_event = { id = ny_lab.111 }
+ }
+ option = {
+  name = ny_lab_choice_84
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.42 = {
+ type = country_event
+ title = ny_lab_screen_42
+ desc = ny_lab_screen_42_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_85
+  trigger = { var:ny_lab_r6 = 1 }
+  trigger_event = { id = ny_lab.106 }
+ }
+ option = {
+  name = ny_lab_choice_86
+  trigger = { var:ny_lab_r6 = -1 }
+  trigger_event = { id = ny_lab.106 }
+ }
+ option = {
+  name = ny_lab_choice_87
+  trigger = { NOT = { has_variable = ny_lab_r6 } }
+  trigger_event = { id = ny_lab.106 }
+ }
+ option = {
+  name = ny_lab_choice_88
+  trigger = { var:ny_lab_r7 = 1 }
+  trigger_event = { id = ny_lab.107 }
+ }
+ option = {
+  name = ny_lab_choice_89
+  trigger = { var:ny_lab_r7 = -1 }
+  trigger_event = { id = ny_lab.107 }
+ }
+ option = {
+  name = ny_lab_choice_90
+  trigger = { NOT = { has_variable = ny_lab_r7 } }
+  trigger_event = { id = ny_lab.107 }
+ }
+ option = {
+  name = ny_lab_choice_91
+  trigger = { var:ny_lab_r8 = 1 }
+  trigger_event = { id = ny_lab.108 }
+ }
+ option = {
+  name = ny_lab_choice_92
+  trigger = { var:ny_lab_r8 = -1 }
+  trigger_event = { id = ny_lab.108 }
+ }
+ option = {
+  name = ny_lab_choice_93
+  trigger = { NOT = { has_variable = ny_lab_r8 } }
+  trigger_event = { id = ny_lab.108 }
+ }
+ option = {
+  name = ny_lab_choice_94
+  trigger = { var:ny_lab_r9 = 1 }
+  trigger_event = { id = ny_lab.109 }
+ }
+ option = {
+  name = ny_lab_choice_95
+  trigger = { var:ny_lab_r9 = -1 }
+  trigger_event = { id = ny_lab.109 }
+ }
+ option = {
+  name = ny_lab_choice_96
+  trigger = { NOT = { has_variable = ny_lab_r9 } }
+  trigger_event = { id = ny_lab.109 }
+ }
+ option = {
+  name = ny_lab_choice_97
+  trigger = { var:ny_lab_r12 = 1 }
+  trigger_event = { id = ny_lab.112 }
+ }
+ option = {
+  name = ny_lab_choice_98
+  trigger = { var:ny_lab_r12 = -1 }
+  trigger_event = { id = ny_lab.112 }
+ }
+ option = {
+  name = ny_lab_choice_99
+  trigger = { NOT = { has_variable = ny_lab_r12 } }
+  trigger_event = { id = ny_lab.112 }
+ }
+ option = {
+  name = ny_lab_choice_100
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.101 = {
+ type = country_event
+ title = ny_lab_screen_101
+ desc = ny_lab_screen_101_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_101
+  trigger_event = { id = ny_lab_alliance.1 }
+ }
+ option = {
+  name = ny_lab_choice_102
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.107 = {
+ type = country_event
+ title = ny_lab_screen_107
+ desc = ny_lab_screen_107_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_106
+  trigger_event = { id = ny_lab_batch.7 }
+ }
+ option = {
+  name = ny_lab_choice_107
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.108 = {
+ type = country_event
+ title = ny_lab_screen_108
+ desc = ny_lab_screen_108_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_110
+  trigger_event = { id = ny_lab_batch.8 }
+ }
+ option = {
+  name = ny_lab_choice_111
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.102 = {
+ type = country_event
+ title = ny_lab_screen_102
+ desc = ny_lab_screen_102_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_114
+  trigger_event = { id = ny_lab_batch.2 }
+ }
+ option = {
+  name = ny_lab_choice_115
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.103 = {
+ type = country_event
+ title = ny_lab_screen_103
+ desc = ny_lab_screen_103_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_121
+  trigger = { government = despotic_monarchy }
+  change_government = ny_lab_tribal if = { limit = { government = ny_lab_tribal is_tribal = yes } set_variable = { name = ny_lab_r3 value = 1 } } else = { set_variable = { name = ny_lab_r3 value = -1 } } trigger_event = { id = ny_lab.63 }
+ }
+ option = {
+  name = ny_lab_choice_122
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.104 = {
+ type = country_event
+ title = ny_lab_screen_104
+ desc = ny_lab_screen_104_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_123
+  trigger = { NOT = { any_character = { has_variable = ny_lab_judge } } any_character = { is_adult = yes is_ruler = no is_alive = yes } }
+  random_character = { limit = { is_alive = yes is_adult = yes is_ruler = no } set_variable = { name = ny_lab_judge value = 1 days = 30 } } set_variable = { name = ny_lab_appointed value = 1 } if = { limit = { any_character = { has_variable = ny_lab_judge } } set_variable = { name = ny_lab_r4 value = 1 } } else = { set_variable = { name = ny_lab_r4 value = -1 } } trigger_event = { id = ny_lab.64 }
+ }
+ option = {
+  name = ny_lab_choice_124
+  trigger = { any_character = { has_variable = ny_lab_judge } }
+  every_character = { limit = { has_variable = ny_lab_judge } remove_variable = ny_lab_judge } remove_variable = ny_lab_appointed if = { limit = { NOT = { any_character = { has_variable = ny_lab_judge } } } set_variable = { name = ny_lab_r4 value = 1 } } else = { set_variable = { name = ny_lab_r4 value = -1 } } trigger_event = { id = ny_lab.64 }
+ }
+ option = {
+  name = ny_lab_choice_125
+  trigger = { has_variable = ny_lab_appointed }
+   if = { limit = { NOT = { any_character = { has_variable = ny_lab_judge } } } set_variable = { name = ny_lab_r4 value = 1 } } else = { set_variable = { name = ny_lab_r4 value = -1 } } trigger_event = { id = ny_lab.64 }
+ }
+ option = {
+  name = ny_lab_choice_126
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.105 = {
+ type = country_event
+ title = ny_lab_screen_105
+ desc = ny_lab_screen_105_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_127
+  trigger = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } NOT = { any_unit = { has_variable = ny_lab_contingent } } c:MAN = { NOT = { any_unit = { has_variable = ny_lab_contingent } } } }
+  create_unit = { location = capital_scope sub_unit = ia_warriors set_variable = { name = ny_lab_contingent value = 1 } } c:MAN = { create_unit = { location = capital_scope sub_unit = ia_warriors set_variable = { name = ny_lab_contingent value = 1 } } } if = { limit = { any_unit = { has_variable = ny_lab_contingent } c:MAN = { any_unit = { has_variable = ny_lab_contingent } } } set_variable = { name = ny_lab_r5 value = 1 } } else = { set_variable = { name = ny_lab_r5 value = -1 } } trigger_event = { id = ny_lab.65 }
+ }
+ option = {
+  name = ny_lab_choice_128
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.106 = {
+ type = country_event
+ title = ny_lab_screen_106
+ desc = ny_lab_screen_106_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_129
+  set_variable = { name = ny_lab_panel value = 1 } set_variable = { name = ny_lab_clicks value = 0 }
+ }
+ option = {
+  name = ny_lab_choice_130
+  trigger = { has_variable = ny_lab_panel }
+   if = { limit = { var:ny_lab_clicks > 0 } set_variable = { name = ny_lab_r6 value = 1 } } else = { set_variable = { name = ny_lab_r6 value = -1 } } trigger_event = { id = ny_lab.66 }
+ }
+ option = {
+  name = ny_lab_choice_131
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.109 = {
+ type = country_event
+ title = ny_lab_screen_109
+ desc = ny_lab_screen_109_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_132
+  trigger = { NOT = { has_variable = ny_lab_clock } }
+  set_variable = { name = ny_lab_clock value = 1 } set_variable = { name = ny_lab_ticks value = 0 } if = { limit = { NOT = { has_variable = ny_lab_queued } } set_variable = { name = ny_lab_queued value = 1 } trigger_event = { id = ny_lab.209 days = 30 } }trigger_event = { id = ny_lab.109 }
+ }
+ option = {
+  name = ny_lab_choice_133
+  trigger = { has_variable = ny_lab_clock }
+   if = { limit = { var:ny_lab_ticks > 0 } set_variable = { name = ny_lab_r9 value = 1 } } else = { set_variable = { name = ny_lab_r9 value = -1 } } trigger_event = { id = ny_lab.69 }
+ }
+ option = {
+  name = ny_lab_choice_134
+  trigger = { has_variable = ny_lab_clock }
+  remove_variable = ny_lab_clock trigger_event = { id = ny_lab.109 }
+ }
+ option = {
+  name = ny_lab_choice_135
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.209 = { type = country_event hidden = yes trigger = { tag = MAM } immediate = { remove_variable = ny_lab_queued if = { limit = { has_variable = ny_lab_clock } change_variable = { name = ny_lab_ticks add = 1 } set_variable = { name = ny_lab_queued value = 1 } trigger_event = { id = ny_lab.209 days = 30 } } } }
+ny_lab.210 = {
+ type = country_event
+ title = ny_lab_screen_210
+ desc = ny_lab_screen_210_d
+ picture = welcoming_window_1
+ trigger = { tag = MAN is_subject = no }
+ option = {
+  name = ny_lab_choice_136
+  trigger = { OR = { var:ny_lab_trust > 50 var:ny_lab_threat > 50 has_variable = ny_lab_member } }
+  set_variable = { name = ny_lab_member value = 1 } c:MAM = { set_variable = { name = ny_lab_member value = 1 } if = { limit = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } } set_variable = { name = ny_lab_r10 value = 1 } } else = { set_variable = { name = ny_lab_r10 value = -1 } } trigger_event = { id = ny_lab.70 } }
+ }
+ option = {
+  name = ny_lab_choice_137
+  trigger = { NOT = { OR = { var:ny_lab_trust > 50 var:ny_lab_threat > 50 has_variable = ny_lab_member } } }
+  c:MAM = { if = { limit = { NOT = { has_variable = ny_lab_member } } set_variable = { name = ny_lab_r10 value = 1 } } else = { set_variable = { name = ny_lab_r10 value = -1 } } trigger_event = { id = ny_lab.70 } }
+ }
+}
+
+ny_lab.110 = {
+ type = country_event
+ title = ny_lab_screen_110
+ desc = ny_lab_screen_110_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_138
+  trigger = { is_subject = no c:MAN = { is_subject = no } }
+  c:MAN = { set_variable = { name = ny_lab_trust value = 10 } set_variable = { name = ny_lab_threat value = 10 } trigger_event = { id = ny_lab.210 } }
+ }
+ option = {
+  name = ny_lab_choice_139
+  trigger = { is_subject = no c:MAN = { is_subject = no } }
+  c:MAN = { set_variable = { name = ny_lab_trust value = 80 } set_variable = { name = ny_lab_threat value = 10 } trigger_event = { id = ny_lab.210 } }
+ }
+ option = {
+  name = ny_lab_choice_140
+  trigger = { is_subject = no c:MAN = { is_subject = no } }
+  c:MAN = { set_variable = { name = ny_lab_trust value = 10 } set_variable = { name = ny_lab_threat value = 80 } trigger_event = { id = ny_lab.210 } }
+ }
+ option = {
+  name = ny_lab_choice_141
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.111 = {
+ type = country_event
+ title = ny_lab_screen_111
+ desc = ny_lab_screen_111_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_142
+  trigger = { government = ny_lab_tribal is_subject = no }
+  set_variable = { name = ny_lab_before value = num_of_cities } set_variable = { name = ny_lab_witness value = 73 } every_owned_province = { set_variable = { name = ny_lab_owned value = 1 } } change_government = despotic_monarchy if = { limit = { government = despotic_monarchy is_subject = no var:ny_lab_before = num_of_cities NOT = { any_owned_province = { NOT = { has_variable = ny_lab_owned } } } var:ny_lab_witness = 73 } set_variable = { name = ny_lab_r11 value = 1 } } else = { set_variable = { name = ny_lab_r11 value = -1 } } trigger_event = { id = ny_lab.71 }
+ }
+ option = {
+  name = ny_lab_choice_143
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.112 = {
+ type = country_event
+ title = ny_lab_screen_112
+ desc = ny_lab_screen_112_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_144
+  trigger_event = { id = ny_lab_batch.12 }
+ }
+ option = {
+  name = ny_lab_choice_145
+  trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.31 = {
+ type = country_event
+ title = ny_lab_screen_31
+ desc = ny_lab_screen_31_d
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_choice_149
+  remove_variable = ny_lab_member remove_variable = ny_lab_invite remove_variable = ny_lab_clock remove_variable = ny_lab_ticks remove_variable = ny_lab_panel remove_variable = ny_lab_clicks remove_variable = ny_lab_appointed remove_variable = ny_lab_armed remove_variable = ny_lab_before remove_variable = ny_lab_witness remove_variable = ny_lab_r1 remove_variable = ny_lab_r2 remove_variable = ny_lab_r3 remove_variable = ny_lab_r4 remove_variable = ny_lab_r5 remove_variable = ny_lab_r6 remove_variable = ny_lab_r7 remove_variable = ny_lab_r8 remove_variable = ny_lab_r9 remove_variable = ny_lab_r10 remove_variable = ny_lab_r11 remove_variable = ny_lab_r12 c:MAN = { remove_variable = ny_lab_member remove_variable = ny_lab_trust remove_variable = ny_lab_threat } every_character = { remove_variable = ny_lab_judge remove_variable = ny_lab_character } every_owned_province = { remove_variable = ny_lab_owned remove_variable = ny_lab_territory } trigger_event = { id = ny_lab.1 }
+ }
+ option = {
+  name = ny_lab_choice_150
+  trigger_event = { id = ny_lab.1 }
+ }
+}
