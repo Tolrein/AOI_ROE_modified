@@ -1,0 +1,2 @@
+# Engine limitations
+Existing scripts demonstrate set_variable, change_variable, has_variable and scripted GUI. Exact scope and event behavior must be tested. No confirmed access to engine source, live battle orders, dynamic name pools, custom monarchy faction UI or Polish localization support. Calendar conversion not verified. Do not change startup hooks until merge semantics are understood. Upstream license unverified. Runtime testing requires Imperator: Rome 2.0.5 environment.
