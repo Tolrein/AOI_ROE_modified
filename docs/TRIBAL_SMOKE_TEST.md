@@ -1,0 +1,2 @@
+# Tribal prototype P1
+Fresh Judah campaign, paused. Run event ny_tribal_test.1 then .2 once, save/reload and run .3. PASS options must appear. Compare error.log with previous baseline. Trust 55 -> 60, threat 35, autonomy 65 unchanged. No actual diplomatic membership, judge, AI or government change. Threshold and saturation branches require additional tests. Values are balance assumptions. New scripts use UTF-8 BOM. Existing files untouched.
