@@ -1,0 +1,11 @@
+﻿l_english:
+ ny_lab_batch.2.t:0 "NY Lab E2: Membership"
+ ny_lab_batch.2.d:0 "Check whether the PASS option appears. Experimental scope syntax."
+ ny_lab_batch.7.t:0 "NY Lab E7: Character variable"
+ ny_lab_batch.7.d:0 "Check whether the PASS option appears. Experimental scope syntax."
+ ny_lab_batch.8.t:0 "NY Lab E8: Territory variable"
+ ny_lab_batch.8.d:0 "Check whether the PASS option appears. Experimental scope syntax."
+ ny_lab_batch.12.t:0 "NY Lab E12: Persistence"
+ ny_lab_batch.12.d:0 "Check whether the PASS option appears. Experimental scope syntax."
+ ny_lab_batch.pass:0 "PASS: expected values match"
+ ny_lab_batch.close:0 "Close without confirming PASS"
