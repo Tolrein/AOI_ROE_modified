@@ -1,0 +1,15 @@
+# Manual prototype only; no automatic hook.
+# Transfer one percentage point from polytheism to henotheism.
+ny_religion_step = {
+    if = {
+        limit = {
+            tag = MAM
+            has_variable = ny_schema_version
+            var:ny_royal_religious_policy >= 1
+            var:ny_polytheism >= 1
+            var:ny_henotheism < 100
+        }
+        change_variable = { name = ny_polytheism add = -1 }
+        change_variable = { name = ny_henotheism add = 1 }
+    }
+}
