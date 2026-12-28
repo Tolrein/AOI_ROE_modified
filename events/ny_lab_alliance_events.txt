@@ -1,0 +1,14 @@
+﻿namespace = ny_lab_alliance
+ny_lab_alliance.1 = {
+ type = country_event
+ title = ny_lab_alliance.1.t
+ desc = ny_lab_alliance.1.desc
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ option = {
+  name = ny_lab_alliance.1.a
+  trigger = { tag = MAM }
+  add_alliance = c:MAN
+ }
+ option = { name = ny_lab_alliance.1.b }
+}
