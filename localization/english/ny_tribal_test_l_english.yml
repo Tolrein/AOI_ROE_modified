@@ -1,0 +1,11 @@
+﻿l_english:
+ ny_tribal_test.1.t:0 "NY Tribal: initialization"
+ ny_tribal_test.1.desc:0 "Initialize the isolated tribal cooperation prototype."
+ ny_tribal_test.1.a:0 "PASS: initial tribal values match"
+ ny_tribal_test.2.t:0 "NY Tribal: cooperation"
+ ny_tribal_test.2.desc:0 "Test a five-point increase in trust without reducing autonomy."
+ ny_tribal_test.2.a:0 "PASS: trust 60, autonomy 65"
+ ny_tribal_test.3.t:0 "NY Tribal: persistence"
+ ny_tribal_test.3.desc:0 "Check that repeated initialization preserves cooperation."
+ ny_tribal_test.3.a:0 "PASS: tribal values preserved"
+ ny_tribal_test.close:0 "Close without confirming PASS"
