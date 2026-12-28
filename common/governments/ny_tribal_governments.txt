@@ -1,0 +1,17 @@
+# Experimental, no automatic transition.
+ny_judges_government = {
+ type = tribal
+ military_ideas = 1
+ oratory_ideas = 1
+ civic_ideas = 1
+ bonus = {
+  global_tribesmen_output = 0.2
+  global_pop_promotion_speed_modifier = 0.25
+ }
+ base = {
+  country_civilization_value = 10
+  levy_size_multiplier = 0.15
+ }
+ election_delay = 0
+ color = hsv { 0.12 0.65 0.65 }
+}
