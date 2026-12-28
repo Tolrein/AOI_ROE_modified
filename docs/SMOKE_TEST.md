@@ -1,0 +1,2 @@
+# Manual engine smoke test
+Use a separate local copy of ny-core, disable the original Workshop mod in the test playset, launch with -debug_mode. Start a fresh Judah campaign, pause. Console: event ny_test.1, then event ny_test.2 exactly once, save and reload, then event ny_test.3. Each event has a conditional PASS option; absence or disabled PASS is a failure or unsupported trigger syntax. Capture screenshots and error.log. No automatic hooks or vanilla modifiers added. Do not continue normal campaign with test build. Runtime results pending.
