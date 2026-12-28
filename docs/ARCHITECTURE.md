@@ -1,0 +1,3 @@
+# NY Core 0.1
+Country state is authoritative for prototype MAM only. Modules: Core (schema and initialization), Politics (interest groups), Religion (theology and cult), Society (diffusion), Onomastics, Economy, World, Warfare, Strategy, Content.
+All new identifiers use ny_. Keep upstream map, calendar, religion IDs and startup intact until integration tests. Use scripted effects and triggers, then a manually triggered test event, then audited on_action integration. Annual updates must be idempotent per year; no global per-pop loops. Preserve saves and version schema explicitly. Country formation XIS and territorial state migration are later milestones. GUI reads state rather than duplicating it.
