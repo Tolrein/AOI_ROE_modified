@@ -1,0 +1,5 @@
+﻿l_english:
+ ny_lab_alliance.1.t:0 "NY Lab E01: Judah and Samaria"
+ ny_lab_alliance.1.desc:0 "Experimental direct alliance effect. Use only in a fresh test campaign with independent Judah and Samaria, at peace and not already allied."
+ ny_lab_alliance.1.a:0 "Attempt alliance with Samaria"
+ ny_lab_alliance.1.b:0 "Cancel experiment"
