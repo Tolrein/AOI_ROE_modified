@@ -1,0 +1,34 @@
+﻿# Isolated MAM prototype; no automatic hooks.
+ny_initialize_tribal = {
+ ny_initialize_country = yes
+ if = {
+  limit = { tag = MAM has_variable = ny_schema_version NOT = { has_variable = ny_tribal_version } }
+  set_variable = { name = ny_tribal_version value = 1 }
+  set_variable = { name = ny_confederation_trust value = 55 }
+  set_variable = { name = ny_external_threat value = 35 }
+ }
+}
+ny_tribal_cooperate = {
+ if = {
+  limit = {
+   tag = MAM
+   has_variable = ny_tribal_version
+   var:ny_israelite_identity >= 40
+   var:ny_confederation_trust >= 50
+   var:ny_external_threat >= 30
+   var:ny_confederation_trust <= 95
+  }
+  change_variable = { name = ny_confederation_trust add = 5 }
+ }
+ else_if = {
+  limit = {
+   tag = MAM
+   has_variable = ny_tribal_version
+   var:ny_israelite_identity >= 40
+   var:ny_external_threat >= 30
+   var:ny_confederation_trust > 95
+   var:ny_confederation_trust < 100
+  }
+  set_variable = { name = ny_confederation_trust value = 100 }
+ }
+}
