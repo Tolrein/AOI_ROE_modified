@@ -1,0 +1,24 @@
+ny_initialize_country = {
+	if = {
+		limit = {
+			tag = MAM
+			NOT = { has_variable = ny_schema_version }
+		}
+		set_variable = { name = ny_schema_version value = 1 }
+		set_variable = { name = ny_centralization value = 35 }
+		set_variable = { name = ny_tribal_autonomy value = 65 }
+		set_variable = { name = ny_israelite_identity value = 50 }
+		set_variable = { name = ny_temple_authority value = 30 }
+		set_variable = { name = ny_written_law value = 10 }
+		set_variable = { name = ny_royal_religious_policy value = 2 }
+		set_variable = { name = ny_polytheism value = 60 }
+		set_variable = { name = ny_henotheism value = 25 }
+		set_variable = { name = ny_monolatry value = 14 }
+		set_variable = { name = ny_monotheism value = 1 }
+		set_variable = { name = ny_yaho_cult value = 70 }
+		set_variable = { name = ny_asherah_cult value = 50 }
+		set_variable = { name = ny_baal_cult value = 30 }
+		set_variable = { name = ny_el_cult value = 40 }
+		set_variable = { name = ny_local_cults value = 65 }
+	}
+}
