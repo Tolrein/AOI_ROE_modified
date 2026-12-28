@@ -229,3 +229,4 @@
  ny_lab_screen_31:0 "Reset test data"
  ny_lab_screen_31_d:0 "Clears counters and membership. Dissolve the lab alliance via E01 first. Government and armies require the original save for a full rollback."
  ny_lab_panel_tip:0 "Engine Lab: increment the counter and return to the panel test."
+ ny_lab_e02_auto_label:0 "Run the complete E02 test automatically"

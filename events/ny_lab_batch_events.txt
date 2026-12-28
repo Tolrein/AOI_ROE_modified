@@ -38,22 +38,22 @@ ny_lab_batch.2 = {
  option = {
   name = ny_lab_choice_116
   trigger = { is_subject = no c:MAN = { is_subject = no } NOT = { has_variable = ny_lab_member } }
-  set_variable = { name = ny_lab_invite value = 1 } trigger_event = { id = ny_lab.102 }
+  ny_lab_e02_invite = yes trigger_event = { id = ny_lab.102 }
  }
  option = {
   name = ny_lab_choice_117
   trigger = { has_variable = ny_lab_invite is_subject = no c:MAN = { is_subject = no } }
-  set_variable = { name = ny_lab_member value = 1 } c:MAN = { set_variable = { name = ny_lab_member value = 1 } } remove_variable = ny_lab_invite if = { limit = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } } set_variable = { name = ny_lab_r2 value = 1 } } else = { set_variable = { name = ny_lab_r2 value = -1 } } trigger_event = { id = ny_lab.62 }
+  ny_lab_e02_accept = yes if = { limit = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } } set_variable = { name = ny_lab_r2 value = 1 } } else = { set_variable = { name = ny_lab_r2 value = -1 } } trigger_event = { id = ny_lab.62 }
  }
  option = {
   name = ny_lab_choice_118
   trigger = { has_variable = ny_lab_invite }
-  remove_variable = ny_lab_invite if = { limit = { NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } set_variable = { name = ny_lab_r2 value = 1 } } else = { set_variable = { name = ny_lab_r2 value = -1 } } trigger_event = { id = ny_lab.62 }
+  ny_lab_e02_decline = yes if = { limit = { NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } set_variable = { name = ny_lab_r2 value = 1 } } else = { set_variable = { name = ny_lab_r2 value = -1 } } trigger_event = { id = ny_lab.62 }
  }
  option = {
   name = ny_lab_choice_119
   trigger = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } }
-  remove_variable = ny_lab_member c:MAN = { remove_variable = ny_lab_member } if = { limit = { NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } set_variable = { name = ny_lab_r2 value = 1 } } else = { set_variable = { name = ny_lab_r2 value = -1 } } trigger_event = { id = ny_lab.62 }
+  ny_lab_e02_leave = yes if = { limit = { NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } set_variable = { name = ny_lab_r2 value = 1 } } else = { set_variable = { name = ny_lab_r2 value = -1 } } trigger_event = { id = ny_lab.62 }
  }
  option = {
   name = ny_lab_choice_120

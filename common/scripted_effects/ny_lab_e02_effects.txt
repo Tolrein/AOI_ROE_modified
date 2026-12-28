@@ -1,0 +1,12 @@
+﻿ny_lab_e02_invite = {
+ set_variable = { name = ny_lab_invite value = 1 }
+}
+ny_lab_e02_accept = {
+ set_variable = { name = ny_lab_member value = 1 } c:MAN = { set_variable = { name = ny_lab_member value = 1 } } remove_variable = ny_lab_invite
+}
+ny_lab_e02_decline = {
+ remove_variable = ny_lab_invite
+}
+ny_lab_e02_leave = {
+ remove_variable = ny_lab_member c:MAN = { remove_variable = ny_lab_member }
+}

@@ -1,0 +1,13 @@
+debug.log:370 [00:15:13][jomini_effect_impl.cpp:488]:  file: events/ny_lab_run.txt line: 133: NYLAB_ALL FINAL E01 PASS
+debug.log:371 [00:15:13][jomini_effect_impl.cpp:488]:  file: events/ny_lab_run.txt line: 134: NYLAB_ALL FINAL E02 PASS
+debug.log:372 [00:15:13][jomini_effect_impl.cpp:488]:  file: events/ny_lab_run.txt line: 135: NYLAB_ALL FINAL E03 PASS
+debug.log:373 [00:15:13][jomini_effect_impl.cpp:488]:  file: events/ny_lab_run.txt line: 136: NYLAB_ALL FINAL E04 PASS
+debug.log:374 [00:15:13][jomini_effect_impl.cpp:488]:  file: events/ny_lab_run.txt line: 137: NYLAB_ALL FINAL E05 PASS
+debug.log:375 [00:15:13][jomini_effect_impl.cpp:488]:  file: events/ny_lab_run.txt line: 138: NYLAB_ALL FINAL E06 PASS
+debug.log:376 [00:15:13][jomini_effect_impl.cpp:488]:  file: events/ny_lab_run.txt line: 139: NYLAB_ALL FINAL E07 PASS
+debug.log:377 [00:15:13][jomini_effect_impl.cpp:488]:  file: events/ny_lab_run.txt line: 140: NYLAB_ALL FINAL E08 PASS
+debug.log:378 [00:15:13][jomini_effect_impl.cpp:488]:  file: events/ny_lab_run.txt line: 141: NYLAB_ALL FINAL E09 PASS
+debug.log:379 [00:15:13][jomini_effect_impl.cpp:488]:  file: events/ny_lab_run.txt line: 142: NYLAB_ALL FINAL E10 PASS
+debug.log:380 [00:15:13][jomini_effect_impl.cpp:488]:  file: events/ny_lab_run.txt line: 143: NYLAB_ALL FINAL E11 PASS
+debug.log:381 [00:15:13][jomini_effect_impl.cpp:488]:  file: events/ny_lab_run.txt line: 144: NYLAB_ALL FINAL E12 PASS
+debug.log:382 [00:15:13][jomini_effect_impl.cpp:488]:  file: events/ny_lab_run.txt line: 145: NYLAB_ALL END PASS

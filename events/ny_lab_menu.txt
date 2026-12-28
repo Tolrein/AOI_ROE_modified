@@ -5,6 +5,7 @@ ny_lab.1 = {
  desc = ny_lab_screen_1_d
  picture = welcoming_window_1
  trigger = { tag = MAM }
+ option = { name = ny_lab_run_entry trigger_event = { id = ny_lab_run.1 } }
  option = {
   name = ny_lab_choice_1
   trigger_event = { id = ny_lab.20 }
@@ -424,6 +425,7 @@ ny_lab.40 = {
   trigger = { NOT = { has_variable = ny_lab_r1 } }
   trigger_event = { id = ny_lab.101 }
  }
+ option = { name = ny_lab_run_skip_1 trigger = { var:ny_lab_r1 = 0 } trigger_event = { id = ny_lab.101 } }
  option = {
   name = ny_lab_choice_65
   trigger = { var:ny_lab_r2 = 1 }
@@ -454,6 +456,7 @@ ny_lab.40 = {
   trigger = { NOT = { has_variable = ny_lab_r5 } }
   trigger_event = { id = ny_lab.105 }
  }
+ option = { name = ny_lab_run_skip_5 trigger = { var:ny_lab_r5 = 0 } trigger_event = { id = ny_lab.105 } }
  option = {
   name = ny_lab_choice_71
   trigger = { var:ny_lab_r10 = 1 }
@@ -526,6 +529,7 @@ ny_lab.41 = {
   trigger = { NOT = { has_variable = ny_lab_r11 } }
   trigger_event = { id = ny_lab.111 }
  }
+ option = { name = ny_lab_run_skip_11 trigger = { var:ny_lab_r11 = 0 } trigger_event = { id = ny_lab.111 } }
  option = {
   name = ny_lab_choice_84
   trigger_event = { id = ny_lab.1 }
@@ -674,6 +678,10 @@ ny_lab.102 = {
  picture = welcoming_window_1
  trigger = { tag = MAM }
  option = {
+  name = ny_lab_e02_auto_label
+  trigger_event = { id = ny_lab.202 }
+ }
+ option = {
   name = ny_lab_choice_114
   trigger_event = { id = ny_lab_batch.2 }
  }
@@ -802,12 +810,12 @@ ny_lab.210 = {
  option = {
   name = ny_lab_choice_136
   trigger = { OR = { var:ny_lab_trust > 50 var:ny_lab_threat > 50 has_variable = ny_lab_member } }
-  set_variable = { name = ny_lab_member value = 1 } c:MAM = { set_variable = { name = ny_lab_member value = 1 } if = { limit = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } } set_variable = { name = ny_lab_r10 value = 1 } } else = { set_variable = { name = ny_lab_r10 value = -1 } } trigger_event = { id = ny_lab.70 } }
+  set_variable = { name = ny_lab_member value = 1 } c:MAM = { set_variable = { name = ny_lab_member value = 1 } if = { limit = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } } set_variable = { name = ny_lab_r10 value = 1 } } else = { set_variable = { name = ny_lab_r10 value = -1 } } if = { limit = { var:ny_lab_run_phase = 2 } trigger_event = { id = ny_lab_run.8 } } else = { trigger_event = { id = ny_lab.70 } } }
  }
  option = {
   name = ny_lab_choice_137
   trigger = { NOT = { OR = { var:ny_lab_trust > 50 var:ny_lab_threat > 50 has_variable = ny_lab_member } } }
-  c:MAM = { if = { limit = { NOT = { has_variable = ny_lab_member } } set_variable = { name = ny_lab_r10 value = 1 } } else = { set_variable = { name = ny_lab_r10 value = -1 } } trigger_event = { id = ny_lab.70 } }
+  c:MAM = { if = { limit = { NOT = { has_variable = ny_lab_member } } set_variable = { name = ny_lab_r10 value = 1 } } else = { set_variable = { name = ny_lab_r10 value = -1 } } if = { limit = { var:ny_lab_run_phase = 2 } trigger_event = { id = ny_lab_run.9 } } else = { trigger_event = { id = ny_lab.70 } } }
  }
 }
 
@@ -884,5 +892,37 @@ ny_lab.31 = {
  option = {
   name = ny_lab_choice_150
   trigger_event = { id = ny_lab.1 }
+ }
+}
+
+ny_lab.202 = {
+ type = country_event
+ hidden = yes
+ trigger = { tag = MAM }
+ immediate = {
+  debug_log = "NYLAB_E02 BEGIN"
+  if = {
+   limit = { exists = c:MAN is_subject = no c:MAN = { is_subject = no } NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } NOT = { has_variable = ny_lab_invite } }
+   set_variable = { name = ny_lab_r2 value = 1 }
+   ny_lab_e02_invite = yes
+   if = { limit = { var:ny_lab_invite = 1 NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } debug_log = "NYLAB_E02 INVITE PASS" }
+   else = { set_variable = { name = ny_lab_r2 value = -1 } debug_log = "NYLAB_E02 INVITE FAIL" }
+   ny_lab_e02_decline = yes
+   if = { limit = { NOT = { has_variable = ny_lab_invite } NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } debug_log = "NYLAB_E02 DECLINE PASS" }
+   else = { set_variable = { name = ny_lab_r2 value = -1 } debug_log = "NYLAB_E02 DECLINE FAIL" }
+   ny_lab_e02_invite = yes
+   if = { limit = { var:ny_lab_invite = 1 NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } debug_log = "NYLAB_E02 REINVITE PASS" }
+   else = { set_variable = { name = ny_lab_r2 value = -1 } debug_log = "NYLAB_E02 REINVITE FAIL" }
+   ny_lab_e02_accept = yes
+   if = { limit = { NOT = { has_variable = ny_lab_invite } var:ny_lab_member = 1 c:MAN = { var:ny_lab_member = 1 } } debug_log = "NYLAB_E02 ACCEPT PASS" }
+   else = { set_variable = { name = ny_lab_r2 value = -1 } debug_log = "NYLAB_E02 ACCEPT FAIL" }
+   ny_lab_e02_leave = yes
+   if = { limit = { NOT = { has_variable = ny_lab_invite } NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } debug_log = "NYLAB_E02 LEAVE PASS" }
+   else = { set_variable = { name = ny_lab_r2 value = -1 } debug_log = "NYLAB_E02 LEAVE FAIL" }
+   if = { limit = { var:ny_lab_r2 = 1 } debug_log = "NYLAB_E02 END PASS" }
+   else = { debug_log = "NYLAB_E02 END FAIL" }
+   trigger_event = { id = ny_lab.62 }
+  }
+  else = { debug_log = "NYLAB_E02 END SKIP: existing membership, invitation or unavailable independent partner" }
  }
 }

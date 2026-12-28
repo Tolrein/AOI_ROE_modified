@@ -1,0 +1,148 @@
+﻿namespace = ny_lab_run
+
+ny_lab_run.1 = {
+ type = country_event
+ trigger = { tag = MAM  }
+ title = ny_lab_run_t1
+ desc = ny_lab_run_d1
+ picture = welcoming_window_1
+ option = { name = ny_lab_run_start trigger = { NOT = { has_variable = ny_lab_run_phase } exists = c:MAN is_subject = no c:MAN = { is_subject = no is_ai = yes } government = despotic_monarchy NOT = { has_variable = ny_lab_invite } NOT = { has_variable = ny_lab_clock } NOT = { has_variable = ny_lab_queued } NOT = { any_character = { has_variable = ny_lab_judge } } OR = { AND = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } } AND = { NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } } } trigger_event = { id = ny_lab_run.2 } }
+option = { name = ny_lab_run_resume trigger = { has_variable = ny_lab_run_phase } trigger_event = { id = ny_lab_run.3 } }
+option = { name = ny_lab_run_done  }
+}
+
+ny_lab_run.2 = {
+ type = country_event
+ trigger = { tag = MAM NOT = { has_variable = ny_lab_run_phase } exists = c:MAN is_subject = no c:MAN = { is_subject = no is_ai = yes } government = despotic_monarchy NOT = { has_variable = ny_lab_invite } NOT = { has_variable = ny_lab_clock } NOT = { has_variable = ny_lab_queued } NOT = { any_character = { has_variable = ny_lab_judge } } OR = { AND = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } } AND = { NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } } }
+ hidden = yes
+ immediate = {
+debug_log = "NYLAB_ALL BEGIN"
+set_variable = { name = ny_lab_run_phase value = 1 }
+remove_variable = ny_lab_r1
+remove_variable = ny_lab_r2
+remove_variable = ny_lab_r3
+remove_variable = ny_lab_r4
+remove_variable = ny_lab_r5
+remove_variable = ny_lab_r6
+remove_variable = ny_lab_r7
+remove_variable = ny_lab_r8
+remove_variable = ny_lab_r9
+remove_variable = ny_lab_r10
+remove_variable = ny_lab_r11
+remove_variable = ny_lab_r12
+if = { limit = { NOT = { alliance_with = c:MAN } } add_alliance = c:MAN if = { limit = { alliance_with = c:MAN } break_alliance = c:MAN if = { limit = { NOT = { alliance_with = c:MAN } } set_variable = { name = ny_lab_r1 value = 1 } debug_log = "NYLAB_ALL E01 PASS" } else = { set_variable = { name = ny_lab_r1 value = -1 } debug_log = "NYLAB_ALL E01 FAIL" } } else = { if = { limit = { always = no } set_variable = { name = ny_lab_r1 value = 1 } debug_log = "NYLAB_ALL E01 PASS" } else = { set_variable = { name = ny_lab_r1 value = -1 } debug_log = "NYLAB_ALL E01 FAIL" } } } else = { set_variable = { name = ny_lab_r1 value = 0 } debug_log = "NYLAB_ALL E01 SKIP" }
+if = { limit = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } } if = { limit = { NOT = { any_unit = { has_variable = ny_lab_contingent } } c:MAN = { NOT = { any_unit = { has_variable = ny_lab_contingent } } } } create_unit = { location = capital_scope sub_unit = ia_warriors set_variable = { name = ny_lab_contingent value = 1 } } c:MAN = { create_unit = { location = capital_scope sub_unit = ia_warriors set_variable = { name = ny_lab_contingent value = 1 } } } if = { limit = { any_unit = { has_variable = ny_lab_contingent } c:MAN = { any_unit = { has_variable = ny_lab_contingent } } } set_variable = { name = ny_lab_r5 value = 1 } debug_log = "NYLAB_ALL E05 PASS" } else = { set_variable = { name = ny_lab_r5 value = -1 } debug_log = "NYLAB_ALL E05 FAIL" } } else = { set_variable = { name = ny_lab_r5 value = 0 } debug_log = "NYLAB_ALL E05 SKIP" } ny_lab_e02_leave = yes }
+set_variable = { name = ny_lab_r2 value = 1 }
+
+   ny_lab_e02_invite = yes
+   if = { limit = { var:ny_lab_invite = 1 NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } debug_log = "NYLAB_E02 INVITE PASS" }
+   else = { set_variable = { name = ny_lab_r2 value = -1 } debug_log = "NYLAB_E02 INVITE FAIL" }
+   ny_lab_e02_decline = yes
+   if = { limit = { NOT = { has_variable = ny_lab_invite } NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } debug_log = "NYLAB_E02 DECLINE PASS" }
+   else = { set_variable = { name = ny_lab_r2 value = -1 } debug_log = "NYLAB_E02 DECLINE FAIL" }
+   ny_lab_e02_invite = yes
+   if = { limit = { var:ny_lab_invite = 1 NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } debug_log = "NYLAB_E02 REINVITE PASS" }
+   else = { set_variable = { name = ny_lab_r2 value = -1 } debug_log = "NYLAB_E02 REINVITE FAIL" }
+   ny_lab_e02_accept = yes
+   if = { limit = { NOT = { has_variable = ny_lab_invite } var:ny_lab_member = 1 c:MAN = { var:ny_lab_member = 1 } } debug_log = "NYLAB_E02 ACCEPT PASS" }
+   else = { set_variable = { name = ny_lab_r2 value = -1 } debug_log = "NYLAB_E02 ACCEPT FAIL" }
+   ny_lab_e02_leave = yes
+   if = { limit = { NOT = { has_variable = ny_lab_invite } NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } debug_log = "NYLAB_E02 LEAVE PASS" }
+   else = { set_variable = { name = ny_lab_r2 value = -1 } debug_log = "NYLAB_E02 LEAVE FAIL" }
+   if = { limit = { var:ny_lab_r2 = 1 } debug_log = "NYLAB_E02 END PASS" }
+   else = { debug_log = "NYLAB_E02 END FAIL" }
+
+if = { limit = { var:ny_lab_r2 = 1 } set_variable = { name = ny_lab_r2 value = 1 } debug_log = "NYLAB_ALL E02 PASS" } else = { set_variable = { name = ny_lab_r2 value = -1 } debug_log = "NYLAB_ALL E02 FAIL" }
+ny_lab_e02_invite = yes ny_lab_e02_accept = yes
+if = { limit = { NOT = { has_variable = ny_lab_r5 } } if = { limit = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } } if = { limit = { NOT = { any_unit = { has_variable = ny_lab_contingent } } c:MAN = { NOT = { any_unit = { has_variable = ny_lab_contingent } } } } create_unit = { location = capital_scope sub_unit = ia_warriors set_variable = { name = ny_lab_contingent value = 1 } } c:MAN = { create_unit = { location = capital_scope sub_unit = ia_warriors set_variable = { name = ny_lab_contingent value = 1 } } } if = { limit = { any_unit = { has_variable = ny_lab_contingent } c:MAN = { any_unit = { has_variable = ny_lab_contingent } } } set_variable = { name = ny_lab_r5 value = 1 } debug_log = "NYLAB_ALL E05 PASS" } else = { set_variable = { name = ny_lab_r5 value = -1 } debug_log = "NYLAB_ALL E05 FAIL" } } else = { set_variable = { name = ny_lab_r5 value = 0 } debug_log = "NYLAB_ALL E05 SKIP" } } else = { set_variable = { name = ny_lab_r5 value = 0 } debug_log = "NYLAB_ALL E05 SKIP" } }
+ny_lab_e02_leave = yes
+change_government = ny_lab_tribal
+if = { limit = { government = ny_lab_tribal is_tribal = yes } set_variable = { name = ny_lab_r3 value = 1 } debug_log = "NYLAB_ALL E03 PASS" } else = { set_variable = { name = ny_lab_r3 value = -1 } debug_log = "NYLAB_ALL E03 FAIL" }
+random_character = { limit = { is_alive = yes is_adult = yes is_ruler = no } set_variable = { name = ny_lab_judge value = 1 days = 30 } } set_variable = { name = ny_lab_appointed value = 1 }
+if = { limit = { any_character = { has_variable = ny_lab_judge } } every_character = { limit = { has_variable = ny_lab_judge } remove_variable = ny_lab_judge } remove_variable = ny_lab_appointed if = { limit = { NOT = { any_character = { has_variable = ny_lab_judge } } } random_character = { limit = { is_alive = yes is_adult = yes is_ruler = no } set_variable = { name = ny_lab_judge value = 1 days = 30 } } set_variable = { name = ny_lab_appointed value = 1 } if = { limit = { any_character = { has_variable = ny_lab_judge } } set_variable = { name = ny_lab_run_judge_started value = 1 } } } }
+if = { limit = { government = ny_lab_tribal } set_variable = { name = ny_lab_before value = num_of_cities } set_variable = { name = ny_lab_witness value = 73 } every_owned_province = { set_variable = { name = ny_lab_owned value = 1 } } change_government = despotic_monarchy if = { limit = { government = despotic_monarchy is_subject = no var:ny_lab_before = num_of_cities NOT = { any_owned_province = { NOT = { has_variable = ny_lab_owned } } } var:ny_lab_witness = 73 } set_variable = { name = ny_lab_r11 value = 1 } debug_log = "NYLAB_ALL E11 PASS" } else = { set_variable = { name = ny_lab_r11 value = -1 } debug_log = "NYLAB_ALL E11 FAIL" } } else = { set_variable = { name = ny_lab_r11 value = 0 } debug_log = "NYLAB_ALL E11 SKIP" }
+current_ruler = { set_variable = { name = ny_lab_character value = 42 } }
+if = { limit = { current_ruler = { var:ny_lab_character = 42 } } set_variable = { name = ny_lab_r7 value = 1 } debug_log = "NYLAB_ALL E07 PASS" } else = { set_variable = { name = ny_lab_r7 value = -1 } debug_log = "NYLAB_ALL E07 FAIL" }
+capital_scope = { set_variable = { name = ny_lab_territory value = 42 } }
+if = { limit = { capital_scope = { var:ny_lab_territory = 42 } } set_variable = { name = ny_lab_r8 value = 1 } debug_log = "NYLAB_ALL E08 PASS" } else = { set_variable = { name = ny_lab_r8 value = -1 } debug_log = "NYLAB_ALL E08 FAIL" }
+set_variable = { name = ny_lab_panel value = 1 }
+set_variable = { name = ny_lab_clicks value = 0 }
+trigger_event = { id = ny_lab_run.3 }
+}
+
+}
+
+ny_lab_run.3 = {
+ type = country_event
+ trigger = { tag = MAM has_variable = ny_lab_run_phase }
+ title = ny_lab_run_t3
+ desc = ny_lab_run_d3
+ picture = welcoming_window_1
+ option = { name = ny_lab_run_panel trigger = { var:ny_lab_run_phase = 1 }  }
+option = { name = ny_lab_run_wait trigger = { var:ny_lab_run_phase = 2 }  }
+option = { name = ny_lab_run_reload trigger = { var:ny_lab_run_phase = 3 } trigger_event = { id = ny_lab_run.7 } }
+option = { name = ny_lab_run_save trigger = { var:ny_lab_run_phase = 3 }  }
+option = { name = ny_lab_run_ledger trigger = { var:ny_lab_run_phase = 4 } trigger_event = { id = ny_lab.30 } }
+}
+
+ny_lab_run.4 = {
+ type = country_event
+ trigger = { tag = MAM var:ny_lab_run_phase = 1 }
+ hidden = yes
+ immediate = {
+if = { limit = { var:ny_lab_clicks > 0 } set_variable = { name = ny_lab_r6 value = 1 } debug_log = "NYLAB_ALL E06 PASS" } else = { set_variable = { name = ny_lab_r6 value = -1 } debug_log = "NYLAB_ALL E06 FAIL" } set_variable = { name = ny_lab_run_phase value = 2 } set_variable = { name = ny_lab_clock value = 1 } set_variable = { name = ny_lab_ticks value = 0 } set_variable = { name = ny_lab_queued value = 1 } trigger_event = { id = ny_lab.209 days = 30 } set_variable = { name = ny_lab_run_vote value = 1 } c:MAN = { set_variable = { name = ny_lab_trust value = 10 } set_variable = { name = ny_lab_threat value = 10 } trigger_event = { id = ny_lab.210 } } trigger_event = { id = ny_lab_run.6 days = 35 } trigger_event = { id = ny_lab_run.3 }
+}
+
+}
+
+ny_lab_run.9 = {
+ type = country_event
+ trigger = { tag = MAM var:ny_lab_run_phase = 2 }
+ hidden = yes
+ immediate = {
+if = { limit = { var:ny_lab_run_vote = 1 NOT = { has_variable = ny_lab_member } c:MAN = { NOT = { has_variable = ny_lab_member } } } set_variable = { name = ny_lab_run_vote value = 2 } c:MAN = { set_variable = { name = ny_lab_trust value = 80 } set_variable = { name = ny_lab_threat value = 10 } trigger_event = { id = ny_lab.210 } } } else = { set_variable = { name = ny_lab_run_vote value = -1 } }
+}
+
+}
+
+ny_lab_run.8 = {
+ type = country_event
+ trigger = { tag = MAM var:ny_lab_run_phase = 2 }
+ hidden = yes
+ immediate = {
+if = { limit = { var:ny_lab_run_vote = 2 has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } } ny_lab_e02_leave = yes set_variable = { name = ny_lab_run_vote value = 3 } c:MAN = { set_variable = { name = ny_lab_trust value = 10 } set_variable = { name = ny_lab_threat value = 80 } trigger_event = { id = ny_lab.210 } } } else = { if = { limit = { var:ny_lab_run_vote = 3 has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } } set_variable = { name = ny_lab_run_vote value = 4 } c:MAN = { set_variable = { name = ny_lab_trust value = 10 } set_variable = { name = ny_lab_threat value = 10 } trigger_event = { id = ny_lab.210 } } } else = { if = { limit = { var:ny_lab_run_vote = 4 has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } } set_variable = { name = ny_lab_run_vote value = 5 } } else = { set_variable = { name = ny_lab_run_vote value = -1 } } } }
+}
+
+}
+
+ny_lab_run.6 = {
+ type = country_event
+ trigger = { tag = MAM var:ny_lab_run_phase = 2 }
+ hidden = yes
+ immediate = {
+if = { limit = { var:ny_lab_ticks > 0 } set_variable = { name = ny_lab_r9 value = 1 } debug_log = "NYLAB_ALL E09 PASS" } else = { set_variable = { name = ny_lab_r9 value = -1 } debug_log = "NYLAB_ALL E09 FAIL" } remove_variable = ny_lab_clock if = { limit = { has_variable = ny_lab_run_judge_started NOT = { any_character = { has_variable = ny_lab_judge } } } set_variable = { name = ny_lab_r4 value = 1 } debug_log = "NYLAB_ALL E04 PASS" } else = { set_variable = { name = ny_lab_r4 value = -1 } debug_log = "NYLAB_ALL E04 FAIL" } if = { limit = { var:ny_lab_run_vote = 5 has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } } set_variable = { name = ny_lab_r10 value = 1 } debug_log = "NYLAB_ALL E10 PASS" } else = { set_variable = { name = ny_lab_r10 value = -1 } debug_log = "NYLAB_ALL E10 FAIL" } set_variable = { name = ny_lab_run_phase value = 3 } debug_log = "NYLAB_ALL SAVE AND RELOAD" trigger_event = { id = ny_lab_run.3 }
+}
+
+}
+
+ny_lab_run.7 = {
+ type = country_event
+ trigger = { tag = MAM var:ny_lab_run_phase = 3 }
+ hidden = yes
+ immediate = {
+if = { limit = { has_variable = ny_lab_member c:MAN = { has_variable = ny_lab_member } current_ruler = { var:ny_lab_character = 42 } capital_scope = { var:ny_lab_territory = 42 } var:ny_lab_run_phase = 3 } set_variable = { name = ny_lab_r12 value = 1 } debug_log = "NYLAB_ALL E12 PASS" } else = { set_variable = { name = ny_lab_r12 value = -1 } debug_log = "NYLAB_ALL E12 FAIL" } set_variable = { name = ny_lab_run_phase value = 4 } if = { limit = { var:ny_lab_r1 = 1 } debug_log = "NYLAB_ALL FINAL E01 PASS" } else_if = { limit = { var:ny_lab_r1 = -1 } debug_log = "NYLAB_ALL FINAL E01 FAIL" } else = { debug_log = "NYLAB_ALL FINAL E01 SKIP" }
+if = { limit = { var:ny_lab_r2 = 1 } debug_log = "NYLAB_ALL FINAL E02 PASS" } else_if = { limit = { var:ny_lab_r2 = -1 } debug_log = "NYLAB_ALL FINAL E02 FAIL" } else = { debug_log = "NYLAB_ALL FINAL E02 SKIP" }
+if = { limit = { var:ny_lab_r3 = 1 } debug_log = "NYLAB_ALL FINAL E03 PASS" } else_if = { limit = { var:ny_lab_r3 = -1 } debug_log = "NYLAB_ALL FINAL E03 FAIL" } else = { debug_log = "NYLAB_ALL FINAL E03 SKIP" }
+if = { limit = { var:ny_lab_r4 = 1 } debug_log = "NYLAB_ALL FINAL E04 PASS" } else_if = { limit = { var:ny_lab_r4 = -1 } debug_log = "NYLAB_ALL FINAL E04 FAIL" } else = { debug_log = "NYLAB_ALL FINAL E04 SKIP" }
+if = { limit = { var:ny_lab_r5 = 1 } debug_log = "NYLAB_ALL FINAL E05 PASS" } else_if = { limit = { var:ny_lab_r5 = -1 } debug_log = "NYLAB_ALL FINAL E05 FAIL" } else = { debug_log = "NYLAB_ALL FINAL E05 SKIP" }
+if = { limit = { var:ny_lab_r6 = 1 } debug_log = "NYLAB_ALL FINAL E06 PASS" } else_if = { limit = { var:ny_lab_r6 = -1 } debug_log = "NYLAB_ALL FINAL E06 FAIL" } else = { debug_log = "NYLAB_ALL FINAL E06 SKIP" }
+if = { limit = { var:ny_lab_r7 = 1 } debug_log = "NYLAB_ALL FINAL E07 PASS" } else_if = { limit = { var:ny_lab_r7 = -1 } debug_log = "NYLAB_ALL FINAL E07 FAIL" } else = { debug_log = "NYLAB_ALL FINAL E07 SKIP" }
+if = { limit = { var:ny_lab_r8 = 1 } debug_log = "NYLAB_ALL FINAL E08 PASS" } else_if = { limit = { var:ny_lab_r8 = -1 } debug_log = "NYLAB_ALL FINAL E08 FAIL" } else = { debug_log = "NYLAB_ALL FINAL E08 SKIP" }
+if = { limit = { var:ny_lab_r9 = 1 } debug_log = "NYLAB_ALL FINAL E09 PASS" } else_if = { limit = { var:ny_lab_r9 = -1 } debug_log = "NYLAB_ALL FINAL E09 FAIL" } else = { debug_log = "NYLAB_ALL FINAL E09 SKIP" }
+if = { limit = { var:ny_lab_r10 = 1 } debug_log = "NYLAB_ALL FINAL E10 PASS" } else_if = { limit = { var:ny_lab_r10 = -1 } debug_log = "NYLAB_ALL FINAL E10 FAIL" } else = { debug_log = "NYLAB_ALL FINAL E10 SKIP" }
+if = { limit = { var:ny_lab_r11 = 1 } debug_log = "NYLAB_ALL FINAL E11 PASS" } else_if = { limit = { var:ny_lab_r11 = -1 } debug_log = "NYLAB_ALL FINAL E11 FAIL" } else = { debug_log = "NYLAB_ALL FINAL E11 SKIP" }
+if = { limit = { var:ny_lab_r12 = 1 } debug_log = "NYLAB_ALL FINAL E12 PASS" } else_if = { limit = { var:ny_lab_r12 = -1 } debug_log = "NYLAB_ALL FINAL E12 FAIL" } else = { debug_log = "NYLAB_ALL FINAL E12 SKIP" }
+if = { limit = { var:ny_lab_r1 = 1 var:ny_lab_r2 = 1 var:ny_lab_r3 = 1 var:ny_lab_r4 = 1 var:ny_lab_r5 = 1 var:ny_lab_r6 = 1 var:ny_lab_r7 = 1 var:ny_lab_r8 = 1 var:ny_lab_r9 = 1 var:ny_lab_r10 = 1 var:ny_lab_r11 = 1 var:ny_lab_r12 = 1 } debug_log = "NYLAB_ALL END PASS" } else = { debug_log = "NYLAB_ALL END WITH FAIL OR SKIP" } trigger_event = { id = ny_lab.30 }
+}
+
+}
