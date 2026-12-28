@@ -1,0 +1,6 @@
+﻿ny_conf_send_envoy = {
+ if = { limit = { ny_conf_can_invite = yes }
+  set_variable = { name = ny_conf_pending days = 30 }
+  c:MAN = { trigger_event = { id = ny_conf.2 days = 2 } }
+ }
+}

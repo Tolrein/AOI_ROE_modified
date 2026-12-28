@@ -12,3 +12,12 @@ ny_conf_can_invite = {
  NOT = { has_variable = ny_conf_pending }
  NOT = { has_variable = ny_conf_recess }
 }
+
+# Founding compact adapter: only this layer knows its parties.
+ny_conf_charter_party = { OR = { tag = MAM tag = MAN } }
+ny_conf_member_of_brit = { ny_conf_charter_party = yes ny_conf_is_active = yes }
+ny_conf_invitee_of_brit = { tag = MAN }
+ny_conf_has_shofet = {
+ exists = c:MAM
+ c:MAM = { exists = var:ny_conf_shofet var:ny_conf_shofet = { is_alive = yes } }
+}

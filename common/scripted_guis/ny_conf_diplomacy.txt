@@ -1,0 +1,90 @@
+﻿ny_conf_dip_own = {
+ scope = country
+ saved_scopes = { player }
+ is_shown = { ny_conf_member_of_brit = yes scope:player = { ny_conf_member_of_brit = yes } }
+}
+
+ny_conf_dip_foreign = {
+ scope = country
+ saved_scopes = { player }
+ is_shown = { ny_conf_member_of_brit = yes scope:player = { NOT = { ny_conf_member_of_brit = yes } } }
+}
+
+ny_conf_dip_none = {
+ scope = country
+ saved_scopes = { player }
+ is_shown = { NOT = { ny_conf_member_of_brit = yes } }
+}
+
+ny_conf_dip_office = {
+ scope = country
+ saved_scopes = { player }
+ is_shown = { ny_conf_has_shofet = yes }
+}
+
+ny_conf_dip_vacant = {
+ scope = country
+ saved_scopes = { player }
+ is_shown = { NOT = { ny_conf_has_shofet = yes } }
+}
+
+ny_conf_dip_invite = {
+ scope = country
+ saved_scopes = { player }
+ is_shown = { ny_conf_invitee_of_brit = yes scope:player = { ny_conf_can_invite = yes } }
+ is_valid = { ny_conf_invitee_of_brit = yes scope:player = { ny_conf_can_invite = yes } }
+ effect = { scope:player = { ny_conf_send_envoy = yes } }
+}
+
+ny_conf_dip_view = {
+ scope = country
+ saved_scopes = { player }
+ is_shown = { ny_conf_member_of_brit = yes }
+ is_valid = { ny_conf_member_of_brit = yes }
+ effect = { scope:player = { trigger_event = { id = ny_conf.1 } } }
+}
+
+ny_conf_dip_actions = {
+ scope = country
+ saved_scopes = { player }
+ is_shown = { OR = { ny_conf_member_of_brit = yes AND = { ny_conf_invitee_of_brit = yes scope:player = { ny_conf_charter_party = yes } } } }
+}
+
+ny_conf_tab_active = {
+ scope = country
+ is_shown = { ny_conf_is_active = yes }
+}
+
+ny_conf_tab_pending = {
+ scope = country
+ is_shown = { NOT = { ny_conf_is_active = yes } exists = c:MAM c:MAM = { has_variable = ny_conf_pending } }
+}
+
+ny_conf_tab_empty = {
+ scope = country
+ is_shown = { NOT = { ny_conf_is_active = yes } NOT = { exists = c:MAM c:MAM = { has_variable = ny_conf_pending } } }
+}
+
+ny_conf_tab_office = {
+ scope = country
+ is_shown = { ny_conf_has_shofet = yes }
+}
+
+ny_conf_tab_vacant = {
+ scope = country
+ is_shown = { NOT = { ny_conf_has_shofet = yes } }
+}
+
+ny_conf_tab_invite = {
+ scope = country
+ is_shown = { ny_conf_can_invite = yes }
+ is_valid = { ny_conf_can_invite = yes }
+ effect = { ny_conf_send_envoy = yes }
+}
+
+ny_conf_tab_leave = {
+ scope = country
+ is_shown = { ny_conf_member_of_brit = yes }
+ is_valid = { ny_conf_member_of_brit = yes }
+ effect = { trigger_event = { id = ny_conf.6 } }
+}

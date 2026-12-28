@@ -11,16 +11,15 @@ ny_conf.1 = {
   }
  }
  picture = welcoming_window_1
- trigger = { OR = { tag = MAM tag = MAN } }
+ trigger = { OR = { ny_conf_charter_party = yes ny_conf_is_active = yes } }
  option = {
   name = ny_conf_invite
   trigger = { ny_conf_can_invite = yes }
-  set_variable = { name = ny_conf_pending days = 30 }
-  c:MAN = { trigger_event = { id = ny_conf.2 days = 2 } }
+  ny_conf_send_envoy = yes
  }
  option = {
   name = ny_conf_leave
-  trigger = { ny_conf_is_active = yes }
+  trigger = { ny_conf_member_of_brit = yes }
   trigger_event = { id = ny_conf.6 }
  }
  option = {
@@ -84,7 +83,7 @@ ny_conf.6 = {
  title = ny_conf_title6
  desc = ny_conf_withdrawdesc
  picture = welcoming_window_1
- trigger = { ny_conf_is_active = yes }
+ trigger = { ny_conf_member_of_brit = yes }
  option = {
   name = ny_conf_confirm
   c:MAM = { remove_variable = ny_conf_compact set_variable = { name = ny_conf_recess days = 90 } }
