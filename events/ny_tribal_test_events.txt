@@ -1,0 +1,40 @@
+﻿namespace = ny_tribal_test
+ny_tribal_test.1 = {
+ type = country_event
+ title = ny_tribal_test.1.t
+ desc = ny_tribal_test.1.desc
+ picture = welcoming_window_1
+ trigger = { tag = MAM }
+ immediate = { ny_initialize_tribal = yes }
+ option = {
+  name = ny_tribal_test.1.a
+  trigger = { var:ny_tribal_version = 1 var:ny_confederation_trust = 55 var:ny_external_threat = 35 }
+ }
+ option = { name = ny_tribal_test.close }
+}
+ny_tribal_test.2 = {
+ type = country_event
+ title = ny_tribal_test.2.t
+ desc = ny_tribal_test.2.desc
+ picture = welcoming_window_1
+ trigger = { tag = MAM has_variable = ny_tribal_version }
+ immediate = { ny_tribal_cooperate = yes }
+ option = {
+  name = ny_tribal_test.2.a
+  trigger = { var:ny_confederation_trust = 60 var:ny_tribal_autonomy = 65 }
+ }
+ option = { name = ny_tribal_test.close }
+}
+ny_tribal_test.3 = {
+ type = country_event
+ title = ny_tribal_test.3.t
+ desc = ny_tribal_test.3.desc
+ picture = welcoming_window_1
+ trigger = { tag = MAM has_variable = ny_tribal_version }
+ immediate = { ny_initialize_tribal = yes }
+ option = {
+  name = ny_tribal_test.3.a
+  trigger = { var:ny_confederation_trust = 60 var:ny_external_threat = 35 }
+ }
+ option = { name = ny_tribal_test.close }
+}
