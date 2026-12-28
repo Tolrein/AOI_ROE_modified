@@ -149,11 +149,11 @@ base_window = {
  position = { 4 44 }
  visible = "[GetVariableSystem.HasValue( 'OverviewTabs', 'ny_conf_tab' )]"
 sub_header = { position = { 0 0 } size = { 680 32 } blockoverride "Title_text" { text = "ny_conf_tab_name" } }
-icon = { position = { 152 60 } size = { 56 56 }
+icon = { position = { 152 60 } size = { 56 56 } framesize = { 56 56 }
  texture = "[GetCountry('MAM').AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]"
  frame = "[GetCountry('MAM').AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]" }
 textbox = { position = { 152 125 } autoresize = yes using = BaseFontS using = Black_FontColor text = "[GetCountry('MAM').GetName]"  }
-icon = { position = { 464 60 } size = { 56 56 }
+icon = { position = { 464 60 } size = { 56 56 } framesize = { 56 56 }
  texture = "[GetCountry('MAN').AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]"
  frame = "[GetCountry('MAN').AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]" }
 textbox = { position = { 464 125 } autoresize = yes using = BaseFontS using = Black_FontColor text = "[GetCountry('MAN').GetName]"  }
