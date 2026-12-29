@@ -71,3 +71,8 @@ ny_era_pending_fraction = { value = 0 if = { limit = { var:ny_era_snapshot_total
 
 ny_era_election_half_seats = { value = var:ny_era_election_total divide = 2 }
 ny_era_election_half_members = { value = var:ny_era_election_members divide = 2 }
+
+ny_era_election_fraction = {
+ value = 0
+ if = { limit = { var:ny_conf_seat = { var:ny_era_election_total > 0 } } add = var:ny_era_election_support divide = var:ny_conf_seat.var:ny_era_election_total }
+}
