@@ -564,25 +564,4 @@ ny_era.99 = {
     }
 }
 
-ny_era.15 = {
-    type = country_event
-    title = ny_era_nominate
-    desc = ny_era_nominee
-    picture = welcoming_window_1
-    left_portrait = scope:ny_candidate
-    trigger = { ny_conf_live = yes var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } } current_ruler = { is_alive = yes is_adult = yes prisoner = no } }
-    immediate = { save_scope_as = ny_candidate_realm current_ruler = { save_scope_as = ny_candidate } }
-    option = {
-        name = ny_era_table_nomination
-        save_scope_as = ny_sponsor
-        var:ny_conf_seat = {
-            set_variable = { name = ny_era_candidate value = scope:ny_candidate }
-            set_variable = { name = ny_era_candidate_realm value = scope:ny_candidate_realm }
-            set_variable = { name = ny_era_motion value = 2 }
-            ny_era_open = yes
-        }
-    }
-    option = {
-        name = ny_era_adjourn
-    }
-}
+
