@@ -91,6 +91,8 @@ ny_era_tally = {
 }
 
 ny_era_pass = {
+    if = { limit = { var:ny_era_motion = 12 } set_variable = { name = ny_era_representation value = 1 } }
+    if = { limit = { var:ny_era_motion = 13 } set_variable = { name = ny_era_representation value = 0 } }
     if = {
         limit = {
             var:ny_era_motion = 1
@@ -252,6 +254,8 @@ ny_era_resolve = {
                     OR = {
                         var:ny_era_motion = 7
                         var:ny_era_motion = 8
+                        var:ny_era_motion = 12
+                        var:ny_era_motion = 13
                     } OR = {
                         AND = { var:ny_era_snapshot_rule = 0 var:ny_era_supermajority_margin >= 0 }
                         AND = { var:ny_era_snapshot_rule = 1 var:ny_era_seat_qualified_margin >= 0 var:ny_era_majority_margin > 0 }
@@ -279,6 +283,7 @@ ny_era_resolve = {
         set_variable = { name = ny_era_result value = 2 }
     }
     ny_era_clear_motion = yes
+    ny_era_refresh_seats = yes
 }
 
 ny_era_troops = {
