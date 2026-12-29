@@ -154,6 +154,20 @@ ny_era.10 = {
         }
     }
     option = {
+        name = ny_era_representation_12
+        trigger = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 0 NOT = { has_variable = ny_era_motion } } }
+        ai_chance = { factor = 0 }
+        save_scope_as = ny_sponsor
+        var:ny_conf_seat = { set_variable = { name = ny_era_motion value = 12 } ny_era_open = yes }
+    }
+    option = {
+        name = ny_era_representation_13
+        trigger = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 1 NOT = { has_variable = ny_era_motion } } }
+        ai_chance = { factor = 0 }
+        save_scope_as = ny_sponsor
+        var:ny_conf_seat = { set_variable = { name = ny_era_motion value = 13 } ny_era_open = yes }
+    }
+    option = {
         name = ny_era_adjourn
     }
 }
@@ -169,7 +183,12 @@ ny_era.22 = {
     option = {
         name = ny_era_support
         ai_chance = {
-            factor = 50 modifier = { factor = 2 war = yes } modifier = { factor = 2 var:ny_era_trust >= 60 } modifier = { factor = 0.5 var:ny_tribal_autonomy > 70 } modifier = { factor = 1.5 var:ny_conf_seat = { var:ny_era_authority >= 50 } }
+            factor = 50
+            modifier = { factor = 3 num_of_cities >= 10 var:ny_conf_seat = { var:ny_era_motion = 12 } }
+            modifier = { factor = 0.3 num_of_cities < 10 var:ny_conf_seat = { var:ny_era_motion = 12 } }
+            modifier = { factor = 3 num_of_cities < 10 var:ny_conf_seat = { var:ny_era_motion = 13 } }
+            modifier = { factor = 0.3 num_of_cities >= 10 var:ny_conf_seat = { var:ny_era_motion = 13 } }
+            modifier = { factor = 2 war = yes } modifier = { factor = 2 var:ny_era_trust >= 60 } modifier = { factor = 0.5 var:ny_tribal_autonomy > 70 } modifier = { factor = 1.5 var:ny_conf_seat = { var:ny_era_authority >= 50 } }
         }
         set_variable = { name = ny_era_ballot value = 1 }
     }
