@@ -163,12 +163,21 @@ scrollarea = {
    datamodel = "[Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.GetList('ny_conf_roll')]"
    item = {
     widget = {
-     size = { 620 40 } datacontext = "[Scope.Country]"
+     size = { 620 54 } datacontext = "[Scope.Country]"
      button = { size = { 36 36 } framesize = { 56 56 }
       texture = "[Country.AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]"
       frame = "[Country.AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]"
       onclick = "[OpenDiplomacy(Country.Self)]" }
-     textbox = { position = { 45 4 } size = { 570 30 } using = BaseFontS using = Black_FontColor text = "ny_era_member_row" }
+     textbox = { position = { 45 4 } size = { 570 22 } using = BaseFontS using = Black_FontColor text = "ny_era_member_row" }
+     widget = { position = { 45 27 } size = { 22 22 } datacontext = "[GetScriptedGui('ny_conf_gui_seat_1')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" button = { size = { 20 20 } framesize = { 56 56 } texture = "[Country.AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]" frame = "[Country.AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]" onclick = "[OpenDiplomacy(Country.Self)]" } }
+     widget = { position = { 70 27 } size = { 22 22 } datacontext = "[GetScriptedGui('ny_conf_gui_seat_2')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" button = { size = { 20 20 } framesize = { 56 56 } texture = "[Country.AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]" frame = "[Country.AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]" onclick = "[OpenDiplomacy(Country.Self)]" } }
+     widget = { position = { 95 27 } size = { 22 22 } datacontext = "[GetScriptedGui('ny_conf_gui_seat_3')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" button = { size = { 20 20 } framesize = { 56 56 } texture = "[Country.AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]" frame = "[Country.AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]" onclick = "[OpenDiplomacy(Country.Self)]" } }
+     widget = { position = { 120 27 } size = { 22 22 } datacontext = "[GetScriptedGui('ny_conf_gui_seat_4')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" button = { size = { 20 20 } framesize = { 56 56 } texture = "[Country.AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]" frame = "[Country.AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]" onclick = "[OpenDiplomacy(Country.Self)]" } }
+     widget = { position = { 145 27 } size = { 22 22 } datacontext = "[GetScriptedGui('ny_conf_gui_seat_5')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" button = { size = { 20 20 } framesize = { 56 56 } texture = "[Country.AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]" frame = "[Country.AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]" onclick = "[OpenDiplomacy(Country.Self)]" } }
+     widget = { position = { 170 27 } size = { 22 22 } datacontext = "[GetScriptedGui('ny_conf_gui_seat_6')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" button = { size = { 20 20 } framesize = { 56 56 } texture = "[Country.AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]" frame = "[Country.AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]" onclick = "[OpenDiplomacy(Country.Self)]" } }
+     widget = { position = { 195 27 } size = { 22 22 } datacontext = "[GetScriptedGui('ny_conf_gui_seat_7')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" button = { size = { 20 20 } framesize = { 56 56 } texture = "[Country.AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]" frame = "[Country.AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]" onclick = "[OpenDiplomacy(Country.Self)]" } }
+     widget = { position = { 220 27 } size = { 22 22 } datacontext = "[GetScriptedGui('ny_conf_gui_seat_8')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" button = { size = { 20 20 } framesize = { 56 56 } texture = "[Country.AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]" frame = "[Country.AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]" onclick = "[OpenDiplomacy(Country.Self)]" } }
+     widget = { position = { 245 27 } size = { 22 22 } datacontext = "[GetScriptedGui('ny_conf_gui_seat_9')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]" button = { size = { 20 20 } framesize = { 56 56 } texture = "[Country.AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]" frame = "[Country.AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]" onclick = "[OpenDiplomacy(Country.Self)]" } }
     }
    }
   }
