@@ -250,7 +250,11 @@ widget = {
 }
 widget = { size = { 680 520 } visible = "[GetVariableSystem.HasValue( 'NYCouncilPage', 'vote' )]"
 sub_header = { position = { 0 110 } size = { 680 32 } blockoverride "Title_text" { text = "ny_gui_tab_vote" } }
-textbox = { position = { 12 155 } size = { 650 45 } using = BaseFontS using = Black_FontColor text = "ny_gui_last_division" datacontext = "[GetScriptedGui('ny_conf_gui_last_division')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
+textbox = { position = { 12 155 } size = { 650 52 } using = BaseFontS using = Black_FontColor text = "ny_gui_history_1" datacontext = "[GetScriptedGui('ny_conf_gui_history_1')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
+textbox = { position = { 12 210 } size = { 650 52 } using = BaseFontS using = Black_FontColor text = "ny_gui_history_2" datacontext = "[GetScriptedGui('ny_conf_gui_history_2')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
+textbox = { position = { 12 265 } size = { 650 52 } using = BaseFontS using = Black_FontColor text = "ny_gui_history_3" datacontext = "[GetScriptedGui('ny_conf_gui_history_3')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
+textbox = { position = { 12 320 } size = { 650 52 } using = BaseFontS using = Black_FontColor text = "ny_gui_history_4" datacontext = "[GetScriptedGui('ny_conf_gui_history_4')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
+textbox = { position = { 12 375 } size = { 650 52 } using = BaseFontS using = Black_FontColor text = "ny_gui_history_5" datacontext = "[GetScriptedGui('ny_conf_gui_history_5')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
 textbox = { position = { 12 155 } size = { 650 25 } using = BaseFontS using = Black_FontColor text = "ny_gui_no_division" datacontext = "[GetScriptedGui('ny_conf_gui_no_division')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
 textbox = { position = { 12 155 } size = { 650 22 } using = BaseFontS using = Black_FontColor text = "ny_conf_gui_division_label" datacontext = "[GetScriptedGui('ny_conf_gui_division')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
 widget = { position = { 12 190 } size = { 650 42 } datacontext = "[GetScriptedGui('ny_conf_gui_division')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]"
