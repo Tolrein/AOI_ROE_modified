@@ -52,12 +52,30 @@ ny_conf_gui_seat_9 = { scope = country is_shown = { ny_conf_live = yes var:ny_er
 
 ny_conf_gui_threshold_unanimous = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion OR = { var:ny_era_motion = 1 var:ny_era_motion = 5 var:ny_era_motion = 9 } } } }
 
-ny_conf_gui_threshold_qualified_equal = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion OR = { var:ny_era_motion = 7 var:ny_era_motion = 8 var:ny_era_motion = 12 var:ny_era_motion = 13 } var:ny_era_snapshot_rule = 0 } } }
+ny_conf_gui_threshold_qualified_equal = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion OR = { var:ny_era_motion = 3 var:ny_era_motion = 7 var:ny_era_motion = 8 var:ny_era_motion = 12 var:ny_era_motion = 13 } var:ny_era_snapshot_rule = 0 } } }
 
-ny_conf_gui_threshold_qualified_weighted = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion OR = { var:ny_era_motion = 7 var:ny_era_motion = 8 var:ny_era_motion = 12 var:ny_era_motion = 13 } var:ny_era_snapshot_rule = 1 } } }
+ny_conf_gui_threshold_qualified_weighted = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion OR = { var:ny_era_motion = 3 var:ny_era_motion = 7 var:ny_era_motion = 8 var:ny_era_motion = 12 var:ny_era_motion = 13 } var:ny_era_snapshot_rule = 1 } } }
 
-ny_conf_gui_threshold_simple = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion OR = { var:ny_era_motion = 2 var:ny_era_motion = 3 var:ny_era_motion = 4 var:ny_era_motion = 6 var:ny_era_motion = 10 var:ny_era_motion = 11 } var:ny_era_snapshot_rule = 0 } } }
+ny_conf_gui_threshold_simple = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion OR = { var:ny_era_motion = 2 var:ny_era_motion = 4 var:ny_era_motion = 6 var:ny_era_motion = 10 var:ny_era_motion = 11 } var:ny_era_snapshot_rule = 0 } } }
 
-ny_conf_gui_threshold_double = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion OR = { var:ny_era_motion = 2 var:ny_era_motion = 3 var:ny_era_motion = 4 var:ny_era_motion = 6 var:ny_era_motion = 10 var:ny_era_motion = 11 } var:ny_era_snapshot_rule = 1 var:ny_era_level < 3 } } }
+ny_conf_gui_threshold_double = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion OR = { var:ny_era_motion = 2 var:ny_era_motion = 4 var:ny_era_motion = 6 var:ny_era_motion = 10 var:ny_era_motion = 11 } var:ny_era_snapshot_rule = 1 var:ny_era_level < 3 } } }
 
-ny_conf_gui_threshold_weighted = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion OR = { var:ny_era_motion = 2 var:ny_era_motion = 3 var:ny_era_motion = 4 var:ny_era_motion = 6 var:ny_era_motion = 10 var:ny_era_motion = 11 } var:ny_era_snapshot_rule = 1 var:ny_era_level >= 3 } } }
+ny_conf_gui_threshold_weighted = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion OR = { var:ny_era_motion = 2 var:ny_era_motion = 4 var:ny_era_motion = 6 var:ny_era_motion = 10 var:ny_era_motion = 11 } var:ny_era_snapshot_rule = 1 var:ny_era_level >= 3 } } }
+
+ny_conf_gui_nominate_ruler = {
+ scope = country
+ saved_scopes = { player }
+ is_shown = { ny_conf_live = yes is_subject = no var:ny_conf_seat = scope:player.var:ny_conf_seat scope:player = { ny_conf_live = yes NOT = { ny_conf_has_shofet = yes } var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } } } current_ruler = { is_alive = yes is_adult = yes prisoner = no } }
+ is_valid = { ny_conf_live = yes is_subject = no var:ny_conf_seat = scope:player.var:ny_conf_seat scope:player = { ny_conf_live = yes NOT = { ny_conf_has_shofet = yes } var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } } } current_ruler = { is_alive = yes is_adult = yes prisoner = no } }
+ effect = {
+  save_scope_as = ny_candidate_realm
+  current_ruler = { save_scope_as = ny_candidate }
+  scope:player = { save_scope_as = ny_sponsor }
+  var:ny_conf_seat = {
+   set_variable = { name = ny_era_candidate value = scope:ny_candidate }
+   set_variable = { name = ny_era_candidate_realm value = scope:ny_candidate_realm }
+   set_variable = { name = ny_era_motion value = 2 }
+   ny_era_open = yes
+  }
+ }
+}
