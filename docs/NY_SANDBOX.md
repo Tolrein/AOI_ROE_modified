@@ -1,5 +1,8 @@
-# Confederation sandbox
+# Sandbox wyborczy
 
-Disposable fresh save only. Play MAM. Console: `event ny_sandbox.1 MAM` creates seven-member confederation only if all seven tags exist, are independent and are not already active members. Existing legacy compact may prevent setup; do not bypass the guard on a real save. `event ny_sandbox.2 MAM` resolves the current round early. `event ny_sandbox.3 MAM` simulates vacancy without killing the ruler. No automatic startup hooks. Reload the original save to reset; no destructive reset command.
+Użyj kopii zapisu Judy. Polecenie zmienia dyplomację w tej kampanii: MAP zostanie zwolnione z zależności od MBG. Zwykła rozgrywka zachowuje wymóg niepodległości.
 
-Check member count, frozen mandates, candidate portraits, one ballot per member, two finalists, strength tie-break, elected realm, vacancy, save/reload. Actual mandates derive from territories; synthetic weights and automatic assertions are not yet implemented. Engine syntax and console invocation require runtime verification.
+1. W świeżej kampanii lub przy bezczynnej jednoosobowej radzie Judy wpisz jako Juda `event ny_sandbox.1`. Konsola potwierdza wywołanie, szczegóły znajdziesz po wyszukaniu `NYSB` w katalogu logs (przeszukaj wszystkie pliki *.log). Każde blokujące państwo otrzymuje osobny wpis. Aktywna obca konfederacja lub ponowna inicjalizacja blokuje przygotowanie.
+2. Council powinien pokazać siedmiu członków. Przy rozkładzie terytoriów z 22 IV 437 suma wynosi 21. Shofet powinien pokazać kandydatów spośród żyjących, pełnoletnich, wolnych władców. Oddaj głos i sprawdź poparcie oraz blokadę drugiego głosu tego samego państwa.
+3. Na kopii zapisu wpisz `event ny_sandbox.2`, aby zakończyć jedną turę. Przy braku podwójnej większości i co najmniej dwóch kandydatach sprawdź obu finalistów oraz możliwość ponownego głosu. Ponowne wywołanie rozstrzyga drugą turę. Sprawdź osobę i państwo zwycięzcy po zapisaniu i wczytaniu. Na oddzielnej kopii sprawdź ścieżkę bezpośredniej większości w pierwszej turze.
+4. `event ny_sandbox.3` opróżnia urząd i wywołuje kontrolę wyborów. Wczytanie pierwotnego zapisu cofa cały eksperyment.
