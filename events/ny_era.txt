@@ -570,7 +570,7 @@ ny_era.61 = {
     type = country_event
     title = ny_era_elected_title
     desc = ny_era_elected_desc
-    picture = welcoming_window_1
+    picture = ny_shofet_elected
     left_portrait = scope:ny_elected_shofet
     option = { name = ny_era_elected_acknowledge }
 }
