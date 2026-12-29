@@ -12,6 +12,7 @@ ny_era_election_prepare = {
         remove_variable = ny_era_election_choice
         remove_variable = ny_era_election_candidate
         set_variable = { name = ny_era_election_weight value = var:ny_era_seats }
+        set_variable = { name = ny_era_election_strength value = num_of_cities }
         set_variable = { name = ny_era_election_support value = 0 }
         set_variable = { name = ny_era_election_support_states value = 0 }
         if = {
@@ -92,6 +93,41 @@ ny_era_election_rank = {
         else_if = {
             limit = { var:ny_era_election_support = scope:ny_host.var:ny_era_election_second_score }
             scope:ny_host = { change_variable = { name = ny_era_election_second_ties add = 1 } }
+        }
+    }
+}
+
+# Final-round deadlock: support, supporting states, then territorial strength.
+# Territorial count is an interim strength proxy independent of representation law.
+ny_era_election_break_tie = {
+    save_scope_as = ny_host
+    remove_variable = ny_era_election_winner
+    set_variable = { name = ny_era_election_best_states value = -1 }
+    set_variable = { name = ny_era_election_best_strength value = -1 }
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = {
+            ny_era_roll_member = yes
+            exists = var:ny_era_election_candidate
+            current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes }
+            var:ny_era_election_support = scope:ny_host.var:ny_era_election_first_score
+        }
+        save_scope_as = ny_tie_candidate
+        if = {
+            limit = {
+                OR = {
+                    var:ny_era_election_support_states > scope:ny_host.var:ny_era_election_best_states
+                    AND = {
+                        var:ny_era_election_support_states = scope:ny_host.var:ny_era_election_best_states
+                        var:ny_era_election_strength > scope:ny_host.var:ny_era_election_best_strength
+                    }
+                }
+            }
+            scope:ny_host = {
+                set_variable = { name = ny_era_election_winner value = scope:ny_tie_candidate }
+                set_variable = { name = ny_era_election_best_states value = scope:ny_tie_candidate.var:ny_era_election_support_states }
+                set_variable = { name = ny_era_election_best_strength value = scope:ny_tie_candidate.var:ny_era_election_strength }
+            }
         }
     }
 }
