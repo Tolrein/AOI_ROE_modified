@@ -33,6 +33,8 @@
 }
 
 ny_era_open = {
+    ny_era_refresh_seats = yes
+    set_variable = { name = ny_era_snapshot_total value = var:ny_era_total_seats }
     save_scope_as = ny_host
     set_variable = { name = ny_era_sponsor value = scope:ny_sponsor }
     set_variable = { name = ny_era_deadline days = 30 }
@@ -42,6 +44,7 @@ ny_era_open = {
             ny_era_roll_member = yes
         }
         set_variable = { name = ny_era_ballot value = 0 }
+        set_variable = { name = ny_era_snapshot_seats value = var:ny_era_seats }
     }
     every_in_list = {
         variable = ny_conf_roll
@@ -71,6 +74,7 @@ ny_era_tally = {
     save_scope_as = ny_host
     ny_era_count = yes
     set_variable = { name = ny_era_yes value = 0 }
+    set_variable = { name = ny_era_yes_seats value = 0 }
     every_in_list = {
         variable = ny_conf_roll
         limit = {
@@ -78,6 +82,7 @@ ny_era_tally = {
         }
         scope:ny_host = {
             change_variable = { name = ny_era_yes add = 1 }
+            change_variable = { name = ny_era_yes_seats add = prev.var:ny_era_snapshot_seats }
         }
     }
 }
@@ -282,6 +287,7 @@ ny_era_troops = {
 }
 
 ny_era_upkeep = {
+    if = { limit = { NOT = { has_variable = ny_era_motion } } ny_era_refresh_seats = yes }
     set_variable = { name = ny_era_score value = ny_era_integration_score }
 save_scope_as = ny_host
 every_in_list = {
