@@ -107,3 +107,6 @@
  ny_gui_election_summary:0 "Round [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_election_round').GetValue|0] of 2 | [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_election_total').GetValue|0] mandates | [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_election_members').GetValue|0] members"
  ny_gui_election_candidate_name:0 "[Country.GetName]"
  ny_gui_election_candidate_support:0 "Support: [Country.MakeScope.Var('ny_era_election_support').GetValue|0] mandates | [Country.MakeScope.Var('ny_era_election_support_states').GetValue|0] members"
+
+ ny_gui_election_selected:0 "Your vote recorded"
+ ny_gui_election_closed:0 "Election completed. The Shofet has assumed office."
