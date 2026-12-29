@@ -1,4 +1,4 @@
 ﻿ny_shofet_elected = {
     theme = Honor
-    picture = "gfx/interface/event_window/ny_shofet_elected.dds"
+    picture = "gfx/interface/event_window/Event_throneroom_king_on_throne_a_few_councilors_nearby.dds"
 }

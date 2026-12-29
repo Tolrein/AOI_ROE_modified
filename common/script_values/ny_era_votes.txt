@@ -61,20 +61,21 @@ ny_era_seat_supermajority_margin = {
  subtract = { value = var:ny_era_snapshot_total multiply = 2 }
 }
 
-ny_era_yes_fraction = { value = 0 if = { limit = { var:ny_era_snapshot_total > 0 } add = var:ny_era_yes_seats divide = var:ny_era_snapshot_total } }
+# Native fixed_size_progressbar uses a 0-100 display scale.
+ny_era_yes_fraction = { value = 0 if = { limit = { var:ny_era_snapshot_total > 0 } add = var:ny_era_yes_seats multiply = 100 divide = var:ny_era_snapshot_total } }
 
-ny_era_no_fraction = { value = 0 if = { limit = { var:ny_era_snapshot_total > 0 } add = var:ny_era_no_seats divide = var:ny_era_snapshot_total } }
+ny_era_no_fraction = { value = 0 if = { limit = { var:ny_era_snapshot_total > 0 } add = var:ny_era_no_seats multiply = 100 divide = var:ny_era_snapshot_total } }
 
-ny_era_abstain_fraction = { value = 0 if = { limit = { var:ny_era_snapshot_total > 0 } add = var:ny_era_abstain_seats divide = var:ny_era_snapshot_total } }
+ny_era_abstain_fraction = { value = 0 if = { limit = { var:ny_era_snapshot_total > 0 } add = var:ny_era_abstain_seats multiply = 100 divide = var:ny_era_snapshot_total } }
 
-ny_era_pending_fraction = { value = 0 if = { limit = { var:ny_era_snapshot_total > 0 } add = var:ny_era_pending_seats divide = var:ny_era_snapshot_total } }
+ny_era_pending_fraction = { value = 0 if = { limit = { var:ny_era_snapshot_total > 0 } add = var:ny_era_pending_seats multiply = 100 divide = var:ny_era_snapshot_total } }
 
 ny_era_election_half_seats = { value = var:ny_era_election_total divide = 2 }
 ny_era_election_half_members = { value = var:ny_era_election_members divide = 2 }
 
 ny_era_election_fraction = {
  value = 0
- if = { limit = { var:ny_conf_seat = { var:ny_era_election_total > 0 } } add = var:ny_era_election_support divide = var:ny_conf_seat.var:ny_era_election_total }
+ if = { limit = { var:ny_conf_seat = { var:ny_era_election_total > 0 } } add = var:ny_era_election_support multiply = 100 divide = var:ny_conf_seat.var:ny_era_election_total }
 }
 
 ny_era_election_cmp_1 = { value = var:ny_era_election_support subtract = scope:ny_host.var:ny_era_election_first_score }
