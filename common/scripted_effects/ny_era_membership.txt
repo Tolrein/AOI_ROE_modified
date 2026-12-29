@@ -1,0 +1,242 @@
+﻿ny_era_seed = {
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_centralization
+            }
+        }
+        set_variable = { name = ny_centralization value = 35 }
+    }
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_tribal_autonomy
+            }
+        }
+        set_variable = { name = ny_tribal_autonomy value = 65 }
+    }
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_israelite_identity
+            }
+        }
+        set_variable = { name = ny_israelite_identity value = 50 }
+    }
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_era_trust
+            }
+        }
+        set_variable = { name = ny_era_trust value = 50 }
+    }
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_era_ready
+            }
+        }
+        set_variable = { name = ny_era_ready value = 50 }
+    }
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_era_royal
+            }
+        }
+        set_variable = { name = ny_era_royal value = 25 }
+    }
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_era_threat
+            }
+        }
+        set_variable = { name = ny_era_threat value = 0 }
+    }
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_era_authority
+            }
+        }
+        set_variable = { name = ny_era_authority value = 0 }
+    }
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_era_cohesion
+            }
+        }
+        set_variable = { name = ny_era_cohesion value = 50 }
+    }
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_era_level
+            }
+        }
+        set_variable = { name = ny_era_level value = 1 }
+    }
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_era_fund
+            }
+        }
+        set_variable = { name = ny_era_fund value = 0 }
+    }
+}
+
+ny_era_join = {
+    scope:ny_host = { ny_era_clear_motion = yes }
+    ny_era_seed = yes
+    save_scope_as = ny_member
+    set_variable = { name = ny_conf_seat value = scope:ny_host }
+    scope:ny_host = {
+        add_to_variable_list = {
+            name = ny_conf_roll
+            target = scope:ny_member
+        }
+    }
+    remove_variable = ny_conf_offer
+}
+
+ny_era_found = {
+    ny_era_clear_motion = yes
+    remove_variable = ny_era_quiet_ai
+    remove_variable = ny_era_result
+    save_scope_as = ny_host
+    every_country = {
+        limit = {
+            scope:ny_host = {
+                is_target_in_variable_list = {
+                    name = ny_conf_roll target = prev
+                }
+            }
+        }
+        save_scope_as = ny_stale
+        scope:ny_host = {
+            remove_list_variable = {
+                name = ny_conf_roll target = scope:ny_stale
+            }
+        }
+    }
+    save_scope_as = ny_host
+    ny_era_join = yes
+    set_variable = { name = ny_era_size value = 1 }
+    trigger_event = { id = ny_era.90 days = 30 }
+}
+
+ny_era_migrate = {
+    if = {
+        limit = {
+            ny_conf_legacy = yes
+        }
+        c:MAM = { remove_variable = ny_conf_compact ny_era_found = yes }
+        if = { limit = { exists = c:MAN } c:MAN = { ny_era_join = yes } c:MAM = { set_variable = { name = ny_era_size value = 2 } } }
+    }
+}
+
+ny_era_prepare = {
+    ny_era_migrate = yes
+    if = {
+        limit = {
+            has_variable = ny_conf_seat NOT = {
+                ny_conf_live = yes
+            }
+        }
+        remove_variable = ny_conf_seat
+    }
+    ny_era_seed = yes
+}
+
+ny_era_count = {
+    save_scope_as = ny_host
+    set_variable = { name = ny_era_size value = 0 }
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = {
+            ny_era_roll_member = yes
+        }
+        scope:ny_host = {
+            change_variable = { name = ny_era_size add = 1 }
+        }
+    }
+}
+
+ny_era_clear_motion = {
+    remove_variable = ny_era_motion
+    remove_variable = ny_era_target
+    remove_variable = ny_era_sponsor
+    remove_variable = ny_era_candidate
+    remove_variable = ny_era_deadline
+}
+
+ny_era_leave = {
+    var:ny_conf_seat = { ny_era_clear_motion = yes }
+    save_scope_as = ny_member
+    var:ny_conf_seat = {
+        save_scope_as = ny_host
+        remove_list_variable = {
+            name = ny_conf_roll
+            target = scope:ny_member
+        }
+    }
+    remove_variable = ny_conf_seat
+    remove_variable = ny_era_ballot
+    scope:ny_host = {
+        ny_era_count = yes
+    }
+}
+
+ny_era_dissolve = {
+    remove_variable = ny_era_founder
+    remove_variable = ny_era_war_authorized
+    remove_variable = ny_era_charter
+    save_scope_as = ny_host
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = {
+            var:ny_conf_seat = scope:ny_host
+        }
+        remove_variable = ny_conf_seat
+        remove_variable = ny_era_ballot
+    }
+    remove_variable = ny_conf_seat
+    remove_variable = ny_conf_shofet
+    ny_era_clear_motion = yes
+    remove_variable = ny_era_mandate
+    remove_variable = ny_era_crisis
+}
+
+ny_era_respond_yes = {
+    var:ny_conf_offer = {
+        save_scope_as = ny_host
+    }
+    if = {
+        limit = {
+            exists = scope:ny_host NOT = {
+                ny_conf_live = yes
+            } is_subject = no scope:ny_host = {
+                is_subject = no NOT = {
+                    war_with = scope:ny_member
+                }
+            }
+        }
+        ny_era_join = yes
+        scope:ny_host = {
+            ny_era_count = yes
+            trigger_event = { id = ny_era.33 }
+        }
+    }
+    remove_variable = ny_conf_offer
+}
+
+ny_era_respond_no = {
+    var:ny_conf_offer = {
+        trigger_event = { id = ny_era.34 }
+    }
+    remove_variable = ny_conf_offer
+}

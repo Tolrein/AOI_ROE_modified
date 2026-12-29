@@ -1,0 +1,51 @@
+﻿ny_era_triple_yes = {
+    value = var:ny_era_yes
+    multiply = 3
+}
+
+ny_era_double_yes = {
+    value = var:ny_era_yes
+    multiply = 2
+}
+
+ny_era_double_size = {
+    value = var:ny_era_size
+    multiply = 2
+}
+
+ny_era_integration_score = {
+    value = 15
+    add = {
+        value = var:ny_era_cohesion
+        multiply = 0.25
+    }
+    add = {
+        value = var:ny_israelite_identity
+        multiply = 0.2
+    }
+    add = {
+        value = var:ny_centralization
+        multiply = 0.2
+    }
+    add = {
+        value = var:ny_tribal_autonomy
+        multiply = -0.15
+    }
+    add = {
+        value = var:ny_era_threat
+        multiply = 0.05
+    }
+    add = {
+        value = var:ny_era_royal
+        multiply = 0.15
+    }
+}
+
+ny_era_majority_margin = {
+    value = ny_era_double_yes
+    subtract = var:ny_era_size
+}
+ny_era_supermajority_margin = {
+    value = ny_era_triple_yes
+    subtract = ny_era_double_size
+}

@@ -1,0 +1,593 @@
+﻿namespace = ny_era
+
+ny_era.1 = {
+    type = country_event
+    immediate = { ny_era_prepare = yes }
+    title = ny_era_t1
+    desc = ny_era_d1
+    picture = welcoming_window_1
+    option = {
+        name = ny_era_constitute_a_tribal_compact
+        trigger = {
+            NOT = {
+                ny_conf_live = yes
+            } is_subject = no
+        }
+        ny_era_found = yes
+    }
+    option = {
+        name = ny_era_propose_a_resolution
+        trigger = {
+            ny_conf_live = yes var:ny_conf_seat = {
+                NOT = {
+                    has_variable = ny_era_motion
+                }
+            }
+        }
+        trigger_event = { id = ny_era.10 }
+    }
+    option = {
+        name = ny_era_cast_a_ballot
+        trigger = {
+            ny_conf_live = yes var:ny_conf_seat = {
+                has_variable = ny_era_motion
+            }
+        }
+        trigger_event = { id = ny_era.22 }
+    }
+    option = {
+        name = ny_era_read_the_minutes
+        trigger = {
+            ny_conf_live = yes
+        }
+        trigger_event = { id = ny_era.26 }
+    }
+    option = {
+        name = ny_era_discuss_withdrawal
+        trigger = {
+            ny_conf_live = yes
+        }
+        trigger_event = { id = ny_conf.6 }
+    }
+    option = {
+        name = ny_era_close_council
+    }
+}
+
+ny_era.10 = {
+    type = country_event
+    trigger = { ny_conf_live = yes var:ny_conf_seat = {
+            NOT = {
+                has_variable = ny_era_motion
+            }
+        } }
+    title = ny_era_t10
+    desc = ny_era_d10
+    picture = welcoming_window_1
+    option = {
+        name = ny_era_election_of_a_shofet
+        trigger = {
+            NOT = {
+                ny_conf_has_shofet = yes
+            } any_character = { ny_era_eligible = yes }
+        }
+        trigger_event = { id = ny_era.15 }
+    }
+    option = {
+        name = ny_era_recall_of_the_shofet
+        trigger = {
+            ny_conf_has_shofet = yes
+        }
+        save_scope_as = ny_sponsor
+        var:ny_conf_seat = {
+            set_variable = { name = ny_era_motion value = 3 }
+            ny_era_open = yes
+        }
+    }
+    option = {
+        name = ny_era_common_defence
+        save_scope_as = ny_sponsor
+        var:ny_conf_seat = {
+            set_variable = { name = ny_era_motion value = 4 }
+            ny_era_open = yes
+        }
+    }
+    option = {
+        name = ny_era_offensive_mandate
+        save_scope_as = ny_sponsor
+        var:ny_conf_seat = {
+            set_variable = { name = ny_era_motion value = 5 }
+            ny_era_open = yes
+        }
+    }
+    option = {
+        name = ny_era_fortifications
+        save_scope_as = ny_sponsor
+        var:ny_conf_seat = {
+            set_variable = { name = ny_era_motion value = 6 }
+            ny_era_open = yes
+        }
+    }
+    option = {
+        name = ny_era_common_treasury
+        save_scope_as = ny_sponsor
+        var:ny_conf_seat = {
+            set_variable = { name = ny_era_motion value = 7 }
+            ny_era_open = yes
+        }
+    }
+    option = {
+        name = ny_era_closer_integration
+        trigger = {
+            ny_conf_live = yes var:ny_conf_seat = {
+                var:ny_era_level < 3
+            }
+        }
+        save_scope_as = ny_sponsor
+        var:ny_conf_seat = {
+            set_variable = { name = ny_era_motion value = 8 }
+            ny_era_open = yes
+        }
+    }
+    option = {
+        name = ny_era_monarchy_debate
+        trigger = {
+            ny_conf_live = yes var:ny_conf_seat = {
+                var:ny_era_level = 3
+            }
+        }
+        save_scope_as = ny_sponsor
+        var:ny_conf_seat = {
+            set_variable = { name = ny_era_motion value = 9 }
+            ny_era_open = yes
+        }
+    }
+    option = {
+        name = ny_era_renew_the_mandate
+        trigger = {
+            ny_conf_has_shofet = yes
+        }
+        save_scope_as = ny_sponsor
+        var:ny_conf_seat = {
+            set_variable = { name = ny_era_motion value = 11 }
+            ny_era_open = yes
+        }
+    }
+    option = {
+        name = ny_era_adjourn
+    }
+}
+
+ny_era.22 = {
+    type = country_event
+    trigger = { ny_conf_live = yes var:ny_conf_seat = {
+            has_variable = ny_era_deadline
+        } }
+    title = ny_era_t22
+    desc = ny_era_d22
+    picture = welcoming_window_1
+    option = {
+        name = ny_era_support
+        ai_chance = {
+            factor = 50 modifier = { factor = 2 war = yes } modifier = { factor = 2 var:ny_era_trust >= 60 } modifier = { factor = 0.5 var:ny_tribal_autonomy > 70 } modifier = { factor = 1.5 var:ny_conf_seat = { var:ny_era_authority >= 50 } }
+        }
+        set_variable = { name = ny_era_ballot value = 1 }
+    }
+    option = {
+        name = ny_era_oppose
+        ai_chance = {
+            factor = 35 modifier = { factor = 2 has_war_exhaustion >= 4 }
+        }
+        set_variable = { name = ny_era_ballot value = 2 }
+    }
+    option = {
+        name = ny_era_abstain
+        ai_chance = {
+            factor = 10
+        }
+        set_variable = { name = ny_era_ballot value = 3 }
+    }
+}
+
+ny_era.23 = {
+    type = country_event
+    hidden = yes
+    trigger = {
+        has_variable = ny_era_motion NOT = {
+            has_variable = ny_era_deadline
+        }
+    }
+    immediate = {
+        ny_era_resolve = yes
+    }
+}
+
+ny_era.26 = {
+    type = country_event
+    title = ny_era_t26
+    desc = ny_era_d26
+    picture = welcoming_window_1
+    option = {
+        name = ny_era_resolution_adopted
+        trigger = {
+            ny_conf_live = yes var:ny_conf_seat = {
+                var:ny_era_result = 1
+            }
+        }
+    }
+    option = {
+        name = ny_era_resolution_rejected
+        trigger = {
+            ny_conf_live = yes var:ny_conf_seat = {
+                var:ny_era_result = 2
+            }
+        }
+    }
+    option = {
+        name = ny_era_no_completed_division
+        trigger = {
+            ny_conf_live = yes var:ny_conf_seat = {
+                NOT = {
+                    has_variable = ny_era_result
+                }
+            }
+        }
+    }
+    option = {
+        name = ny_era_return_to_council
+        trigger_event = { id = ny_era.1 }
+    }
+}
+
+ny_era.32 = {
+    type = country_event
+    trigger = { exists = var:ny_conf_offer }
+    title = ny_era_t32
+    desc = ny_era_d32
+    picture = welcoming_window_1
+    option = {
+        name = ny_era_accept_the_compact
+        trigger = {
+            is_subject = no
+        }
+        ai_chance = {
+            factor = 50 modifier = { factor = 2 war = yes }
+        }
+        save_scope_as = ny_member
+        ny_era_respond_yes = yes
+    }
+    option = {
+        name = ny_era_refuse_the_compact
+        ai_chance = {
+            factor = 30
+        }
+        ny_era_respond_no = yes
+    }
+}
+
+ny_era.33 = {
+    type = country_event
+    title = ny_era_t33
+    desc = ny_era_d33
+    picture = welcoming_window_1
+    option = {
+        name = ny_era_acknowledge
+    }
+}
+
+ny_era.34 = {
+    type = country_event
+    title = ny_era_t34
+    desc = ny_era_d34
+    picture = welcoming_window_1
+    option = {
+        name = ny_era_acknowledge
+    }
+}
+
+ny_era.42 = {
+    type = country_event
+    trigger = { ny_conf_live = yes }
+    title = ny_era_t42
+    desc = ny_era_d42
+    picture = welcoming_window_1
+    option = {
+        name = ny_era_equip_a_contingent
+        trigger = {
+            treasury >= 5 manpower >= 0.5
+        }
+        ny_era_troops = yes
+    }
+    option = {
+        name = ny_era_withhold_the_contingent
+        trigger = {
+            OR = {
+                ny_conf_live = yes var:ny_conf_seat = {
+                    var:ny_era_level < 3
+                }
+                treasury < 5
+                manpower < 0.5
+            }
+        }
+        change_variable = { name = ny_era_trust add = -5 }
+        if = {
+            limit = {
+                var:ny_era_trust < 0
+            }
+            set_variable = { name = ny_era_trust value = 0 }
+        }
+        if = {
+            limit = {
+                var:ny_era_trust > 100
+            }
+            set_variable = { name = ny_era_trust value = 100 }
+        }
+    }
+}
+
+ny_era.48 = {
+    type = country_event
+    title = ny_era_t48
+    desc = ny_era_d48
+    picture = welcoming_window_1
+    option = {
+        name = ny_era_issue_a_royal_charter
+        set_variable = { name = ny_era_charter value = 1 }
+    }
+    option = {
+        name = ny_era_retain_the_compact
+        change_variable = { name = ny_era_cohesion add = 5 }
+        if = {
+            limit = {
+                var:ny_era_cohesion < 0
+            }
+            set_variable = { name = ny_era_cohesion value = 0 }
+        }
+        if = {
+            limit = {
+                var:ny_era_cohesion > 100
+            }
+            set_variable = { name = ny_era_cohesion value = 100 }
+        }
+    }
+    option = {
+        name = ny_era_negotiate_a_limited_mandate
+        set_variable = { name = ny_era_charter value = 2 }
+    }
+}
+
+ny_era.51 = {
+    type = country_event
+    trigger = { var:ny_era_crisis = 1 }
+    title = ny_era_t51
+    desc = ny_era_d51
+    picture = welcoming_window_1
+    option = {
+        name = ny_era_negotiate_a_settlement
+        trigger = {
+            treasury >= 15
+        }
+        add_treasury = -15
+        ny_era_crisis_success = yes
+    }
+    option = {
+        name = ny_era_commit_a_defence_force
+        trigger = {
+            treasury >= 5 manpower >= 0.5
+        }
+        ny_era_troops = yes
+        ny_era_crisis_success = yes
+    }
+    option = {
+        name = ny_era_convene_the_elders
+        trigger = {
+            ny_conf_live = yes var:ny_conf_seat = {
+                NOT = {
+                    has_variable = ny_era_motion
+                }
+            }
+        }
+        trigger_event = { id = ny_era.10 }
+        trigger_event = { id = ny_era.60 days = 35 }
+    }
+    option = {
+        name = ny_era_accept_the_losses
+        ny_era_crisis_failure = yes
+    }
+}
+
+ny_era.52 = {
+    type = country_event
+    trigger = { var:ny_era_crisis = 2 }
+    title = ny_era_t52
+    desc = ny_era_d52
+    picture = welcoming_window_1
+    option = {
+        name = ny_era_negotiate_a_settlement
+        trigger = {
+            treasury >= 15
+        }
+        add_treasury = -15
+        ny_era_crisis_success = yes
+    }
+    option = {
+        name = ny_era_commit_a_defence_force
+        trigger = {
+            treasury >= 5 manpower >= 0.5
+        }
+        ny_era_troops = yes
+        ny_era_crisis_success = yes
+    }
+    option = {
+        name = ny_era_convene_the_elders
+        trigger = {
+            ny_conf_live = yes var:ny_conf_seat = {
+                NOT = {
+                    has_variable = ny_era_motion
+                }
+            }
+        }
+        trigger_event = { id = ny_era.10 }
+        trigger_event = { id = ny_era.60 days = 35 }
+    }
+    option = {
+        name = ny_era_accept_the_losses
+        ny_era_crisis_failure = yes
+    }
+}
+
+ny_era.53 = {
+    type = country_event
+    trigger = { var:ny_era_crisis = 3 }
+    title = ny_era_t53
+    desc = ny_era_d53
+    picture = welcoming_window_1
+    option = {
+        name = ny_era_negotiate_a_settlement
+        trigger = {
+            treasury >= 15
+        }
+        add_treasury = -15
+        ny_era_crisis_success = yes
+    }
+    option = {
+        name = ny_era_commit_a_defence_force
+        trigger = {
+            treasury >= 5 manpower >= 0.5
+        }
+        ny_era_troops = yes
+        ny_era_crisis_success = yes
+    }
+    option = {
+        name = ny_era_convene_the_elders
+        trigger = {
+            ny_conf_live = yes var:ny_conf_seat = {
+                NOT = {
+                    has_variable = ny_era_motion
+                }
+            }
+        }
+        trigger_event = { id = ny_era.10 }
+        trigger_event = { id = ny_era.60 days = 35 }
+    }
+    option = {
+        name = ny_era_accept_the_losses
+        ny_era_crisis_failure = yes
+    }
+}
+
+ny_era.54 = {
+    type = country_event
+    trigger = { var:ny_era_crisis = 4 }
+    title = ny_era_t54
+    desc = ny_era_d54
+    picture = welcoming_window_1
+    option = {
+        name = ny_era_negotiate_a_settlement
+        trigger = {
+            treasury >= 15
+        }
+        add_treasury = -15
+        ny_era_crisis_success = yes
+    }
+    option = {
+        name = ny_era_commit_a_defence_force
+        trigger = {
+            treasury >= 5 manpower >= 0.5
+        }
+        ny_era_troops = yes
+        ny_era_crisis_success = yes
+    }
+    option = {
+        name = ny_era_convene_the_elders
+        trigger = {
+            ny_conf_live = yes var:ny_conf_seat = {
+                NOT = {
+                    has_variable = ny_era_motion
+                }
+            }
+        }
+        trigger_event = { id = ny_era.10 }
+        trigger_event = { id = ny_era.60 days = 35 }
+    }
+    option = {
+        name = ny_era_accept_the_losses
+        ny_era_crisis_failure = yes
+    }
+}
+
+ny_era.60 = {
+    type = country_event
+    hidden = yes
+    trigger = {
+        has_variable = ny_era_crisis
+    }
+    immediate = {
+        if = {
+            limit = {
+                ny_conf_has_shofet = yes
+            }
+            ny_era_crisis_success = yes
+        }
+        else = {
+            ny_era_crisis_failure = yes
+        }
+    }
+}
+
+ny_era.90 = {
+    type = country_event
+    hidden = yes
+    trigger = {
+        var:ny_conf_seat = this
+    }
+    immediate = {
+        ny_era_upkeep = yes
+    }
+}
+
+ny_era.99 = {
+    type = country_event
+    title = ny_era_t99
+    desc = ny_era_d99
+    picture = welcoming_window_1
+    option = {
+        name = ny_era_read_the_minutes
+        trigger_event = { id = ny_era.26 }
+    }
+    option = {
+        name = ny_era_open_the_council
+        trigger_event = { id = ny_era.1 }
+    }
+    option = {
+        name = ny_era_open_engine_lab
+        trigger_event = { id = ny_lab.1 }
+    }
+}
+
+ny_era.15 = {
+    type = country_event
+    title = ny_era_nominate
+    desc = ny_era_nominee
+    picture = welcoming_window_1
+    left_portrait = scope:ny_candidate
+    trigger = { ny_conf_live = yes var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } } any_character = { ny_era_eligible = yes } }
+    immediate = { random_character = { limit = { ny_era_eligible = yes } save_scope_as = ny_candidate } }
+    option = {
+        name = ny_era_table_nomination
+        save_scope_as = ny_sponsor
+        var:ny_conf_seat = {
+            set_variable = { name = ny_era_candidate value = scope:ny_candidate }
+            set_variable = { name = ny_era_motion value = 2 }
+            ny_era_open = yes
+        }
+    }
+    option = {
+        name = ny_era_another
+        ai_chance = { factor = 0 }
+        trigger_event = { id = ny_era.15 }
+    }
+    option = {
+        name = ny_era_adjourn
+    }
+}

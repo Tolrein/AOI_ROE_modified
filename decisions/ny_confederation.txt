@@ -1,6 +1,6 @@
 ﻿country_decisions = {
  ny_conf_open_council = {
-  potential = { OR = { tag = MAM tag = MAN } is_ai = no }
+  potential = { is_subject = no is_ai = no }
   allow = { always = yes }
   effect = { trigger_event = { id = ny_conf.1 } }
   ai_will_do = { base = 0 }

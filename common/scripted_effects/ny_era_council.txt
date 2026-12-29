@@ -1,0 +1,461 @@
+﻿ny_era_admission = {
+    ny_era_prepare = yes
+    if = {
+        limit = {
+            exists = scope:ny_target scope:ny_target = {
+                ny_conf_invitee_of_brit = yes
+            } NOT = {
+                this = scope:ny_target
+            }
+        }
+        if = {
+            limit = {
+                NOT = {
+                    ny_conf_live = yes
+                }
+            }
+            ny_era_found = yes
+        }
+        save_scope_as = ny_sponsor
+        var:ny_conf_seat = {
+            if = {
+                limit = {
+                    NOT = {
+                        has_variable = ny_era_motion
+                    }
+                }
+                set_variable = { name = ny_era_target value = scope:ny_target }
+                set_variable = { name = ny_era_motion value = 1 }
+                ny_era_open = yes
+            }
+        }
+    }
+}
+
+ny_era_open = {
+    save_scope_as = ny_host
+    set_variable = { name = ny_era_sponsor value = scope:ny_sponsor }
+    set_variable = { name = ny_era_deadline days = 30 }
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = {
+            ny_era_roll_member = yes
+        }
+        set_variable = { name = ny_era_ballot value = 0 }
+    }
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = {
+            ny_era_roll_member = yes
+        }
+        if = {
+            limit = {
+                this = scope:ny_sponsor
+            }
+            set_variable = { name = ny_era_ballot value = 1 }
+        }
+        else = {
+            trigger_event = { id = ny_era.22 }
+        }
+    }
+    trigger_event = { id = ny_era.23 days = 31 }
+}
+
+ny_era_vacate = {
+    remove_variable = ny_conf_shofet
+    remove_variable = ny_era_mandate
+    set_variable = { name = ny_era_authority value = 0 }
+}
+
+ny_era_tally = {
+    save_scope_as = ny_host
+    ny_era_count = yes
+    set_variable = { name = ny_era_yes value = 0 }
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = {
+            ny_era_roll_member = yes var:ny_era_ballot = 1
+        }
+        scope:ny_host = {
+            change_variable = { name = ny_era_yes add = 1 }
+        }
+    }
+}
+
+ny_era_pass = {
+    if = {
+        limit = {
+            var:ny_era_motion = 1
+        }
+        if = {
+            limit = {
+                exists = var:ny_era_target var:ny_era_target = {
+                    ny_conf_invitee_of_brit = yes
+                }
+            }
+            var:ny_era_target = {
+                set_variable = { name = ny_conf_offer value = scope:ny_host }
+                trigger_event = { id = ny_era.32 }
+            }
+        }
+    }
+    if = {
+        limit = {
+            var:ny_era_motion = 2
+        }
+        if = {
+            limit = {
+                exists = var:ny_era_candidate var:ny_era_candidate = {
+                    ny_era_eligible = yes
+                }
+            }
+            set_variable = { name = ny_conf_shofet value = var:ny_era_candidate }
+            set_variable = { name = ny_era_mandate days = 365 }
+            set_variable = { name = ny_era_authority value = 50 }
+        }
+    }
+    if = {
+        limit = {
+            var:ny_era_motion = 3
+        }
+        ny_era_vacate = yes
+    }
+    if = {
+        limit = {
+            var:ny_era_motion = 4
+        }
+        every_in_list = {
+            variable = ny_conf_roll
+            limit = {
+                ny_era_roll_member = yes
+            }
+            trigger_event = { id = ny_era.42 }
+        }
+    }
+    if = {
+        limit = {
+            var:ny_era_motion = 5
+        }
+        set_variable = { name = ny_era_war_authorized days = 180 }
+    }
+    if = {
+        limit = {
+            var:ny_era_motion = 6
+        }
+        if = {
+            limit = { OR = { var:ny_era_fund >= 25 treasury >= 25 } }
+            if = { limit = { var:ny_era_fund >= 25 } change_variable = { name = ny_era_fund add = -25 } } else = { add_treasury = -25 }
+            capital_scope = { add_building_level = fortress_building }
+        }
+    }
+    if = {
+        limit = {
+            var:ny_era_motion = 7
+        }
+        every_in_list = {
+            variable = ny_conf_roll
+            limit = {
+                ny_era_roll_member = yes
+            }
+            if = {
+                limit = {
+                    treasury >= 10
+                }
+                add_treasury = -10
+                scope:ny_host = {
+                    change_variable = { name = ny_era_fund add = 10 }
+                }
+            }
+        }
+    }
+    if = {
+        limit = {
+            var:ny_era_motion = 8
+        }
+        if = {
+            limit = {
+                var:ny_era_level < 3
+            }
+            change_variable = { name = ny_era_level add = 1 }
+            every_in_list = {
+                variable = ny_conf_roll
+                limit = {
+                    ny_era_roll_member = yes
+                }
+                change_variable = { name = ny_centralization add = 5 }
+                change_variable = { name = ny_tribal_autonomy add = -5 }
+            }
+        }
+    }
+    if = {
+        limit = {
+            var:ny_era_motion = 9
+        }
+        trigger_event = { id = ny_era.48 }
+    }
+    if = {
+        limit = {
+            var:ny_era_motion = 10
+        }
+        if = {
+            limit = {
+                exists = var:ny_era_target
+            }
+            var:ny_era_target = {
+                ny_era_leave = yes
+            }
+        }
+    }
+    if = {
+        limit = {
+            var:ny_era_motion = 11
+        }
+        if = {
+            limit = {
+                ny_conf_has_shofet = yes
+            }
+            set_variable = { name = ny_era_mandate days = 365 }
+        }
+    }
+}
+
+ny_era_resolve = {
+    ny_era_tally = yes
+    set_variable = { name = ny_era_majority_margin value = ny_era_majority_margin }
+    set_variable = { name = ny_era_supermajority_margin value = ny_era_supermajority_margin }
+
+    set_variable = { name = ny_era_last_motion value = var:ny_era_motion }
+    if = {
+        limit = {
+            OR = {
+                AND = {
+                    OR = {
+                        var:ny_era_motion = 1
+                        var:ny_era_motion = 5
+                        var:ny_era_motion = 9
+                    } var:ny_era_yes = var:ny_era_size
+                }
+                AND = {
+                    OR = {
+                        var:ny_era_motion = 7
+                        var:ny_era_motion = 8
+                    } var:ny_era_supermajority_margin >= 0
+                }
+                AND = {
+                    OR = {
+                        var:ny_era_motion = 2
+                        var:ny_era_motion = 3
+                        var:ny_era_motion = 4
+                        var:ny_era_motion = 6
+                        var:ny_era_motion = 10
+                        var:ny_era_motion = 11
+                    } var:ny_era_majority_margin > 0
+                }
+            }
+        }
+        set_variable = { name = ny_era_result value = 1 }
+        ny_era_pass = yes
+    }
+    else = {
+        set_variable = { name = ny_era_result value = 2 }
+    }
+    ny_era_clear_motion = yes
+}
+
+ny_era_troops = {
+    add_manpower = -0.5
+    add_treasury = -5
+    create_unit = { location = capital_scope sub_unit = ia_warriors }
+    change_variable = { name = ny_era_trust add = 3 }
+    if = {
+        limit = {
+            var:ny_era_trust < 0
+        }
+        set_variable = { name = ny_era_trust value = 0 }
+    }
+    if = {
+        limit = {
+            var:ny_era_trust > 100
+        }
+        set_variable = { name = ny_era_trust value = 100 }
+    }
+}
+
+ny_era_upkeep = {
+    set_variable = { name = ny_era_score value = ny_era_integration_score }
+save_scope_as = ny_host
+every_in_list = {
+    variable = ny_conf_roll
+    limit = {
+        ny_era_roll_member = yes
+    }
+    if = {
+        limit = {
+            war = yes
+        }
+        change_variable = { name = ny_era_threat add = 3 }
+    }
+    else = {
+        change_variable = { name = ny_era_threat add = -1 }
+    }
+    if = {
+        limit = {
+            treasury >= 10 manpower >= 0.5
+        }
+        change_variable = { name = ny_era_ready add = 1 }
+    }
+    else = {
+        change_variable = { name = ny_era_ready add = -2 }
+    }
+    if = {
+        limit = {
+            opinion = { target = scope:ny_host value < 0 }
+        }
+        change_variable = { name = ny_era_trust add = -1 }
+    }
+    if = {
+        limit = {
+            var:ny_era_threat < 0
+        }
+        set_variable = { name = ny_era_threat value = 0 }
+    }
+    if = {
+        limit = {
+            var:ny_era_threat > 100
+        }
+        set_variable = { name = ny_era_threat value = 100 }
+    }
+    if = {
+        limit = {
+            var:ny_era_ready < 0
+        }
+        set_variable = { name = ny_era_ready value = 0 }
+    }
+    if = {
+        limit = {
+            var:ny_era_ready > 100
+        }
+        set_variable = { name = ny_era_ready value = 100 }
+    }
+    if = {
+        limit = {
+            var:ny_era_trust < 0
+        }
+        set_variable = { name = ny_era_trust value = 0 }
+    }
+    if = {
+        limit = {
+            var:ny_era_trust > 100
+        }
+        set_variable = { name = ny_era_trust value = 100 }
+    }
+    if = {
+        limit = {
+            var:ny_centralization < 0
+        }
+        set_variable = { name = ny_centralization value = 0 }
+    }
+    if = {
+        limit = {
+            var:ny_centralization > 100
+        }
+        set_variable = { name = ny_centralization value = 100 }
+    }
+    if = {
+        limit = {
+            var:ny_tribal_autonomy < 0
+        }
+        set_variable = { name = ny_tribal_autonomy value = 0 }
+    }
+    if = {
+        limit = {
+            var:ny_tribal_autonomy > 100
+        }
+        set_variable = { name = ny_tribal_autonomy value = 100 }
+    }
+    if = {
+        limit = {
+            var:ny_era_royal < 0
+        }
+        set_variable = { name = ny_era_royal value = 0 }
+    }
+    if = {
+        limit = {
+            var:ny_era_royal > 100
+        }
+        set_variable = { name = ny_era_royal value = 100 }
+    }
+}
+if = {
+    limit = {
+        is_ai = yes NOT = {
+            has_variable = ny_era_motion
+        } NOT = {
+            has_variable = ny_era_quiet_ai
+        } var:ny_era_size >= 2
+    }
+    save_scope_as = ny_sponsor
+    if = {
+        limit = {
+            war = yes
+        }
+        set_variable = { name = ny_era_motion value = 4 }
+    }
+    else = {
+        if = {
+            limit = {
+                treasury < 15
+            }
+            set_variable = { name = ny_era_motion value = 7 }
+        }
+        else = {
+            if = {
+                limit = {
+                    var:ny_era_score >= 55 var:ny_era_level < 3
+                }
+                set_variable = { name = ny_era_motion value = 8 }
+            }
+        }
+    }
+    if = {
+        limit = {
+            has_variable = ny_era_motion
+        }
+        ny_era_open = yes
+        set_variable = { name = ny_era_quiet_ai days = 180 }
+    }
+}
+    ny_era_count = yes
+    if = {
+        limit = {
+            has_variable = ny_conf_shofet OR = {
+                NOT = {
+                    has_variable = ny_era_mandate
+                }
+                NOT = {
+                    ny_conf_has_shofet = yes
+                }
+            }
+        }
+        ny_era_vacate = yes
+    }
+    if = {
+        limit = {
+            has_variable = ny_era_motion NOT = {
+                has_variable = ny_era_deadline
+            }
+        }
+        ny_era_resolve = yes
+    }
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_era_crisis
+            } NOT = {
+                has_variable = ny_era_quiet
+            } var:ny_era_size >= 2
+        }
+        ny_era_crisis_check = yes
+    }
+    trigger_event = { id = ny_era.90 days = 30 }
+}

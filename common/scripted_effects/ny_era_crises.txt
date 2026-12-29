@@ -1,0 +1,120 @@
+﻿ny_era_crisis_check = {
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_era_crisis
+            } any_neighbour_country = { tag = MAO opinion = { target = scope:ny_host value < 0 } }
+        }
+        set_variable = { name = ny_era_crisis value = 1 }
+        set_variable = { name = ny_era_threat value = 10 }
+        trigger_event = { id = ny_era.51 }
+    }
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_era_crisis
+            } any_neighbour_country = { tag = MAF } treasury < 20
+        }
+        set_variable = { name = ny_era_crisis value = 2 }
+        set_variable = { name = ny_era_threat value = 20 }
+        trigger_event = { id = ny_era.52 }
+    }
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_era_crisis
+            } any_neighbour_country = { OR = { tag = MAJ tag = MAL } opinion = { target = scope:ny_host value < 0 } }
+        }
+        set_variable = { name = ny_era_crisis value = 3 }
+        set_variable = { name = ny_era_threat value = 30 }
+        trigger_event = { id = ny_era.53 }
+    }
+    if = {
+        limit = {
+            NOT = {
+                has_variable = ny_era_crisis
+            } any_in_list = { variable = ny_conf_roll var:ny_era_trust < 45 }
+        }
+        set_variable = { name = ny_era_crisis value = 4 }
+        set_variable = { name = ny_era_threat value = 40 }
+        trigger_event = { id = ny_era.54 }
+    }
+}
+
+ny_era_crisis_success = {
+    save_scope_as = ny_host
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = {
+            ny_era_roll_member = yes
+        }
+        change_variable = { name = ny_era_trust add = 5 }
+        if = {
+            limit = {
+                var:ny_era_trust < 0
+            }
+            set_variable = { name = ny_era_trust value = 0 }
+        }
+        if = {
+            limit = {
+                var:ny_era_trust > 100
+            }
+            set_variable = { name = ny_era_trust value = 100 }
+        }
+    }
+    change_variable = { name = ny_era_cohesion add = 5 }
+    if = {
+        limit = {
+            var:ny_era_cohesion < 0
+        }
+        set_variable = { name = ny_era_cohesion value = 0 }
+    }
+    if = {
+        limit = {
+            var:ny_era_cohesion > 100
+        }
+        set_variable = { name = ny_era_cohesion value = 100 }
+    }
+    remove_variable = ny_era_crisis
+    set_variable = { name = ny_era_threat value = 0 }
+    set_variable = { name = ny_era_quiet days = 365 }
+}
+
+ny_era_crisis_failure = {
+    save_scope_as = ny_host
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = {
+            ny_era_roll_member = yes
+        }
+        change_variable = { name = ny_era_trust add = -5 }
+        if = {
+            limit = {
+                var:ny_era_trust < 0
+            }
+            set_variable = { name = ny_era_trust value = 0 }
+        }
+        if = {
+            limit = {
+                var:ny_era_trust > 100
+            }
+            set_variable = { name = ny_era_trust value = 100 }
+        }
+    }
+    change_variable = { name = ny_era_cohesion add = -5 }
+    if = {
+        limit = {
+            var:ny_era_cohesion < 0
+        }
+        set_variable = { name = ny_era_cohesion value = 0 }
+    }
+    if = {
+        limit = {
+            var:ny_era_cohesion > 100
+        }
+        set_variable = { name = ny_era_cohesion value = 100 }
+    }
+    remove_variable = ny_era_crisis
+    set_variable = { name = ny_era_threat value = 0 }
+    set_variable = { name = ny_era_quiet days = 365 }
+}

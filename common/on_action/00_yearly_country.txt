@@ -42,6 +42,34 @@
 	}
 	
 	effect = {
+if = {
+    limit = {
+        ny_conf_legacy = yes
+    }
+    ny_era_migrate = yes
+}
+if = {
+    limit = {
+        has_variable = ny_conf_seat NOT = {
+            ny_conf_live = yes
+        }
+    }
+    remove_variable = ny_conf_seat
+    remove_variable = ny_era_ballot
+}
+if = {
+    limit = {
+        ny_conf_live = yes NOT = {
+            var:ny_conf_seat = this
+        } OR = {
+            is_subject = yes
+            AND = {
+                is_ai = yes var:ny_era_trust < 20
+            }
+        }
+    }
+    ny_era_leave = yes
+}
 		if = {
 			limit = { NOT = { has_global_variable = stormbringer } }
 			random_country = {

@@ -1,23 +1,81 @@
-﻿ny_conf_can_negotiate = {
- exists = c:MAM exists = c:MAN c:MAM = { is_subject = no NOT = { war_with = c:MAN } } c:MAN = { is_subject = no }
-}
-ny_conf_is_active = {
- exists = c:MAM exists = c:MAN
- c:MAM = { has_variable = ny_conf_compact }
-}
-ny_conf_can_invite = {
- tag = MAM
- ny_conf_can_negotiate = yes
- NOT = { has_variable = ny_conf_compact }
- NOT = { has_variable = ny_conf_pending }
- NOT = { has_variable = ny_conf_recess }
+﻿ny_conf_legacy = {
+    exists = c:MAM
+    c:MAM = { has_variable = ny_conf_compact }
+    OR = { tag = MAM tag = MAN }
 }
 
-# Founding compact adapter: only this layer knows its parties.
-ny_conf_charter_party = { OR = { tag = MAM tag = MAN } }
-ny_conf_member_of_brit = { ny_conf_charter_party = yes ny_conf_is_active = yes }
-ny_conf_invitee_of_brit = { tag = MAN }
+ny_conf_live = {
+    exists = var:ny_conf_seat
+    var:ny_conf_seat = {
+        num_of_cities > 0
+        var:ny_conf_seat = this
+    }
+}
+
+ny_conf_is_active = {
+    OR = {
+        ny_conf_live = yes
+        ny_conf_legacy = yes
+    }
+}
+
+ny_conf_member_of_brit = {
+    ny_conf_is_active = yes
+}
+
+ny_conf_charter_party = {
+    is_subject = no
+}
+
+ny_conf_invitee_of_brit = {
+    is_subject = no
+    NOT = {
+        ny_conf_is_active = yes
+    }
+    NOT = {
+        exists = var:ny_conf_offer
+    }
+}
+
+ny_conf_can_negotiate = {
+    is_subject = no
+    num_of_cities > 0
+}
+
+ny_conf_can_invite = {
+    ny_conf_can_negotiate = yes
+    NOT = {
+        has_variable = ny_conf_recess
+    }
+    NOT = {
+        has_variable = ny_conf_pending
+    }
+    NOT = {
+        exists = var:ny_conf_offer
+    }
+}
+
 ny_conf_has_shofet = {
- exists = c:MAM
- c:MAM = { exists = var:ny_conf_shofet var:ny_conf_shofet = { is_alive = yes } }
+    ny_conf_live = yes
+    var:ny_conf_seat = {
+        exists = var:ny_conf_shofet
+        var:ny_conf_shofet = {
+            is_alive = yes
+            prisoner = no
+        }
+    }
+}
+
+ny_era_eligible = {
+    is_alive = yes
+    is_adult = yes
+    prisoner = no
+    OR = { martial >= 8 AND = { martial >= 6 has_trait = brave } charisma >= 8 AND = { zeal >= 6 has_trait = pious } finesse >= 8 popularity >= 65 }
+}
+
+ny_era_roll_member = {
+    exists = var:ny_conf_seat
+    var:ny_conf_seat = scope:ny_host
+    is_subject = no
+    num_of_cities > 0
 }
