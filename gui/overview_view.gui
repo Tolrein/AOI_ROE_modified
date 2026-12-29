@@ -162,6 +162,8 @@ text_button_square = { position = { 505 76 } size = { 158 30 } blockoverride "Ce
 widget = { size = { 680 520 } visible = "[Not( Or( Or( GetVariableSystem.HasValue( 'NYCouncilPage', 'laws' ), GetVariableSystem.HasValue( 'NYCouncilPage', 'office' ) ), GetVariableSystem.HasValue( 'NYCouncilPage', 'vote' ) ) )]"
 sub_header = { position = { 0 110 } size = { 680 32 } blockoverride "Title_text" { text = "ny_gui_tab_council" } }
 scrollarea = {
+ scrollbarpolicy_horizontal = always_off
+ scrollbar_vertical = { using = VerticalScrollBar }
  position = { 10 150 } size = { 650 350 }
  scrollwidget = {
   vbox = {
@@ -205,7 +207,7 @@ textbox = { position = { 12 155 } autoresize = yes using = BaseFontS using = Bla
 textbox = { position = { 12 155 } autoresize = yes using = BaseFontS using = Black_FontColor text = "ny_conf_tab_holder" datacontext = "[GetScriptedGui('ny_conf_tab_office')]"
  visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
 container = {
- position = { 530 155 } size = { 80 140 }
+ position = { 530 155 }
  datacontext = "[GetScriptedGui('ny_conf_tab_office')]"
  visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]"
  container = { using = event_portrait datacontext = "[Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.GetVariable('ny_conf_shofet').GetCharacter]" }
@@ -220,6 +222,8 @@ widget = {
  sub_header = { size = { 650 30 } blockoverride "Title_text" { text = "ny_gui_election_title" } }
  textbox = { position = { 5 35 } size = { 640 25 } using = BaseFontS using = Black_FontColor text = "ny_gui_election_summary" }
  scrollarea = {
+ scrollbarpolicy_horizontal = always_off
+ scrollbar_vertical = { using = VerticalScrollBar }
   position = { 0 65 } size = { 650 265 }
   scrollwidget = {
    vbox = {
@@ -230,7 +234,7 @@ widget = {
       widget = {
        size = { 620 88 } datacontext = "[GetScriptedGui('ny_conf_gui_election_candidate')]"
        visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
-       container = { position = { 4 2 } size = { 48 78 } using = event_portrait datacontext = "[Country.MakeScope.GetVariable('ny_era_election_candidate').GetCharacter]" }
+       container = { position = { 4 2 } using = event_portrait datacontext = "[Country.MakeScope.GetVariable('ny_era_election_candidate').GetCharacter]" }
        textbox = { position = { 60 4 } size = { 540 25 } using = BaseFontS using = Black_FontColor text = "ny_gui_election_candidate_name" }
        textbox = { position = { 60 30 } size = { 540 22 } using = BaseFontS using = Black_FontColor text = "ny_gui_election_candidate_support" }
        progressbar = { position = { 60 60 } size = { 340 12 } blockoverride "Value" { value = "[FixedPointToFloat(GuiScope.SetRoot(Country.MakeScope).ScriptValue('ny_era_election_fraction'))]" } }

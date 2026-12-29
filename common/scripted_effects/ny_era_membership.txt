@@ -136,7 +136,7 @@ ny_era_migrate = {
             ny_conf_legacy = yes
         }
         c:MAM = { remove_variable = ny_conf_compact ny_era_found = yes }
-        if = { limit = { exists = c:MAN } c:MAN = { ny_era_join = yes } c:MAM = { set_variable = { name = ny_era_size value = 2 } } }
+        if = { limit = { exists = c:MAN } c:MAN = { ny_era_join = yes } c:MAM = { ny_era_count = yes ny_era_refresh_seats = yes } }
     }
 }
 
@@ -151,6 +151,7 @@ ny_era_prepare = {
         remove_variable = ny_conf_seat
     }
     ny_era_seed = yes
+    if = { limit = { ny_conf_live = yes var:ny_conf_seat = { NOT = { has_variable = ny_era_total_seats } } } var:ny_conf_seat = { ny_era_refresh_seats = yes } }
 }
 
 ny_era_count = {
@@ -188,8 +189,10 @@ ny_era_leave = {
     }
     remove_variable = ny_conf_seat
     remove_variable = ny_era_ballot
+    remove_variable = ny_era_seats
     scope:ny_host = {
         ny_era_count = yes
+        ny_era_refresh_seats = yes
     }
 }
 

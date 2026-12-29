@@ -14,6 +14,7 @@
  if = { limit = { num_of_cities >= 35 } change_variable = { name = ny_era_seats add = 1 } }
  if = { limit = { num_of_cities >= 40 } change_variable = { name = ny_era_seats add = 1 } }
  }
- scope:ny_host = { change_variable = { name = ny_era_total_seats add = prev.var:ny_era_seats } }
+ save_scope_as = ny_seat_member
+ scope:ny_host = { change_variable = { name = ny_era_total_seats add = scope:ny_seat_member.var:ny_era_seats } }
  }
 }

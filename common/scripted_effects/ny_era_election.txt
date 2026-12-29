@@ -41,7 +41,7 @@ ny_era_election_tally = {
         save_scope_as = ny_election_voter
         var:ny_era_election_choice = {
             if = {
-                limit = { ny_era_roll_member = yes exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes } }
+                limit = { ny_era_roll_member = yes exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes is_adult = yes prisoner = no } }
                 change_variable = { name = ny_era_election_support add = scope:ny_election_voter.var:ny_era_election_weight }
                 change_variable = { name = ny_era_election_support_states add = 1 }
             }
@@ -60,7 +60,7 @@ ny_era_election_rank = {
     set_variable = { name = ny_era_election_second_ties value = 0 }
     every_in_list = {
         variable = ny_conf_roll
-        limit = { ny_era_roll_member = yes exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes } }
+        limit = { ny_era_roll_member = yes exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes is_adult = yes prisoner = no } }
         save_scope_as = ny_rank_candidate
         if = {
             limit = { ny_era_election_cmp_1 > 0 }
@@ -113,7 +113,7 @@ ny_era_election_break_tie = {
             ny_era_roll_member = yes
             exists = var:ny_era_election_candidate
             NOT = { has_variable = ny_era_election_excluded }
-            current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes }
+            current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes is_adult = yes prisoner = no }
             var:ny_era_election_support = scope:ny_host.var:ny_era_election_first_score
         }
         save_scope_as = ny_tie_candidate
@@ -145,7 +145,7 @@ ny_era_election_install = {
             var:ny_era_election_winner = {
                 ny_era_roll_member = yes
                 exists = var:ny_era_election_candidate
-                current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes }
+                current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes is_adult = yes prisoner = no }
             }
         }
         var:ny_era_election_winner = {
@@ -220,7 +220,7 @@ ny_era_election_advance = {
             set_variable = { name = ny_era_election_round value = 2 }
             set_variable = { name = ny_era_election_deadline days = 30 }
         }
-        else = { ny_era_election_install = yes }
+        else = { remove_variable = ny_era_election_winner ny_era_election_install = yes }
     }
     else = { ny_era_election_finish = yes }
 }
@@ -233,7 +233,7 @@ ny_era_election_ai_vote = {
         limit = { ny_era_roll_member = yes is_ai = yes NOT = { has_variable = ny_era_election_choice } }
         save_scope_as = ny_election_voter
         if = {
-            limit = { exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes } }
+            limit = { exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes is_adult = yes prisoner = no } }
             set_variable = { name = ny_era_election_choice value = scope:ny_election_voter }
         }
         else = {
@@ -241,7 +241,7 @@ ny_era_election_ai_vote = {
             scope:ny_host = {
                 every_in_list = {
                     variable = ny_conf_roll
-                    limit = { ny_era_roll_member = yes exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes } }
+                    limit = { ny_era_roll_member = yes exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes is_adult = yes prisoner = no } }
                     save_scope_as = ny_ai_candidate
                     if = {
                         limit = { ny_era_election_cmp_7 > 0 }

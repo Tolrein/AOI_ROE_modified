@@ -50,6 +50,10 @@ for viewer in "ABCDE":
         expected = "none" if target not in seats else "own" if seats[target] == seats.get(viewer) else "foreign"
         assert [k for k in ("own", "foreign", "none") if shown(k,target,viewer,seats)] == [expected]
 
+gui_ids = set()
+for definitions in (ROOT / "common/scripted_guis").glob("*.txt"):
+    gui_ids.update(re.findall(r"(?m)^[ \t]*(ny_conf_\w+)\s*=\s*\{", definitions.read_text("utf-8-sig")))
+
 for path in ("gui/diplomatic_view.gui","gui/overview_view.gui"):
     text=read(path)
     stripped=re.sub(r'"[^"]*"|#[^\n]*',"",text)
@@ -58,7 +62,7 @@ for path in ("gui/diplomatic_view.gui","gui/overview_view.gui"):
         depth+=(char=="{")-(char=="}")
         assert depth>=0,path
     assert depth==0,path
-    assert set(re.findall(r"GetScriptedGui\('(ny_conf_\w+)'\)",text)) <= set(sg)
+    assert set(re.findall(r"GetScriptedGui\('(ny_conf_\w+)'\)",text)) <= gui_ids
 seal=(ROOT/"gfx/interface/icons/ny_conf_seal.dds").read_bytes()
 assert seal[:4]==b"DDS " and struct.unpack_from("<II",seal,12)==(64,64)
 print("OK: 25 viewer/target pairs, GUI bindings and seal")
