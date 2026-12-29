@@ -163,6 +163,11 @@ ny_era_election_install = {
         set_variable = { name = ny_era_election_last_total value = var:ny_era_election_total }
         set_variable = { name = ny_era_election_last_members value = var:ny_era_election_members }
         set_variable = { name = ny_era_election_result value = 1 }
+        every_in_list = {
+            variable = ny_conf_roll
+            limit = { ny_era_roll_member = yes }
+            trigger_event = { id = ny_era.61 }
+        }
     }
     else = { set_variable = { name = ny_era_election_result value = 2 } }
     remove_variable = ny_era_election_round
