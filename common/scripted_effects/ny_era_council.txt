@@ -70,6 +70,7 @@ ny_era_open = {
 
 ny_era_vacate = {
     remove_variable = ny_conf_shofet
+    remove_variable = ny_era_presiding_realm
     remove_variable = ny_era_mandate
     set_variable = { name = ny_era_authority value = 0 }
 }
@@ -144,12 +145,19 @@ ny_era_pass = {
         }
         if = {
             limit = {
-                exists = var:ny_era_candidate var:ny_era_candidate = {
-                    ny_era_eligible = yes
+                exists = var:ny_era_candidate
+                exists = var:ny_era_candidate_realm
+                var:ny_era_candidate_realm = {
+                    ny_conf_live = yes
+                    is_subject = no
+                    var:ny_conf_seat = scope:ny_host
+                    current_ruler = { this = scope:ny_host.var:ny_era_candidate is_alive = yes }
                 }
             }
             set_variable = { name = ny_conf_shofet value = var:ny_era_candidate }
-            set_variable = { name = ny_era_mandate days = 365 }
+            set_variable = { name = ny_era_presiding_realm value = var:ny_era_candidate_realm }
+            var:ny_era_presiding_realm = { set_variable = { name = ny_era_elected_ruler value = scope:ny_host.var:ny_conf_shofet } }
+            remove_variable = ny_era_mandate
             set_variable = { name = ny_era_authority value = 50 }
         }
     }
@@ -245,17 +253,6 @@ ny_era_pass = {
             }
         }
     }
-    if = {
-        limit = {
-            var:ny_era_motion = 11
-        }
-        if = {
-            limit = {
-                ny_conf_has_shofet = yes
-            }
-            set_variable = { name = ny_era_mandate days = 365 }
-        }
-    }
 }
 
 ny_era_resolve = {
@@ -281,6 +278,7 @@ ny_era_resolve = {
                 }
                 AND = {
                     OR = {
+                        var:ny_era_motion = 3
                         var:ny_era_motion = 7
                         var:ny_era_motion = 8
                         var:ny_era_motion = 12
@@ -293,7 +291,6 @@ ny_era_resolve = {
                 AND = {
                     OR = {
                         var:ny_era_motion = 2
-                        var:ny_era_motion = 3
                         var:ny_era_motion = 4
                         var:ny_era_motion = 6
                         var:ny_era_motion = 10
@@ -482,14 +479,7 @@ if = {
     ny_era_count = yes
     if = {
         limit = {
-            has_variable = ny_conf_shofet OR = {
-                NOT = {
-                    has_variable = ny_era_mandate
-                }
-                NOT = {
-                    ny_conf_has_shofet = yes
-                }
-            }
+            has_variable = ny_conf_shofet NOT = { ny_conf_has_shofet = yes }
         }
         ny_era_vacate = yes
     }
