@@ -212,6 +212,7 @@ container = {
 }
 
 
+textbox = { position = { 12 300 } size = { 650 25 } using = BaseFontS using = Black_FontColor text = "ny_gui_election_closed" datacontext = "[GetScriptedGui('ny_conf_gui_election_closed')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
 widget = {
  position = { 10 185 } size = { 650 335 }
  datacontext = "[GetScriptedGui('ny_conf_gui_election_active')]"
@@ -232,6 +233,8 @@ widget = {
        container = { position = { 4 2 } size = { 48 78 } using = event_portrait datacontext = "[Country.MakeScope.GetVariable('ny_era_election_candidate').GetCharacter]" }
        textbox = { position = { 60 4 } size = { 540 25 } using = BaseFontS using = Black_FontColor text = "ny_gui_election_candidate_name" }
        textbox = { position = { 60 30 } size = { 540 22 } using = BaseFontS using = Black_FontColor text = "ny_gui_election_candidate_support" }
+       progressbar = { position = { 60 60 } size = { 340 12 } blockoverride "Value" { value = "[FixedPointToFloat(GuiScope.SetRoot(Country.MakeScope).ScriptValue('ny_era_election_fraction'))]" } }
+       textbox = { position = { 420 55 } size = { 190 27 } using = BaseFontS using = Black_FontColor text = "ny_gui_election_selected" datacontext = "[GetScriptedGui('ny_conf_gui_election_selected')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'player', Player.MakeScope ).End )]" }
        text_button_square = { position = { 420 55 } size = { 190 27 } datacontext = "[GetScriptedGui('ny_conf_gui_nominate_ruler')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'player', Player.MakeScope ).End )]" blockoverride "Center_text" { text = "ny_gui_nominate_ruler" } blockoverride "On_click" { onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'player', Player.MakeScope ).End )]" } }
       }
      }
