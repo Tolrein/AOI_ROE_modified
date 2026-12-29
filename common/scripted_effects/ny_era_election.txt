@@ -131,3 +131,38 @@ ny_era_election_break_tie = {
         }
     }
 }
+
+# Install only a still eligible reigning ruler.
+ny_era_election_install = {
+    save_scope_as = ny_host
+    if = {
+        limit = {
+            exists = var:ny_era_election_winner
+            var:ny_era_election_winner = {
+                ny_era_roll_member = yes
+                exists = var:ny_era_election_candidate
+                current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes }
+            }
+        }
+        var:ny_era_election_winner = {
+            current_ruler = { save_scope_as = ny_elected_shofet }
+            set_variable = { name = ny_era_elected_ruler value = scope:ny_elected_shofet }
+        }
+        set_variable = { name = ny_conf_shofet value = scope:ny_elected_shofet }
+        set_variable = { name = ny_era_presiding_realm value = var:ny_era_election_winner }
+        set_variable = { name = ny_era_authority value = 50 }
+        remove_variable = ny_era_mandate
+        set_variable = { name = ny_era_election_result value = 1 }
+    }
+    else = { set_variable = { name = ny_era_election_result value = 2 } }
+    remove_variable = ny_era_election_round
+    remove_variable = ny_era_election_deadline
+}
+
+# Resolve a completed final round, including deadlock.
+ny_era_election_finish = {
+    ny_era_election_tally = yes
+    ny_era_election_rank = yes
+    ny_era_election_break_tie = yes
+    ny_era_election_install = yes
+}
