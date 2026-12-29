@@ -145,6 +145,7 @@ ny_era_election_install = {
             var:ny_era_election_winner = {
                 ny_era_roll_member = yes
                 exists = var:ny_era_election_candidate
+                NOT = { has_variable = ny_era_election_excluded }
                 current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes is_adult = yes prisoner = no }
             }
         }
@@ -220,7 +221,7 @@ ny_era_election_advance = {
             set_variable = { name = ny_era_election_round value = 2 }
             set_variable = { name = ny_era_election_deadline days = 30 }
         }
-        else = { remove_variable = ny_era_election_winner ny_era_election_install = yes }
+        else = { ny_era_election_install = yes }
     }
     else = { ny_era_election_finish = yes }
 }
