@@ -60,7 +60,8 @@ ny_era_open = {
             }
             set_variable = { name = ny_era_ballot value = 1 }
         }
-        else = {
+        else_if = {
+            limit = { is_ai = yes }
             trigger_event = { id = ny_era.22 }
         }
     }
