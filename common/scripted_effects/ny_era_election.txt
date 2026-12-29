@@ -1,0 +1,46 @@
+﻿# Election preparation; separate from ordinary council ballots.
+ny_era_election_prepare = {
+    save_scope_as = ny_host
+    ny_era_refresh_seats = yes
+    ny_era_count = yes
+    set_variable = { name = ny_era_election_total value = var:ny_era_total_seats }
+    set_variable = { name = ny_era_election_members value = var:ny_era_size }
+    set_variable = { name = ny_era_election_rule value = var:ny_era_representation }
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = { ny_era_roll_member = yes }
+        remove_variable = ny_era_election_choice
+        remove_variable = ny_era_election_candidate
+        set_variable = { name = ny_era_election_weight value = var:ny_era_seats }
+        set_variable = { name = ny_era_election_support value = 0 }
+        set_variable = { name = ny_era_election_support_states value = 0 }
+        if = {
+            limit = { current_ruler = { is_alive = yes is_adult = yes prisoner = no } }
+            current_ruler = { save_scope_as = ny_election_ruler }
+            set_variable = { name = ny_era_election_candidate value = scope:ny_election_ruler }
+        }
+    }
+}
+
+# Recount from one stored choice per member, not accumulated clicks.
+ny_era_election_tally = {
+    save_scope_as = ny_host
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = { ny_era_roll_member = yes }
+        set_variable = { name = ny_era_election_support value = 0 }
+        set_variable = { name = ny_era_election_support_states value = 0 }
+    }
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = { ny_era_roll_member = yes exists = var:ny_era_election_choice }
+        save_scope_as = ny_election_voter
+        var:ny_era_election_choice = {
+            if = {
+                limit = { ny_era_roll_member = yes exists = var:ny_era_election_candidate current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes } }
+                change_variable = { name = ny_era_election_support add = scope:ny_election_voter.var:ny_era_election_weight }
+                change_variable = { name = ny_era_election_support_states add = 1 }
+            }
+        }
+    }
+}
