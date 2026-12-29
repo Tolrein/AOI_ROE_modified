@@ -64,6 +64,7 @@ ny_era_open = {
             trigger_event = { id = ny_era.22 }
         }
     }
+    ny_era_tally = yes
     trigger_event = { id = ny_era.23 days = 31 }
 }
 
