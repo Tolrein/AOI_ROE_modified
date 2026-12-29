@@ -6,3 +6,8 @@
  ny_gui_tab_laws:0 "Laws"
  ny_gui_tab_office:0 "Shofet"
  ny_gui_tab_vote:0 "Voting"
+
+ ny_gui_bar_yes:0 "Support: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_yes_seats').GetValue|0] seats"
+ ny_gui_bar_no:0 "Oppose: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_no_seats').GetValue|0] seats"
+ ny_gui_bar_abstain:0 "Abstained: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_abstain_seats').GetValue|0] seats"
+ ny_gui_bar_pending:0 "Awaiting ballot: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_pending_seats').GetValue|0] seats"
