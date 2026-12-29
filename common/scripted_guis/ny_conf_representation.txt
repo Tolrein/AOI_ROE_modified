@@ -75,3 +75,6 @@ ny_conf_gui_nominate_ruler = {
   }
  }
 }
+
+ny_conf_gui_election_active = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_election_round } } }
+ny_conf_gui_election_candidate = { scope = country is_shown = { ny_conf_live = yes exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } var:ny_conf_seat = { has_variable = ny_era_election_round } } }
