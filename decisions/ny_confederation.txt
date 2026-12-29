@@ -1,8 +1,3 @@
-﻿country_decisions = {
- ny_conf_open_council = {
-  potential = { is_subject = no is_ai = no }
-  allow = { always = yes }
-  effect = { trigger_event = { id = ny_conf.1 } }
-  ai_will_do = { base = 0 }
- }
+﻿# Legacy council decision retired; use the native Confederation interface.
+country_decisions = {
 }
