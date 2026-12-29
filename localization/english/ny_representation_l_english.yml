@@ -18,3 +18,7 @@
  ny_gui_threshold_simple:0 "Required: over half of members"
  ny_gui_threshold_double:0 "Required: over half of seats and over half of members"
  ny_gui_threshold_weighted:0 "Required: over half of seats"
+
+ ny_gui_pending_election:0 "Vote required: elect the Shofet"
+ ny_gui_no_division:0 "No active council vote."
+ ny_gui_last_division:0 "Last council motion: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_last_motion').GetValue|0] | Result: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_result').GetValue|0] (1 = adopted, 2 = rejected)"
