@@ -11,3 +11,10 @@
  ny_gui_bar_no:0 "Oppose: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_no_seats').GetValue|0] seats"
  ny_gui_bar_abstain:0 "Abstained: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_abstain_seats').GetValue|0] seats"
  ny_gui_bar_pending:0 "Awaiting ballot: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_pending_seats').GetValue|0] seats"
+
+ ny_gui_threshold_unanimous:0 "Required: assent of every member"
+ ny_gui_threshold_qualified_equal:0 "Required: at least two thirds of members"
+ ny_gui_threshold_qualified_weighted:0 "Required: at least two thirds of seats and over half of members"
+ ny_gui_threshold_simple:0 "Required: over half of members"
+ ny_gui_threshold_double:0 "Required: over half of seats and over half of members"
+ ny_gui_threshold_weighted:0 "Required: over half of seats"
