@@ -232,9 +232,8 @@ widget = {
      widget = {
       size = { 620 88 } datacontext = "[Scope.Country]"
       widget = {
-       size = { 620 88 } datacontext = "[GetScriptedGui('ny_conf_gui_election_candidate')]"
-       visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
-       container = { position = { 4 2 } using = event_portrait datacontext = "[Country.MakeScope.GetVariable('ny_era_election_candidate').GetCharacter]" }
+       size = { 620 88 }
+       button = { size = { 36 36 } framesize = { 56 56 } texture = "[Country.AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]" frame = "[Country.AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]" onclick = "[OpenDiplomacy(Country.Self)]" }
        textbox = { position = { 60 4 } size = { 540 25 } using = BaseFontS using = Black_FontColor text = "ny_gui_election_candidate_name" }
        textbox = { position = { 60 30 } size = { 540 22 } using = BaseFontS using = Black_FontColor text = "ny_gui_election_candidate_support" }
        progressbar = { position = { 60 60 } size = { 340 12 } blockoverride "Value" { value = "[FixedPointToFloat(GuiScope.SetRoot(Country.MakeScope).ScriptValue('ny_era_election_fraction'))]" } }
