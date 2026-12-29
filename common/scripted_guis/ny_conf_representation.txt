@@ -1,4 +1,4 @@
-ny_conf_gui_weighted = {
+﻿ny_conf_gui_weighted = {
  scope = country
  is_shown = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 0 NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } } }
  is_valid = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 0 NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } } }
@@ -85,3 +85,9 @@ ny_conf_gui_election_closed = { scope = country is_shown = { ny_conf_live = yes 
 ny_conf_gui_pending_election = { scope = country is_shown = { ny_conf_live = yes NOT = { has_variable = ny_era_election_choice } var:ny_conf_seat = { has_variable = ny_era_election_round has_variable = ny_era_election_deadline } } }
 ny_conf_gui_last_division = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } has_variable = ny_era_last_motion has_variable = ny_era_result } } }
 ny_conf_gui_no_division = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_last_motion } } } }
+
+ny_conf_gui_history_1 = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } has_variable = ny_history_1_motion } } }
+ny_conf_gui_history_2 = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } has_variable = ny_history_2_motion } } }
+ny_conf_gui_history_3 = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } has_variable = ny_history_3_motion } } }
+ny_conf_gui_history_4 = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } has_variable = ny_history_4_motion } } }
+ny_conf_gui_history_5 = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } has_variable = ny_history_5_motion } } }
