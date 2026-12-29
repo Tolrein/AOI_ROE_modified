@@ -21,7 +21,7 @@ ny_era.1 = {
             ny_conf_live = yes var:ny_conf_seat = {
                 NOT = {
                     has_variable = ny_era_motion
-                }
+                } NOT = { has_variable = ny_era_election_round }
             }
         }
         trigger_event = { id = ny_era.10 }
@@ -59,20 +59,11 @@ ny_era.10 = {
     trigger = { ny_conf_live = yes var:ny_conf_seat = {
             NOT = {
                 has_variable = ny_era_motion
-            }
+            } NOT = { has_variable = ny_era_election_round }
         } }
     title = ny_era_t10
     desc = ny_era_d10
     picture = welcoming_window_1
-    option = {
-        name = ny_era_election_of_a_shofet
-        trigger = {
-            NOT = {
-                ny_conf_has_shofet = yes
-            } current_ruler = { is_alive = yes is_adult = yes prisoner = no }
-        }
-        trigger_event = { id = ny_era.15 }
-    }
     option = {
         name = ny_era_recall_of_the_shofet
         trigger = {
@@ -144,14 +135,14 @@ ny_era.10 = {
     }
     option = {
         name = ny_era_representation_12
-        trigger = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 0 NOT = { has_variable = ny_era_motion } } }
+        trigger = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 0 NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } } }
         ai_chance = { factor = 0 }
         save_scope_as = ny_sponsor
         var:ny_conf_seat = { set_variable = { name = ny_era_motion value = 12 } ny_era_open = yes }
     }
     option = {
         name = ny_era_representation_13
-        trigger = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 1 NOT = { has_variable = ny_era_motion } } }
+        trigger = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 1 NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } } }
         ai_chance = { factor = 0 }
         save_scope_as = ny_sponsor
         var:ny_conf_seat = { set_variable = { name = ny_era_motion value = 13 } ny_era_open = yes }
@@ -392,7 +383,7 @@ ny_era.51 = {
             ny_conf_live = yes var:ny_conf_seat = {
                 NOT = {
                     has_variable = ny_era_motion
-                }
+                } NOT = { has_variable = ny_era_election_round }
             }
         }
         trigger_event = { id = ny_era.10 }
@@ -432,7 +423,7 @@ ny_era.52 = {
             ny_conf_live = yes var:ny_conf_seat = {
                 NOT = {
                     has_variable = ny_era_motion
-                }
+                } NOT = { has_variable = ny_era_election_round }
             }
         }
         trigger_event = { id = ny_era.10 }
@@ -472,7 +463,7 @@ ny_era.53 = {
             ny_conf_live = yes var:ny_conf_seat = {
                 NOT = {
                     has_variable = ny_era_motion
-                }
+                } NOT = { has_variable = ny_era_election_round }
             }
         }
         trigger_event = { id = ny_era.10 }
@@ -512,7 +503,7 @@ ny_era.54 = {
             ny_conf_live = yes var:ny_conf_seat = {
                 NOT = {
                     has_variable = ny_era_motion
-                }
+                } NOT = { has_variable = ny_era_election_round }
             }
         }
         trigger_event = { id = ny_era.10 }
@@ -579,7 +570,7 @@ ny_era.15 = {
     desc = ny_era_nominee
     picture = welcoming_window_1
     left_portrait = scope:ny_candidate
-    trigger = { ny_conf_live = yes var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } } current_ruler = { is_alive = yes is_adult = yes prisoner = no } }
+    trigger = { ny_conf_live = yes var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } } current_ruler = { is_alive = yes is_adult = yes prisoner = no } }
     immediate = { save_scope_as = ny_candidate_realm current_ruler = { save_scope_as = ny_candidate } }
     option = {
         name = ny_era_table_nomination
