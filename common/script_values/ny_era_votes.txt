@@ -49,3 +49,14 @@ ny_era_supermajority_margin = {
     value = ny_era_triple_yes
     subtract = ny_era_double_size
 }
+
+ny_era_seat_majority_margin = {
+ value = var:ny_era_yes_seats
+ multiply = 2
+ subtract = var:ny_era_snapshot_total
+}
+ny_era_seat_supermajority_margin = {
+ value = var:ny_era_yes_seats
+ multiply = 3
+ subtract = { value = var:ny_era_snapshot_total multiply = 2 }
+}
