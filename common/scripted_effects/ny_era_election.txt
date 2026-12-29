@@ -6,11 +6,14 @@ ny_era_election_prepare = {
     set_variable = { name = ny_era_election_total value = var:ny_era_total_seats }
     set_variable = { name = ny_era_election_members value = var:ny_era_size }
     set_variable = { name = ny_era_election_rule value = var:ny_era_representation }
+    set_variable = { name = ny_era_election_half value = ny_era_election_half_seats }
+    set_variable = { name = ny_era_election_half_states value = ny_era_election_half_members }
     every_in_list = {
         variable = ny_conf_roll
         limit = { ny_era_roll_member = yes }
         remove_variable = ny_era_election_choice
         remove_variable = ny_era_election_candidate
+        remove_variable = ny_era_election_excluded
         set_variable = { name = ny_era_election_weight value = var:ny_era_seats }
         set_variable = { name = ny_era_election_strength value = num_of_cities }
         set_variable = { name = ny_era_election_support value = 0 }
@@ -38,7 +41,7 @@ ny_era_election_tally = {
         save_scope_as = ny_election_voter
         var:ny_era_election_choice = {
             if = {
-                limit = { ny_era_roll_member = yes exists = var:ny_era_election_candidate current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes } }
+                limit = { ny_era_roll_member = yes exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes } }
                 change_variable = { name = ny_era_election_support add = scope:ny_election_voter.var:ny_era_election_weight }
                 change_variable = { name = ny_era_election_support_states add = 1 }
             }
@@ -57,7 +60,7 @@ ny_era_election_rank = {
     set_variable = { name = ny_era_election_second_ties value = 0 }
     every_in_list = {
         variable = ny_conf_roll
-        limit = { ny_era_roll_member = yes exists = var:ny_era_election_candidate current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes } }
+        limit = { ny_era_roll_member = yes exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes } }
         save_scope_as = ny_rank_candidate
         if = {
             limit = { var:ny_era_election_support > scope:ny_host.var:ny_era_election_first_score }
@@ -109,6 +112,7 @@ ny_era_election_break_tie = {
         limit = {
             ny_era_roll_member = yes
             exists = var:ny_era_election_candidate
+            NOT = { has_variable = ny_era_election_excluded }
             current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes }
             var:ny_era_election_support = scope:ny_host.var:ny_era_election_first_score
         }
@@ -165,4 +169,47 @@ ny_era_election_finish = {
     ny_era_election_rank = yes
     ny_era_election_break_tie = yes
     ny_era_election_install = yes
+}
+
+ny_era_election_start = {
+    ny_era_election_prepare = yes
+    set_variable = { name = ny_era_election_round value = 1 }
+    set_variable = { name = ny_era_election_deadline days = 30 }
+    remove_variable = ny_era_election_result
+}
+
+ny_era_election_advance = {
+    ny_era_election_tally = yes
+    ny_era_election_rank = yes
+    if = {
+        limit = { var:ny_era_election_round = 1 exists = var:ny_era_election_first }
+        ny_era_election_break_tie = yes
+        if = {
+            limit = {
+                exists = var:ny_era_election_winner
+                var:ny_era_election_winner = {
+                    var:ny_era_election_support > scope:ny_host.var:ny_era_election_half
+                    var:ny_era_election_support_states > scope:ny_host.var:ny_era_election_half_states
+                }
+            }
+            ny_era_election_install = yes
+        }
+        else_if = {
+            limit = { exists = var:ny_era_election_second }
+            # Resolve cutoff ties by retaining all candidates tied at second place.
+            every_in_list = {
+                variable = ny_conf_roll
+                limit = { ny_era_roll_member = yes }
+                remove_variable = ny_era_election_choice
+                if = {
+                    limit = { var:ny_era_election_support < scope:ny_host.var:ny_era_election_second_score }
+                    set_variable = { name = ny_era_election_excluded value = 1 }
+                }
+            }
+            set_variable = { name = ny_era_election_round value = 2 }
+            set_variable = { name = ny_era_election_deadline days = 30 }
+        }
+        else = { ny_era_election_install = yes }
+    }
+    else = { ny_era_election_finish = yes }
 }
