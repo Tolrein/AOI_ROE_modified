@@ -1,3 +1,8 @@
 ﻿l_english:
  ny_era_representation_12:0 "Adopt territorial representation"
  ny_era_representation_13:0 "Restore equal representation"
+
+ ny_gui_tab_council:0 "Council"
+ ny_gui_tab_laws:0 "Laws"
+ ny_gui_tab_office:0 "Shofet"
+ ny_gui_tab_vote:0 "Voting"
