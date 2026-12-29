@@ -76,3 +76,11 @@ ny_era_election_fraction = {
  value = 0
  if = { limit = { var:ny_conf_seat = { var:ny_era_election_total > 0 } } add = var:ny_era_election_support divide = var:ny_conf_seat.var:ny_era_election_total }
 }
+
+ny_era_election_cmp_1 = { value = var:ny_era_election_support subtract = scope:ny_host.var:ny_era_election_first_score }
+ny_era_election_cmp_2 = { value = var:ny_era_election_support subtract = scope:ny_host.var:ny_era_election_second_score }
+ny_era_election_cmp_3 = { value = var:ny_era_election_support_states subtract = scope:ny_host.var:ny_era_election_best_states }
+ny_era_election_cmp_4 = { value = var:ny_era_election_strength subtract = scope:ny_host.var:ny_era_election_best_strength }
+ny_era_election_cmp_5 = { value = var:ny_era_election_support subtract = scope:ny_host.var:ny_era_election_half }
+ny_era_election_cmp_6 = { value = var:ny_era_election_support_states subtract = scope:ny_host.var:ny_era_election_half_states }
+ny_era_election_cmp_7 = { value = var:ny_era_election_strength subtract = scope:ny_election_voter.var:ny_era_election_ai_best }
