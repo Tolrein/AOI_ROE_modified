@@ -1,0 +1,19 @@
+﻿ny_era_refresh_seats = {
+ save_scope_as = ny_host
+ if = { limit = { NOT = { has_variable = ny_era_representation } } set_variable = { name = ny_era_representation value = 0 } }
+ set_variable = { name = ny_era_total_seats value = 0 }
+ every_in_list = { variable = ny_conf_roll limit = { ny_era_roll_member = yes }
+ set_variable = { name = ny_era_seats value = 1 }
+ if = { limit = { scope:ny_host = { var:ny_era_representation = 1 } }
+ if = { limit = { num_of_cities >= 5 } change_variable = { name = ny_era_seats add = 1 } }
+ if = { limit = { num_of_cities >= 10 } change_variable = { name = ny_era_seats add = 1 } }
+ if = { limit = { num_of_cities >= 15 } change_variable = { name = ny_era_seats add = 1 } }
+ if = { limit = { num_of_cities >= 20 } change_variable = { name = ny_era_seats add = 1 } }
+ if = { limit = { num_of_cities >= 25 } change_variable = { name = ny_era_seats add = 1 } }
+ if = { limit = { num_of_cities >= 30 } change_variable = { name = ny_era_seats add = 1 } }
+ if = { limit = { num_of_cities >= 35 } change_variable = { name = ny_era_seats add = 1 } }
+ if = { limit = { num_of_cities >= 40 } change_variable = { name = ny_era_seats add = 1 } }
+ }
+ scope:ny_host = { change_variable = { name = ny_era_total_seats add = prev.var:ny_era_seats } }
+ }
+}
