@@ -309,6 +309,55 @@ ny_era_resolve = {
     else = {
         set_variable = { name = ny_era_result value = 2 }
     }
+    # Preserve five completed divisions independently of live ballot variables.
+    if = { limit = { has_variable = ny_history_4_motion }
+        set_variable = { name = ny_history_5_motion value = var:ny_history_4_motion }
+        set_variable = { name = ny_history_5_result value = var:ny_history_4_result }
+        set_variable = { name = ny_history_5_yes value = var:ny_history_4_yes }
+        set_variable = { name = ny_history_5_no value = var:ny_history_4_no }
+        set_variable = { name = ny_history_5_abstain value = var:ny_history_4_abstain }
+        set_variable = { name = ny_history_5_pending value = var:ny_history_4_pending }
+        set_variable = { name = ny_history_5_total value = var:ny_history_4_total }
+        set_variable = { name = ny_history_5_states value = var:ny_history_4_states }
+    }
+    if = { limit = { has_variable = ny_history_3_motion }
+        set_variable = { name = ny_history_4_motion value = var:ny_history_3_motion }
+        set_variable = { name = ny_history_4_result value = var:ny_history_3_result }
+        set_variable = { name = ny_history_4_yes value = var:ny_history_3_yes }
+        set_variable = { name = ny_history_4_no value = var:ny_history_3_no }
+        set_variable = { name = ny_history_4_abstain value = var:ny_history_3_abstain }
+        set_variable = { name = ny_history_4_pending value = var:ny_history_3_pending }
+        set_variable = { name = ny_history_4_total value = var:ny_history_3_total }
+        set_variable = { name = ny_history_4_states value = var:ny_history_3_states }
+    }
+    if = { limit = { has_variable = ny_history_2_motion }
+        set_variable = { name = ny_history_3_motion value = var:ny_history_2_motion }
+        set_variable = { name = ny_history_3_result value = var:ny_history_2_result }
+        set_variable = { name = ny_history_3_yes value = var:ny_history_2_yes }
+        set_variable = { name = ny_history_3_no value = var:ny_history_2_no }
+        set_variable = { name = ny_history_3_abstain value = var:ny_history_2_abstain }
+        set_variable = { name = ny_history_3_pending value = var:ny_history_2_pending }
+        set_variable = { name = ny_history_3_total value = var:ny_history_2_total }
+        set_variable = { name = ny_history_3_states value = var:ny_history_2_states }
+    }
+    if = { limit = { has_variable = ny_history_1_motion }
+        set_variable = { name = ny_history_2_motion value = var:ny_history_1_motion }
+        set_variable = { name = ny_history_2_result value = var:ny_history_1_result }
+        set_variable = { name = ny_history_2_yes value = var:ny_history_1_yes }
+        set_variable = { name = ny_history_2_no value = var:ny_history_1_no }
+        set_variable = { name = ny_history_2_abstain value = var:ny_history_1_abstain }
+        set_variable = { name = ny_history_2_pending value = var:ny_history_1_pending }
+        set_variable = { name = ny_history_2_total value = var:ny_history_1_total }
+        set_variable = { name = ny_history_2_states value = var:ny_history_1_states }
+    }
+    set_variable = { name = ny_history_1_motion value = var:ny_era_last_motion }
+    set_variable = { name = ny_history_1_result value = var:ny_era_result }
+    set_variable = { name = ny_history_1_yes value = var:ny_era_yes_seats }
+    set_variable = { name = ny_history_1_no value = var:ny_era_no_seats }
+    set_variable = { name = ny_history_1_abstain value = var:ny_era_abstain_seats }
+    set_variable = { name = ny_history_1_pending value = var:ny_era_pending_seats }
+    set_variable = { name = ny_history_1_total value = var:ny_era_snapshot_total }
+    set_variable = { name = ny_history_1_states value = var:ny_era_yes }
     ny_era_clear_motion = yes
     ny_era_refresh_seats = yes
 }
