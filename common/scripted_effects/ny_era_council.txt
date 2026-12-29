@@ -35,6 +35,9 @@
 ny_era_open = {
     ny_era_refresh_seats = yes
     set_variable = { name = ny_era_snapshot_total value = var:ny_era_total_seats }
+    ny_era_count = yes
+    set_variable = { name = ny_era_snapshot_size value = var:ny_era_size }
+    set_variable = { name = ny_era_snapshot_rule value = var:ny_era_representation }
     save_scope_as = ny_host
     set_variable = { name = ny_era_sponsor value = scope:ny_sponsor }
     set_variable = { name = ny_era_deadline days = 30 }
@@ -230,8 +233,13 @@ ny_era_resolve = {
     set_variable = { name = ny_era_supermajority_margin value = ny_era_supermajority_margin }
 
     set_variable = { name = ny_era_last_motion value = var:ny_era_motion }
+    set_variable = { name = ny_era_seat_margin value = ny_era_seat_majority_margin }
+    set_variable = { name = ny_era_seat_qualified_margin value = ny_era_seat_supermajority_margin }
     if = {
         limit = {
+            has_variable = ny_era_snapshot_size
+            var:ny_era_snapshot_size = var:ny_era_size
+            var:ny_era_snapshot_total > 0
             OR = {
                 AND = {
                     OR = {
@@ -244,7 +252,10 @@ ny_era_resolve = {
                     OR = {
                         var:ny_era_motion = 7
                         var:ny_era_motion = 8
-                    } var:ny_era_supermajority_margin >= 0
+                    } OR = {
+                        AND = { var:ny_era_snapshot_rule = 0 var:ny_era_supermajority_margin >= 0 }
+                        AND = { var:ny_era_snapshot_rule = 1 var:ny_era_seat_qualified_margin >= 0 var:ny_era_majority_margin > 0 }
+                    }
                 }
                 AND = {
                     OR = {
@@ -254,7 +265,10 @@ ny_era_resolve = {
                         var:ny_era_motion = 6
                         var:ny_era_motion = 10
                         var:ny_era_motion = 11
-                    } var:ny_era_majority_margin > 0
+                    } OR = {
+                        AND = { var:ny_era_snapshot_rule = 0 var:ny_era_majority_margin > 0 }
+                        AND = { var:ny_era_snapshot_rule = 1 var:ny_era_seat_margin > 0 OR = { var:ny_era_level >= 3 var:ny_era_majority_margin > 0 } }
+                    }
                 }
             }
         }
