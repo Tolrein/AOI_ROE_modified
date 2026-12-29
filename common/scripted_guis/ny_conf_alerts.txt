@@ -1,0 +1,20 @@
+﻿ny_conf_alert_election = {
+ scope = country
+ is_shown = {
+  ny_conf_live = yes
+  NOT = { has_variable = ny_era_election_choice }
+  var:ny_conf_seat = { has_variable = ny_era_election_round has_variable = ny_era_election_deadline }
+ }
+}
+ny_conf_alert_vacant = {
+ scope = country
+ is_shown = {
+  ny_conf_live = yes
+  var:ny_conf_seat = { NOT = { ny_conf_has_shofet = yes } }
+  OR = {
+   has_variable = ny_era_election_choice
+   var:ny_conf_seat = { NOT = { has_variable = ny_era_election_round } }
+   var:ny_conf_seat = { NOT = { has_variable = ny_era_election_deadline } }
+  }
+ }
+}
