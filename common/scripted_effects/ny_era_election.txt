@@ -213,3 +213,60 @@ ny_era_election_advance = {
     }
     else = { ny_era_election_finish = yes }
 }
+
+# AI selects its own ruler when eligible, otherwise the strongest eligible realm.
+ny_era_election_ai_vote = {
+    save_scope_as = ny_host
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = { ny_era_roll_member = yes is_ai = yes NOT = { has_variable = ny_era_election_choice } }
+        save_scope_as = ny_election_voter
+        if = {
+            limit = { exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes } }
+            set_variable = { name = ny_era_election_choice value = scope:ny_election_voter }
+        }
+        else = {
+            set_variable = { name = ny_era_election_ai_best value = -1 }
+            scope:ny_host = {
+                every_in_list = {
+                    variable = ny_conf_roll
+                    limit = { ny_era_roll_member = yes exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes } }
+                    save_scope_as = ny_ai_candidate
+                    if = {
+                        limit = { var:ny_era_election_strength > scope:ny_election_voter.var:ny_era_election_ai_best }
+                        scope:ny_election_voter = {
+                            set_variable = { name = ny_era_election_choice value = scope:ny_ai_candidate }
+                            set_variable = { name = ny_era_election_ai_best value = scope:ny_ai_candidate.var:ny_era_election_strength }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    ny_era_election_tally = yes
+}
+
+ny_era_election_tick = {
+    if = {
+        limit = { has_variable = ny_era_election_round }
+        ny_era_count = yes
+        if = {
+            limit = { NOT = { var:ny_era_size = var:ny_era_election_members } }
+            remove_variable = ny_era_election_round
+            remove_variable = ny_era_election_deadline
+        }
+        else = {
+            ny_era_election_ai_vote = yes
+            if = {
+                limit = { NOT = { has_variable = ny_era_election_deadline } }
+                ny_era_election_advance = yes
+                if = { limit = { has_variable = ny_era_election_round } ny_era_election_ai_vote = yes }
+            }
+        }
+    }
+    else_if = {
+        limit = { ny_conf_live = yes NOT = { ny_conf_has_shofet = yes } NOT = { has_variable = ny_era_motion } var:ny_era_size >= 2 }
+        ny_era_election_start = yes
+        ny_era_election_ai_vote = yes
+    }
+}
