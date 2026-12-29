@@ -44,3 +44,54 @@ ny_era_election_tally = {
         }
     }
 }
+
+# Ranking keeps ties explicit; no arbitrary list-order winner.
+ny_era_election_rank = {
+    save_scope_as = ny_host
+    remove_variable = ny_era_election_first
+    remove_variable = ny_era_election_second
+    set_variable = { name = ny_era_election_first_score value = -1 }
+    set_variable = { name = ny_era_election_second_score value = -1 }
+    set_variable = { name = ny_era_election_first_ties value = 0 }
+    set_variable = { name = ny_era_election_second_ties value = 0 }
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = { ny_era_roll_member = yes exists = var:ny_era_election_candidate current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes } }
+        save_scope_as = ny_rank_candidate
+        if = {
+            limit = { var:ny_era_election_support > scope:ny_host.var:ny_era_election_first_score }
+            scope:ny_host = {
+                if = {
+                    limit = { exists = var:ny_era_election_first }
+                    set_variable = { name = ny_era_election_second value = var:ny_era_election_first }
+                    set_variable = { name = ny_era_election_second_score value = var:ny_era_election_first_score }
+                    set_variable = { name = ny_era_election_second_ties value = var:ny_era_election_first_ties }
+                }
+                set_variable = { name = ny_era_election_first value = scope:ny_rank_candidate }
+                set_variable = { name = ny_era_election_first_score value = scope:ny_rank_candidate.var:ny_era_election_support }
+                set_variable = { name = ny_era_election_first_ties value = 1 }
+            }
+        }
+        else_if = {
+            limit = { var:ny_era_election_support = scope:ny_host.var:ny_era_election_first_score }
+            scope:ny_host = {
+                change_variable = { name = ny_era_election_first_ties add = 1 }
+                set_variable = { name = ny_era_election_second value = scope:ny_rank_candidate }
+                set_variable = { name = ny_era_election_second_score value = var:ny_era_election_first_score }
+                set_variable = { name = ny_era_election_second_ties value = 1 }
+            }
+        }
+        else_if = {
+            limit = { var:ny_era_election_support > scope:ny_host.var:ny_era_election_second_score }
+            scope:ny_host = {
+                set_variable = { name = ny_era_election_second value = scope:ny_rank_candidate }
+                set_variable = { name = ny_era_election_second_score value = scope:ny_rank_candidate.var:ny_era_election_support }
+                set_variable = { name = ny_era_election_second_ties value = 1 }
+            }
+        }
+        else_if = {
+            limit = { var:ny_era_election_support = scope:ny_host.var:ny_era_election_second_score }
+            scope:ny_host = { change_variable = { name = ny_era_election_second_ties add = 1 } }
+        }
+    }
+}
