@@ -1,13 +1,13 @@
 ﻿ny_conf_gui_weighted = {
  scope = country
- is_shown = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 0 NOT = { has_variable = ny_era_motion } } }
- is_valid = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 0 NOT = { has_variable = ny_era_motion } } }
+ is_shown = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 0 NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } } }
+ is_valid = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 0 NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } } }
  effect = { save_scope_as = ny_sponsor var:ny_conf_seat = { set_variable = { name = ny_era_motion value = 12 } ny_era_open = yes } }
 }
 ny_conf_gui_equal = {
  scope = country
- is_shown = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 1 NOT = { has_variable = ny_era_motion } } }
- is_valid = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 1 NOT = { has_variable = ny_era_motion } } }
+ is_shown = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 1 NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } } }
+ is_valid = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 1 NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } } }
  effect = { save_scope_as = ny_sponsor var:ny_conf_seat = { set_variable = { name = ny_era_motion value = 13 } ny_era_open = yes } }
 }
 ny_conf_gui_vote_yes = {
@@ -65,17 +65,13 @@ ny_conf_gui_threshold_weighted = { scope = country is_shown = { ny_conf_live = y
 ny_conf_gui_nominate_ruler = {
  scope = country
  saved_scopes = { player }
- is_shown = { ny_conf_live = yes is_subject = no var:ny_conf_seat = scope:player.var:ny_conf_seat scope:player = { ny_conf_live = yes NOT = { ny_conf_has_shofet = yes } var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } } } current_ruler = { is_alive = yes is_adult = yes prisoner = no } }
- is_valid = { ny_conf_live = yes is_subject = no var:ny_conf_seat = scope:player.var:ny_conf_seat scope:player = { ny_conf_live = yes NOT = { ny_conf_has_shofet = yes } var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } } } current_ruler = { is_alive = yes is_adult = yes prisoner = no } }
+ is_shown = { ny_conf_live = yes is_subject = no var:ny_conf_seat = scope:player.var:ny_conf_seat exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes } scope:player = { ny_conf_live = yes NOT = { has_variable = ny_era_election_choice } var:ny_conf_seat = { has_variable = ny_era_election_round has_variable = ny_era_election_deadline } } }
+ is_valid = { ny_conf_live = yes is_subject = no var:ny_conf_seat = scope:player.var:ny_conf_seat exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes } scope:player = { ny_conf_live = yes NOT = { has_variable = ny_era_election_choice } var:ny_conf_seat = { has_variable = ny_era_election_round has_variable = ny_era_election_deadline } } }
  effect = {
-  save_scope_as = ny_candidate_realm
-  current_ruler = { save_scope_as = ny_candidate }
-  scope:player = { save_scope_as = ny_sponsor }
-  var:ny_conf_seat = {
-   set_variable = { name = ny_era_candidate value = scope:ny_candidate }
-   set_variable = { name = ny_era_candidate_realm value = scope:ny_candidate_realm }
-   set_variable = { name = ny_era_motion value = 2 }
-   ny_era_open = yes
+  save_scope_as = ny_election_selected
+  scope:player = {
+   set_variable = { name = ny_era_election_choice value = scope:ny_election_selected }
+   var:ny_conf_seat = { ny_era_election_tally = yes }
   }
  }
 }
