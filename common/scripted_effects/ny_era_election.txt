@@ -173,6 +173,8 @@ ny_era_election_finish = {
 
 ny_era_election_start = {
     ny_era_election_prepare = yes
+    remove_variable = ny_era_election_finalist_a
+    remove_variable = ny_era_election_finalist_b
     set_variable = { name = ny_era_election_round value = 1 }
     set_variable = { name = ny_era_election_deadline days = 30 }
     remove_variable = ny_era_election_result
@@ -196,13 +198,22 @@ ny_era_election_advance = {
         }
         else_if = {
             limit = { exists = var:ny_era_election_second }
-            # Resolve cutoff ties by retaining all candidates tied at second place.
+            # Select first finalist using the same tie rules as the final round.
+            set_variable = { name = ny_era_election_finalist_a value = var:ny_era_election_winner }
+            var:ny_era_election_finalist_a = { set_variable = { name = ny_era_election_excluded value = 1 } }
+            ny_era_election_rank = yes
+            ny_era_election_break_tie = yes
+            set_variable = { name = ny_era_election_finalist_b value = var:ny_era_election_winner }
+            var:ny_era_election_finalist_a = { remove_variable = ny_era_election_excluded }
             every_in_list = {
                 variable = ny_conf_roll
                 limit = { ny_era_roll_member = yes }
                 remove_variable = ny_era_election_choice
                 if = {
-                    limit = { var:ny_era_election_support < scope:ny_host.var:ny_era_election_second_score }
+                    limit = {
+                        NOT = { this = scope:ny_host.var:ny_era_election_finalist_a }
+                        NOT = { this = scope:ny_host.var:ny_era_election_finalist_b }
+                    }
                     set_variable = { name = ny_era_election_excluded value = 1 }
                 }
             }
