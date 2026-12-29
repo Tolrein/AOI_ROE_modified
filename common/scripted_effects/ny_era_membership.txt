@@ -126,6 +126,7 @@ ny_era_found = {
     save_scope_as = ny_host
     ny_era_join = yes
     set_variable = { name = ny_era_size value = 1 }
+    ny_era_refresh_seats = yes
     trigger_event = { id = ny_era.90 days = 30 }
 }
 
@@ -228,6 +229,7 @@ ny_era_respond_yes = {
         ny_era_join = yes
         scope:ny_host = {
             ny_era_count = yes
+            ny_era_refresh_seats = yes
             trigger_event = { id = ny_era.33 }
         }
     }
