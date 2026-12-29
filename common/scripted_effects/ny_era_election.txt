@@ -177,33 +177,40 @@ ny_era_election_install = {
 # Resolve a completed final round, including deadlock.
 ny_era_election_finish = {
     ny_era_election_tally = yes
-    # Resolve runoff directly from the two stored finalists.
     remove_variable = ny_era_election_winner
     if = {
-        limit = { var:ny_era_election_round = 2 exists = var:ny_era_election_finalist_a exists = var:ny_era_election_finalist_b }
-        set_variable = { name = ny_era_election_winner value = var:ny_era_election_finalist_a }
-        var:ny_era_election_finalist_a = {
-            save_scope_as = ny_runoff_a
+        limit = { var:ny_era_election_round = 2 }
+        if = {
+            limit = { exists = var:ny_era_election_finalist_a var:ny_era_election_finalist_a = { ny_era_roll_member = yes exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes is_adult = yes prisoner = no } } }
+            set_variable = { name = ny_era_election_winner value = var:ny_era_election_finalist_a }
+            var:ny_era_election_finalist_a = { save_scope_as = ny_runoff_a }
         }
-        var:ny_era_election_finalist_b = {
-            save_scope_as = ny_runoff_b
+        if = {
+            limit = { exists = var:ny_era_election_finalist_b var:ny_era_election_finalist_b = { ny_era_roll_member = yes exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes is_adult = yes prisoner = no } } }
+            var:ny_era_election_finalist_b = { save_scope_as = ny_runoff_b }
             if = {
+                limit = { NOT = { exists = var:ny_era_election_winner } }
+                set_variable = { name = ny_era_election_winner value = scope:ny_runoff_b }
+            }
+            else_if = {
                 limit = {
-                    OR = {
-                        var:ny_era_election_support > scope:ny_runoff_a.var:ny_era_election_support
-                        AND = {
-                            var:ny_era_election_support = scope:ny_runoff_a.var:ny_era_election_support
-                            OR = {
-                                var:ny_era_election_support_states > scope:ny_runoff_a.var:ny_era_election_support_states
-                                AND = {
-                                    var:ny_era_election_support_states = scope:ny_runoff_a.var:ny_era_election_support_states
-                                    var:ny_era_election_strength > scope:ny_runoff_a.var:ny_era_election_strength
+                    scope:ny_runoff_b = {
+                        OR = {
+                            var:ny_era_election_support > scope:ny_runoff_a.var:ny_era_election_support
+                            AND = {
+                                var:ny_era_election_support = scope:ny_runoff_a.var:ny_era_election_support
+                                OR = {
+                                    var:ny_era_election_support_states > scope:ny_runoff_a.var:ny_era_election_support_states
+                                    AND = {
+                                        var:ny_era_election_support_states = scope:ny_runoff_a.var:ny_era_election_support_states
+                                        var:ny_era_election_strength > scope:ny_runoff_a.var:ny_era_election_strength
+                                    }
                                 }
                             }
                         }
                     }
                 }
-                scope:ny_host = { set_variable = { name = ny_era_election_winner value = scope:ny_runoff_b } }
+                set_variable = { name = ny_era_election_winner value = scope:ny_runoff_b }
             }
         }
     }
