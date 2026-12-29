@@ -23,7 +23,7 @@
  ny_era_oppose:0 "Oppose"
  ny_era_abstain:0 "Abstain"
  ny_era_t22:0 "Division of the council"
- ny_era_d22:0 "Each independent member has one vote. An unanswered ballot contributes no assent."
+ ny_era_d22:0 "Votes follow the representation law frozen at the opening of the division. Unanswered ballots contribute no assent."
  ny_era_resolution_adopted:0 "Resolution adopted"
  ny_era_resolution_rejected:0 "Resolution rejected"
  ny_era_no_completed_division:0 "No completed division"
@@ -65,8 +65,8 @@
  ny_era_t99:0 "Council diagnostics"
  ny_era_d99:0 "Inspect the minutes, return to the council or open the existing Engine Lab."
 
- ny_era_stats:0 "Members: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_size').GetValue|0]     Cohesion: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_cohesion').GetValue|0]     Integration: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_level').GetValue|0]"
- ny_era_member_row:0 "[Country.GetName]     Trust: [Country.MakeScope.Var('ny_era_trust').GetValue|0]     Readiness: [Country.MakeScope.Var('ny_era_ready').GetValue|0]     Vote: [Country.Custom('ny_era_show_ballot')]"
+ ny_era_stats:0 "Members: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_size').GetValue|0]  Seats: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_total_seats').GetValue|0]     Cohesion: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_cohesion').GetValue|0]     Integration: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_level').GetValue|0]"
+ ny_era_member_row:0 "[Country.GetName]  Seats: [Country.MakeScope.Var('ny_era_seats').GetValue|0]     Trust: [Country.MakeScope.Var('ny_era_trust').GetValue|0]     Readiness: [Country.MakeScope.Var('ny_era_ready').GetValue|0]     Vote: [Country.Custom('ny_era_show_ballot')]"
 
  ny_era_expel:0 "Move to exclude this member"
 
@@ -94,3 +94,9 @@
  ny_era_result_0:0 "No completed division"
  ny_era_result_1:0 "Adopted"
  ny_era_result_2:0 "Rejected"
+
+ ny_era_motion_12:0 "Territorial representation"
+ ny_era_motion_13:0 "Equal representation"
+ ny_conf_gui_equal_label:0 "Representation: equal (one seat per member)"
+ ny_conf_gui_weighted_label:0 "Representation: territorial"
+ ny_conf_gui_division_label:0 "Support: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_yes_seats').GetValue|0] / [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_snapshot_total').GetValue|0] seats | [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_yes').GetValue|0] / [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_snapshot_size').GetValue|0] members"
