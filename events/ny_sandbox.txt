@@ -1,36 +1,185 @@
 ﻿namespace = ny_sandbox
 
-# Console only: event ny_sandbox.1 MAM. Disposable fresh save.
+# Explicit opt-in on a disposable campaign. Preflight every realm before changing diplomacy.
 ny_sandbox.1 = {
  type = country_event
  hidden = yes
  immediate = {
+  debug_log = "NYSB BEGIN"
+  remove_variable = ny_sandbox_blocked
   if = {
-   limit = {
-    tag = MAM
-    exists = c:MAM c:MAM = { is_subject = no num_of_cities > 0 NOT = { ny_conf_is_active = yes } }
-            exists = c:MAN c:MAN = { is_subject = no num_of_cities > 0 NOT = { ny_conf_is_active = yes } }
-            exists = c:MAJ c:MAJ = { is_subject = no num_of_cities > 0 NOT = { ny_conf_is_active = yes } }
-            exists = c:MAL c:MAL = { is_subject = no num_of_cities > 0 NOT = { ny_conf_is_active = yes } }
-            exists = c:MAF c:MAF = { is_subject = no num_of_cities > 0 NOT = { ny_conf_is_active = yes } }
-            exists = c:MAI c:MAI = { is_subject = no num_of_cities > 0 NOT = { ny_conf_is_active = yes } }
-            exists = c:MAP c:MAP = { is_subject = no num_of_cities > 0 NOT = { ny_conf_is_active = yes } }
-   }
-   ny_era_found = yes
-   save_scope_as = ny_host
-   set_variable = { name = ny_sandbox_active value = 1 }
-   c:MAN = { ny_era_join = yes }
-   c:MAJ = { ny_era_join = yes }
-   c:MAL = { ny_era_join = yes }
-   c:MAF = { ny_era_join = yes }
-   c:MAI = { ny_era_join = yes }
-   c:MAP = { ny_era_join = yes }
-   ny_era_count = yes
-   set_variable = { name = ny_era_representation value = 1 }
-   ny_era_refresh_seats = yes
-   ny_era_election_start = yes
-   ny_era_election_ai_vote = yes
+   limit = { NOT = { tag = MAM } }
+   root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+   debug_log = "NYSB BLOCK root must be Judah"
   }
+  if = {
+   limit = { has_variable = ny_sandbox_active }
+   root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+   debug_log = "NYSB BLOCK already initialized"
+  }
+  if = { limit = { exists = c:MAM }
+   c:MAM = {
+    if = {
+     limit = { num_of_cities < 1 }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAM has no territory"
+    }
+    if = {
+     limit = { is_subject = yes }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAM is subject"
+    }
+    if = {
+     limit = { ny_conf_is_active = yes NOT = { var:ny_conf_seat = this var:ny_era_size = 1 NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } } }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAM already affiliated or busy"
+    }
+   }
+  }
+  else = { set_variable = { name = ny_sandbox_blocked value = 1 } debug_log = "NYSB BLOCK MAM missing" }
+  if = { limit = { exists = c:MAN }
+   c:MAN = {
+    if = {
+     limit = { num_of_cities < 1 }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAN has no territory"
+    }
+    if = {
+     limit = { is_subject = yes }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAN is subject"
+    }
+    if = {
+     limit = { ny_conf_is_active = yes }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAN already affiliated or busy"
+    }
+   }
+  }
+  else = { set_variable = { name = ny_sandbox_blocked value = 1 } debug_log = "NYSB BLOCK MAN missing" }
+  if = { limit = { exists = c:MAJ }
+   c:MAJ = {
+    if = {
+     limit = { num_of_cities < 1 }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAJ has no territory"
+    }
+    if = {
+     limit = { is_subject = yes }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAJ is subject"
+    }
+    if = {
+     limit = { ny_conf_is_active = yes }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAJ already affiliated or busy"
+    }
+   }
+  }
+  else = { set_variable = { name = ny_sandbox_blocked value = 1 } debug_log = "NYSB BLOCK MAJ missing" }
+  if = { limit = { exists = c:MAL }
+   c:MAL = {
+    if = {
+     limit = { num_of_cities < 1 }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAL has no territory"
+    }
+    if = {
+     limit = { is_subject = yes }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAL is subject"
+    }
+    if = {
+     limit = { ny_conf_is_active = yes }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAL already affiliated or busy"
+    }
+   }
+  }
+  else = { set_variable = { name = ny_sandbox_blocked value = 1 } debug_log = "NYSB BLOCK MAL missing" }
+  if = { limit = { exists = c:MAF }
+   c:MAF = {
+    if = {
+     limit = { num_of_cities < 1 }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAF has no territory"
+    }
+    if = {
+     limit = { is_subject = yes }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAF is subject"
+    }
+    if = {
+     limit = { ny_conf_is_active = yes }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAF already affiliated or busy"
+    }
+   }
+  }
+  else = { set_variable = { name = ny_sandbox_blocked value = 1 } debug_log = "NYSB BLOCK MAF missing" }
+  if = { limit = { exists = c:MAI }
+   c:MAI = {
+    if = {
+     limit = { num_of_cities < 1 }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAI has no territory"
+    }
+    if = {
+     limit = { is_subject = yes }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAI is subject"
+    }
+    if = {
+     limit = { ny_conf_is_active = yes }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAI already affiliated or busy"
+    }
+   }
+  }
+  else = { set_variable = { name = ny_sandbox_blocked value = 1 } debug_log = "NYSB BLOCK MAI missing" }
+  if = { limit = { exists = c:MAP }
+   c:MAP = {
+    if = {
+     limit = { num_of_cities < 1 }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAP has no territory"
+    }
+    if = {
+     limit = { is_subject = yes NOT = { overlord = { tag = MBG } } }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAP is subject"
+    }
+    if = {
+     limit = { ny_conf_is_active = yes }
+     root = { set_variable = { name = ny_sandbox_blocked value = 1 } }
+     debug_log = "NYSB BLOCK MAP already affiliated or busy"
+    }
+   }
+  }
+  else = { set_variable = { name = ny_sandbox_blocked value = 1 } debug_log = "NYSB BLOCK MAP missing" }
+  if = {
+   limit = { NOT = { has_variable = ny_sandbox_blocked } }
+   if = { limit = { c:MAP = { is_subject = yes } } c:MBG = { release_subject = c:MAP } debug_log = "NYSB fixture: released MAP from MBG" }
+   if = { limit = { c:MAP = { is_subject = no } }
+    if = { limit = { NOT = { ny_conf_live = yes } } ny_era_found = yes }
+    save_scope_as = ny_host
+    c:MAN = { ny_era_join = yes }
+    c:MAJ = { ny_era_join = yes }
+    c:MAL = { ny_era_join = yes }
+    c:MAF = { ny_era_join = yes }
+    c:MAI = { ny_era_join = yes }
+    c:MAP = { ny_era_join = yes }
+    ny_era_count = yes
+    set_variable = { name = ny_era_representation value = 1 }
+    ny_era_election_start = yes
+    ny_era_election_ai_vote = yes
+    set_variable = { name = ny_sandbox_active value = 1 }
+    if = { limit = { var:ny_era_size = 7 var:ny_era_total_seats >= 7 } debug_log = "NYSB roster=7 seats>=7" }
+    else = { debug_log = "NYSB FAIL roster or seats" }
+   }
+   else = { debug_log = "NYSB BLOCK MAP still subject after release" }
+  }
+  remove_variable = ny_sandbox_blocked
  }
 }
 
