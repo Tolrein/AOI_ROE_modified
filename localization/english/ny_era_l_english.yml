@@ -66,7 +66,7 @@
  ny_era_d99:0 "Inspect the minutes, return to the council or open the existing Engine Lab."
 
  ny_era_stats:0 "Members: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_size').GetValue|0]     Cohesion: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_cohesion').GetValue|0]     Integration: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_level').GetValue|0]"
- ny_era_member_row:0 "[Country.GetName]     Trust: [Country.MakeScope.Var('ny_era_trust').GetValue|0]     Readiness: [Country.MakeScope.Var('ny_era_ready').GetValue|0]     Vote: [Country.MakeScope.Var('ny_era_ballot').GetValue|0]"
+ ny_era_member_row:0 "[Country.GetName]     Trust: [Country.MakeScope.Var('ny_era_trust').GetValue|0]     Readiness: [Country.MakeScope.Var('ny_era_ready').GetValue|0]     Vote: [Country.Custom('ny_era_show_ballot')]"
 
  ny_era_expel:0 "Move to exclude this member"
 
@@ -74,3 +74,23 @@
  ny_era_nominee:0 "The elders present [SCOPE.sChar('ny_candidate').GetName] for a one-year mandate. Each member may vote on the nomination."
  ny_era_table_nomination:0 "Put the nomination to a vote"
  ny_era_another:0 "Hear another eligible candidate"
+
+ ny_era_motion_0:0 "No motion"
+ ny_era_motion_1:0 "Admission"
+ ny_era_motion_2:0 "Election of a Shofet"
+ ny_era_motion_3:0 "Recall of the Shofet"
+ ny_era_motion_4:0 "Common defence"
+ ny_era_motion_5:0 "Offensive mandate"
+ ny_era_motion_6:0 "Fortifications"
+ ny_era_motion_7:0 "Common treasury"
+ ny_era_motion_8:0 "Closer integration"
+ ny_era_motion_9:0 "Debate on kingship"
+ ny_era_motion_10:0 "Exclusion"
+ ny_era_motion_11:0 "Renewal of mandate"
+ ny_era_ballot_0:0 "Awaiting vote"
+ ny_era_ballot_1:0 "In favour"
+ ny_era_ballot_2:0 "Against"
+ ny_era_ballot_3:0 "Abstained"
+ ny_era_result_0:0 "No completed division"
+ ny_era_result_1:0 "Adopted"
+ ny_era_result_2:0 "Rejected"

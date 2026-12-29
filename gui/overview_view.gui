@@ -149,31 +149,41 @@ base_window = {
  position = { 4 44 }
  visible = "[GetVariableSystem.HasValue( 'OverviewTabs', 'ny_conf_tab' )]"
 sub_header = { position = { 0 0 } size = { 680 32 } blockoverride "Title_text" { text = "ny_conf_tab_name" } }
-icon = { position = { 152 60 } size = { 56 56 } framesize = { 56 56 }
- texture = "[GetCountry('MAM').AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]"
- frame = "[GetCountry('MAM').AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]" }
-textbox = { position = { 152 125 } autoresize = yes using = BaseFontS using = Black_FontColor text = "[GetCountry('MAM').GetName]"  }
-icon = { position = { 464 60 } size = { 56 56 } framesize = { 56 56 }
- texture = "[GetCountry('MAN').AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]"
- frame = "[GetCountry('MAN').AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]" }
-textbox = { position = { 464 125 } autoresize = yes using = BaseFontS using = Black_FontColor text = "[GetCountry('MAN').GetName]"  }
-icon = { position = { 304 56 } size = { 64 64 } texture = "gfx/interface/icons/ny_conf_seal.dds" }
-textbox = { position = { 10 165 } size = { 654 62 } multiline = yes using = BaseFontS using = Black_FontColor text = "ny_conf_roster" datacontext = "[GetScriptedGui('ny_conf_tab_active')]"
- visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
-textbox = { position = { 10 165 } size = { 654 62 } multiline = yes using = BaseFontS using = Black_FontColor text = "ny_conf_pending" datacontext = "[GetScriptedGui('ny_conf_tab_pending')]"
- visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
-textbox = { position = { 10 165 } size = { 654 62 } multiline = yes using = BaseFontS using = Black_FontColor text = "ny_conf_empty" datacontext = "[GetScriptedGui('ny_conf_tab_empty')]"
- visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
+textbox = { position = { 10 40 } size = { 640 25 } using = BaseFontS using = Black_FontColor text = "ny_era_stats" }
+scrollarea = {
+ position = { 10 76 } size = { 650 150 }
+ scrollwidget = {
+  vbox = {
+   datamodel = "[Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.GetList('ny_conf_roll')]"
+   item = {
+    widget = {
+     size = { 620 40 } datacontext = "[Scope.Country]"
+     button = { size = { 36 36 } framesize = { 56 56 }
+      texture = "[Country.AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]"
+      frame = "[Country.AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]"
+      onclick = "[OpenDiplomacy(Country.Self)]" }
+     textbox = { position = { 45 4 } size = { 570 30 } using = BaseFontS using = Black_FontColor text = "ny_era_member_row" }
+    }
+   }
+  }
+ }
+}
 sub_header = { position = { 0 236 } size = { 680 32 } blockoverride "Title_text" { text = "ny_conf_tab_office" } }
 textbox = { position = { 12 276 } autoresize = yes using = BaseFontS using = Black_FontColor text = "ny_conf_tab_vacant" datacontext = "[GetScriptedGui('ny_conf_tab_vacant')]"
  visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
 textbox = { position = { 12 276 } autoresize = yes using = BaseFontS using = Black_FontColor text = "ny_conf_tab_holder" datacontext = "[GetScriptedGui('ny_conf_tab_office')]"
  visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
+container = {
+ position = { 530 245 } size = { 75 80 }
+ datacontext = "[GetScriptedGui('ny_conf_tab_office')]"
+ visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]"
+ container = { using = event_portrait datacontext = "[Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.GetVariable('ny_conf_shofet').GetCharacter]" }
+}
 sub_header = { position = { 0 332 } size = { 680 32 } blockoverride "Title_text" { text = "ny_conf_tab_business" } }
 textbox = { position = { 12 374 } autoresize = yes using = BaseFontS using = Black_FontColor text = "ny_conf_tab_agenda"  }
 text_button_square = { position = { 10 430 } size = { 310 32 } datacontext = "[GetScriptedGui('ny_conf_tab_invite')]"
  visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]"
- blockoverride "Center_text" { text = "ny_conf_invite" }
+ blockoverride "Center_text" { text = "ny_era_open_the_council" }
  blockoverride "On_click" { onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Player.MakeScope ).End )]" } }
 text_button_square = { position = { 352 430 } size = { 310 32 } datacontext = "[GetScriptedGui('ny_conf_tab_leave')]"
  visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]"

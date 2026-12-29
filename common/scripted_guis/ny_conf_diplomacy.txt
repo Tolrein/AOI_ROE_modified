@@ -1,13 +1,13 @@
 ﻿ny_conf_dip_own = {
  scope = country
  saved_scopes = { player }
- is_shown = { ny_conf_member_of_brit = yes scope:player = { ny_conf_member_of_brit = yes } }
+ is_shown = { ny_conf_live = yes var:ny_conf_seat = scope:player.var:ny_conf_seat }
 }
 
 ny_conf_dip_foreign = {
  scope = country
  saved_scopes = { player }
- is_shown = { ny_conf_member_of_brit = yes scope:player = { NOT = { ny_conf_member_of_brit = yes } } }
+ is_shown = { ny_conf_live = yes NOT = { var:ny_conf_seat = scope:player.var:ny_conf_seat } }
 }
 
 ny_conf_dip_none = {
@@ -33,7 +33,7 @@ ny_conf_dip_invite = {
  saved_scopes = { player }
  is_shown = { ny_conf_invitee_of_brit = yes scope:player = { ny_conf_can_invite = yes } }
  is_valid = { ny_conf_invitee_of_brit = yes scope:player = { ny_conf_can_invite = yes } }
- effect = { scope:player = { ny_conf_send_envoy = yes } }
+ effect = { save_scope_as = ny_target scope:player = { ny_conf_send_envoy = yes } }
 }
 
 ny_conf_dip_view = {
@@ -57,12 +57,12 @@ ny_conf_tab_active = {
 
 ny_conf_tab_pending = {
  scope = country
- is_shown = { NOT = { ny_conf_is_active = yes } exists = c:MAM c:MAM = { has_variable = ny_conf_pending } }
+ is_shown = { NOT = { ny_conf_is_active = yes } exists = var:ny_conf_offer }
 }
 
 ny_conf_tab_empty = {
  scope = country
- is_shown = { NOT = { ny_conf_is_active = yes } NOT = { exists = c:MAM c:MAM = { has_variable = ny_conf_pending } } }
+ is_shown = { NOT = { ny_conf_is_active = yes } NOT = { exists = var:ny_conf_offer } }
 }
 
 ny_conf_tab_office = {
@@ -77,9 +77,8 @@ ny_conf_tab_vacant = {
 
 ny_conf_tab_invite = {
  scope = country
- is_shown = { ny_conf_can_invite = yes }
- is_valid = { ny_conf_can_invite = yes }
- effect = { ny_conf_send_envoy = yes }
+ is_shown = { always = yes }
+ effect = { trigger_event = { id = ny_era.1 } }
 }
 
 ny_conf_tab_leave = {
@@ -87,4 +86,11 @@ ny_conf_tab_leave = {
  is_shown = { ny_conf_member_of_brit = yes }
  is_valid = { ny_conf_member_of_brit = yes }
  effect = { trigger_event = { id = ny_conf.6 } }
+}
+
+ny_conf_dip_expel = {
+ scope = country
+ saved_scopes = { player }
+ is_shown = { ny_conf_live = yes NOT = { this = scope:player } NOT = { var:ny_conf_seat = this } var:ny_conf_seat = scope:player.var:ny_conf_seat var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } } }
+ effect = { save_scope_as = ny_target scope:player = { save_scope_as = ny_sponsor } var:ny_conf_seat = { set_variable = { name = ny_era_target value = scope:ny_target } set_variable = { name = ny_era_motion value = 10 } ny_era_open = yes } }
 }

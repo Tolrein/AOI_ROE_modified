@@ -1122,6 +1122,14 @@ vbox = {
    blockoverride "Center_text" { text = "ny_conf_invite" }
   }
   text_button_square = {
+   datacontext = "[GetScriptedGui('ny_conf_dip_expel')]"
+ visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( DiplomaticView.GetTargetCountry.MakeScope ).AddScope( 'player', Player.MakeScope ).End )]"
+   size = { 0 28 }
+   layoutpolicy_horizontal = expanding
+   blockoverride "On_click" { onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( DiplomaticView.GetTargetCountry.MakeScope ).AddScope( 'player', Player.MakeScope ).End )]" }
+   blockoverride "Center_text" { text = "ny_era_expel" }
+  }
+  text_button_square = {
    datacontext = "[GetScriptedGui('ny_conf_dip_view')]"
  visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( DiplomaticView.GetTargetCountry.MakeScope ).AddScope( 'player', Player.MakeScope ).End )]"
    size = { 0 28 }

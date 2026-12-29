@@ -192,7 +192,6 @@ ny_era_leave = {
 }
 
 ny_era_dissolve = {
-    remove_variable = ny_era_founder
     remove_variable = ny_era_war_authorized
     remove_variable = ny_era_charter
     save_scope_as = ny_host
@@ -220,7 +219,7 @@ ny_era_respond_yes = {
             exists = scope:ny_host NOT = {
                 ny_conf_live = yes
             } is_subject = no scope:ny_host = {
-                is_subject = no NOT = {
+                ny_conf_live = yes var:ny_conf_seat = this is_subject = no NOT = {
                     war_with = scope:ny_member
                 }
             }

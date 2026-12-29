@@ -1,0 +1,140 @@
+﻿ny_era_show_motion = {
+    type = country
+    text = {
+        localization_key = ny_era_motion_0
+        trigger = {
+            OR = {
+                NOT = {
+                    has_variable = ny_era_motion
+                }
+                var:ny_era_motion = 0
+            }
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_1
+        trigger = {
+            var:ny_era_motion = 1
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_2
+        trigger = {
+            var:ny_era_motion = 2
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_3
+        trigger = {
+            var:ny_era_motion = 3
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_4
+        trigger = {
+            var:ny_era_motion = 4
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_5
+        trigger = {
+            var:ny_era_motion = 5
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_6
+        trigger = {
+            var:ny_era_motion = 6
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_7
+        trigger = {
+            var:ny_era_motion = 7
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_8
+        trigger = {
+            var:ny_era_motion = 8
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_9
+        trigger = {
+            var:ny_era_motion = 9
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_10
+        trigger = {
+            var:ny_era_motion = 10
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_11
+        trigger = {
+            var:ny_era_motion = 11
+        }
+    }
+}
+
+ny_era_show_ballot = {
+    type = country
+    text = {
+        localization_key = ny_era_ballot_0
+        trigger = {
+            OR = {
+                NOT = {
+                    has_variable = ny_era_ballot
+                }
+                var:ny_era_ballot = 0
+            }
+        }
+    }
+    text = {
+        localization_key = ny_era_ballot_1
+        trigger = {
+            var:ny_era_ballot = 1
+        }
+    }
+    text = {
+        localization_key = ny_era_ballot_2
+        trigger = {
+            var:ny_era_ballot = 2
+        }
+    }
+    text = {
+        localization_key = ny_era_ballot_3
+        trigger = {
+            var:ny_era_ballot = 3
+        }
+    }
+}
+
+ny_era_show_result = {
+    type = country
+    text = {
+        localization_key = ny_era_result_0
+        trigger = {
+            OR = {
+                NOT = {
+                    has_variable = ny_era_result
+                }
+                var:ny_era_result = 0
+            }
+        }
+    }
+    text = {
+        localization_key = ny_era_result_1
+        trigger = {
+            var:ny_era_result = 1
+        }
+    }
+    text = {
+        localization_key = ny_era_result_2
+        trigger = {
+            var:ny_era_result = 2
+        }
+    }
+}
