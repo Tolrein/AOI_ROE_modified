@@ -81,12 +81,40 @@ ny_era_tally = {
     set_variable = { name = ny_era_yes_seats value = 0 }
     every_in_list = {
         variable = ny_conf_roll
-        limit = {
-            ny_era_roll_member = yes var:ny_era_ballot = 1
-        }
+        limit = { ny_era_roll_member = yes var:ny_era_ballot = 1 }
         scope:ny_host = {
             change_variable = { name = ny_era_yes add = 1 }
             change_variable = { name = ny_era_yes_seats add = prev.var:ny_era_snapshot_seats }
+        }
+    }
+    set_variable = { name = ny_era_no value = 0 }
+    set_variable = { name = ny_era_no_seats value = 0 }
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = { ny_era_roll_member = yes var:ny_era_ballot = 2 }
+        scope:ny_host = {
+            change_variable = { name = ny_era_no add = 1 }
+            change_variable = { name = ny_era_no_seats add = prev.var:ny_era_snapshot_seats }
+        }
+    }
+    set_variable = { name = ny_era_abstain value = 0 }
+    set_variable = { name = ny_era_abstain_seats value = 0 }
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = { ny_era_roll_member = yes var:ny_era_ballot = 3 }
+        scope:ny_host = {
+            change_variable = { name = ny_era_abstain add = 1 }
+            change_variable = { name = ny_era_abstain_seats add = prev.var:ny_era_snapshot_seats }
+        }
+    }
+    set_variable = { name = ny_era_pending value = 0 }
+    set_variable = { name = ny_era_pending_seats value = 0 }
+    every_in_list = {
+        variable = ny_conf_roll
+        limit = { ny_era_roll_member = yes var:ny_era_ballot = 0 }
+        scope:ny_host = {
+            change_variable = { name = ny_era_pending add = 1 }
+            change_variable = { name = ny_era_pending_seats add = prev.var:ny_era_snapshot_seats }
         }
     }
 }
