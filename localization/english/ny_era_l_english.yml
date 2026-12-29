@@ -104,8 +104,8 @@
  ny_gui_nominate_ruler:0 "Vote for ruler"
 
  ny_gui_election_title:0 "Election of the Shofet"
- ny_gui_election_summary:0 "Round [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_election_round').GetValue|0] of 2 | [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_election_total').GetValue|0] mandates | [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_election_members').GetValue|0] members"
- ny_gui_election_candidate_name:0 "[Country.GetName]"
+ ny_gui_election_summary:0 "Round [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_election_round').GetValue|0] | [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_election_total').GetValue|0] seats | Cast [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_cast').GetValue|0] | Pending [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_waiting').GetValue|0] | [GuiScope.SetRoot(Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope).ScriptValue('ny_days_remaining')|0] days"
+ ny_gui_election_candidate_name:0 "[Country.MakeScope.GetVariable('ny_era_election_candidate').GetCharacter.GetName] · [Country.GetName]"
  ny_gui_election_candidate_support:0 "Support: [Country.MakeScope.Var('ny_era_election_support').GetValue|0] mandates | [Country.MakeScope.Var('ny_era_election_support_states').GetValue|0] members"
 
  ny_gui_election_selected:0 "Your vote recorded"

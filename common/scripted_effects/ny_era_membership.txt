@@ -187,6 +187,7 @@ ny_era_leave = {
             target = scope:ny_member
         }
     }
+    scope:ny_host = { remove_list_variable = { name = ny_candidates target = scope:ny_member } }
     remove_variable = ny_conf_seat
     remove_variable = ny_era_ballot
     remove_variable = ny_era_seats
@@ -197,6 +198,10 @@ ny_era_leave = {
 }
 
 ny_era_dissolve = {
+    remove_variable = ny_sandbox_active
+    remove_variable = ny_era_election_round
+    remove_variable = ny_era_election_deadline
+    ny_era_vacate = yes
     remove_variable = ny_era_war_authorized
     remove_variable = ny_era_charter
     save_scope_as = ny_host

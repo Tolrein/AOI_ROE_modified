@@ -274,11 +274,9 @@ ny_era_resolve = {
                 }
                 AND = {
                     OR = {
-                        var:ny_era_motion = 2
                         var:ny_era_motion = 4
                         var:ny_era_motion = 6
                         var:ny_era_motion = 10
-                        var:ny_era_motion = 11
                     } OR = {
                         AND = { var:ny_era_snapshot_rule = 0 var:ny_era_majority_margin > 0 }
                         AND = { var:ny_era_snapshot_rule = 1 var:ny_era_seat_margin > 0 OR = { var:ny_era_level >= 3 var:ny_era_majority_margin > 0 } }
@@ -366,7 +364,7 @@ ny_era_troops = {
 }
 
 ny_era_upkeep = {
-    if = { limit = { NOT = { has_variable = ny_era_motion } } ny_era_refresh_seats = yes }
+    if = { limit = { NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } } ny_era_refresh_seats = yes }
     set_variable = { name = ny_era_score value = ny_era_integration_score }
 save_scope_as = ny_host
 every_in_list = {

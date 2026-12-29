@@ -41,7 +41,7 @@ ny_conf_dip_view = {
  saved_scopes = { player }
  is_shown = { ny_conf_member_of_brit = yes }
  is_valid = { ny_conf_member_of_brit = yes }
- effect = { scope:player = { trigger_event = { id = ny_conf.1 } } }
+
 }
 
 ny_conf_dip_actions = {
@@ -75,17 +75,11 @@ ny_conf_tab_vacant = {
  is_shown = { NOT = { ny_conf_has_shofet = yes } }
 }
 
-ny_conf_tab_invite = {
- scope = country
- is_shown = { always = yes }
- effect = { trigger_event = { id = ny_era.1 } }
-}
-
 ny_conf_tab_leave = {
  scope = country
  is_shown = { ny_conf_member_of_brit = yes }
  is_valid = { ny_conf_member_of_brit = yes }
- effect = { trigger_event = { id = ny_conf.6 } }
+ effect = { ny_era_prepare = yes if = { limit = { var:ny_conf_seat = this } ny_era_dissolve = yes } else = { ny_era_leave = yes } }
 }
 
 ny_conf_dip_expel = {

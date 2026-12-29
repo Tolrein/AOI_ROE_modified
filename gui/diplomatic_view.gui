@@ -820,7 +820,7 @@ base_window = {
     icon_button_square = {
      size = { 32 32 }
      datacontext = "[GetScriptedGui('ny_conf_dip_view')]"
-     blockoverride "On_click" { onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( DiplomaticView.GetTargetCountry.MakeScope ).AddScope( 'player', Player.MakeScope ).End )]" }
+     blockoverride "On_click" { onclick = "[OpenGameView('overview')]" onclick = "[GetVariableSystem.Set('OverviewTabs','ny_conf_tab')]" onclick = "[GetVariableSystem.Set( 'NYCouncilPage', 'council' )]" }
      blockoverride "Icon" { texture = "gfx/interface/icons/ny_conf_seal.dds" } blockoverride "IconSize" { size = { 26 26 } }
      tooltip = "ny_conf_dip_tip_office"
     }
@@ -833,7 +833,7 @@ base_window = {
     icon_button_square = {
      size = { 32 32 }
      datacontext = "[GetScriptedGui('ny_conf_dip_view')]"
-     blockoverride "On_click" { onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( DiplomaticView.GetTargetCountry.MakeScope ).AddScope( 'player', Player.MakeScope ).End )]" }
+     blockoverride "On_click" { onclick = "[OpenGameView('overview')]" onclick = "[GetVariableSystem.Set('OverviewTabs','ny_conf_tab')]" onclick = "[GetVariableSystem.Set( 'NYCouncilPage', 'council' )]" }
      blockoverride "Icon" { texture = "gfx/interface/icons/ny_conf_seal.dds" } blockoverride "IconSize" { size = { 26 26 } }
      tooltip = "ny_conf_dip_tip_vacant"
     }
@@ -854,7 +854,7 @@ base_window = {
     icon_button_square = {
      size = { 32 32 }
      datacontext = "[GetScriptedGui('ny_conf_dip_view')]"
-     blockoverride "On_click" { onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( DiplomaticView.GetTargetCountry.MakeScope ).AddScope( 'player', Player.MakeScope ).End )]" }
+     blockoverride "On_click" { onclick = "[OpenGameView('overview')]" onclick = "[GetVariableSystem.Set('OverviewTabs','ny_conf_tab')]" onclick = "[GetVariableSystem.Set( 'NYCouncilPage', 'council' )]" }
      blockoverride "Icon" { texture = "gfx/interface/icons/ny_conf_seal.dds" } blockoverride "IconSize" { size = { 26 26 } }
      tooltip = "ny_conf_dip_tip_office"
     }
@@ -867,7 +867,7 @@ base_window = {
     icon_button_square = {
      size = { 32 32 }
      datacontext = "[GetScriptedGui('ny_conf_dip_view')]"
-     blockoverride "On_click" { onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( DiplomaticView.GetTargetCountry.MakeScope ).AddScope( 'player', Player.MakeScope ).End )]" }
+     blockoverride "On_click" { onclick = "[OpenGameView('overview')]" onclick = "[GetVariableSystem.Set('OverviewTabs','ny_conf_tab')]" onclick = "[GetVariableSystem.Set( 'NYCouncilPage', 'council' )]" }
      blockoverride "Icon" { texture = "gfx/interface/icons/ny_conf_seal.dds" } blockoverride "IconSize" { size = { 26 26 } }
      tooltip = "ny_conf_dip_tip_vacant"
     }
@@ -1134,7 +1134,7 @@ vbox = {
  visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( DiplomaticView.GetTargetCountry.MakeScope ).AddScope( 'player', Player.MakeScope ).End )]"
    size = { 0 28 }
    layoutpolicy_horizontal = expanding
-   blockoverride "On_click" { onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( DiplomaticView.GetTargetCountry.MakeScope ).AddScope( 'player', Player.MakeScope ).End )]" }
+   blockoverride "On_click" { onclick = "[OpenGameView('overview')]" onclick = "[GetVariableSystem.Set('OverviewTabs','ny_conf_tab')]" onclick = "[GetVariableSystem.Set( 'NYCouncilPage', 'council' )]" }
    blockoverride "Center_text" { text = "ny_conf_open_council" }
   }
  }

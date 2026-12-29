@@ -1,157 +1,5 @@
 ﻿namespace = ny_era
 
-ny_era.1 = {
-    type = country_event
-    immediate = { ny_era_prepare = yes }
-    title = ny_era_t1
-    desc = ny_era_d1
-    picture = welcoming_window_1
-    option = {
-        name = ny_era_constitute_a_tribal_compact
-        trigger = {
-            NOT = {
-                ny_conf_live = yes
-            } is_subject = no
-        }
-        ny_era_found = yes
-    }
-    option = {
-        name = ny_era_propose_a_resolution
-        trigger = {
-            ny_conf_live = yes var:ny_conf_seat = {
-                NOT = {
-                    has_variable = ny_era_motion
-                } NOT = { has_variable = ny_era_election_round }
-            }
-        }
-        trigger_event = { id = ny_era.10 }
-    }
-    option = {
-        name = ny_era_cast_a_ballot
-        trigger = {
-            ny_conf_live = yes var:ny_conf_seat = {
-                has_variable = ny_era_motion
-            }
-        }
-        trigger_event = { id = ny_era.22 }
-    }
-    option = {
-        name = ny_era_read_the_minutes
-        trigger = {
-            ny_conf_live = yes
-        }
-        trigger_event = { id = ny_era.26 }
-    }
-    option = {
-        name = ny_era_discuss_withdrawal
-        trigger = {
-            ny_conf_live = yes
-        }
-        trigger_event = { id = ny_conf.6 }
-    }
-    option = {
-        name = ny_era_close_council
-    }
-}
-
-ny_era.10 = {
-    type = country_event
-    trigger = { ny_conf_live = yes var:ny_conf_seat = {
-            NOT = {
-                has_variable = ny_era_motion
-            } NOT = { has_variable = ny_era_election_round }
-        } }
-    title = ny_era_t10
-    desc = ny_era_d10
-    picture = welcoming_window_1
-    option = {
-        name = ny_era_recall_of_the_shofet
-        trigger = {
-            ny_conf_has_shofet = yes
-        }
-        save_scope_as = ny_sponsor
-        var:ny_conf_seat = {
-            set_variable = { name = ny_era_motion value = 3 }
-            ny_era_open = yes
-        }
-    }
-    option = {
-        name = ny_era_common_defence
-        save_scope_as = ny_sponsor
-        var:ny_conf_seat = {
-            set_variable = { name = ny_era_motion value = 4 }
-            ny_era_open = yes
-        }
-    }
-    option = {
-        name = ny_era_offensive_mandate
-        save_scope_as = ny_sponsor
-        var:ny_conf_seat = {
-            set_variable = { name = ny_era_motion value = 5 }
-            ny_era_open = yes
-        }
-    }
-    option = {
-        name = ny_era_fortifications
-        save_scope_as = ny_sponsor
-        var:ny_conf_seat = {
-            set_variable = { name = ny_era_motion value = 6 }
-            ny_era_open = yes
-        }
-    }
-    option = {
-        name = ny_era_common_treasury
-        save_scope_as = ny_sponsor
-        var:ny_conf_seat = {
-            set_variable = { name = ny_era_motion value = 7 }
-            ny_era_open = yes
-        }
-    }
-    option = {
-        name = ny_era_closer_integration
-        trigger = {
-            ny_conf_live = yes var:ny_conf_seat = {
-                var:ny_era_level < 3
-            }
-        }
-        save_scope_as = ny_sponsor
-        var:ny_conf_seat = {
-            set_variable = { name = ny_era_motion value = 8 }
-            ny_era_open = yes
-        }
-    }
-    option = {
-        name = ny_era_monarchy_debate
-        trigger = {
-            ny_conf_live = yes var:ny_conf_seat = {
-                var:ny_era_level = 3
-            }
-        }
-        save_scope_as = ny_sponsor
-        var:ny_conf_seat = {
-            set_variable = { name = ny_era_motion value = 9 }
-            ny_era_open = yes
-        }
-    }
-    option = {
-        name = ny_era_representation_12
-        trigger = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 0 NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } } }
-        ai_chance = { factor = 0 }
-        save_scope_as = ny_sponsor
-        var:ny_conf_seat = { set_variable = { name = ny_era_motion value = 12 } ny_era_open = yes }
-    }
-    option = {
-        name = ny_era_representation_13
-        trigger = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 1 NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } } }
-        ai_chance = { factor = 0 }
-        save_scope_as = ny_sponsor
-        var:ny_conf_seat = { set_variable = { name = ny_era_motion value = 13 } ny_era_open = yes }
-    }
-    option = {
-        name = ny_era_adjourn
-    }
-}
-
 ny_era.22 = {
     type = country_event
     trigger = { is_ai = yes var:ny_era_ballot = 0 ny_conf_live = yes var:ny_conf_seat = {
@@ -198,43 +46,6 @@ ny_era.23 = {
     }
     immediate = {
         ny_era_resolve = yes
-    }
-}
-
-ny_era.26 = {
-    type = country_event
-    title = ny_era_t26
-    desc = ny_era_d26
-    picture = welcoming_window_1
-    option = {
-        name = ny_era_resolution_adopted
-        trigger = {
-            ny_conf_live = yes var:ny_conf_seat = {
-                var:ny_era_result = 1
-            }
-        }
-    }
-    option = {
-        name = ny_era_resolution_rejected
-        trigger = {
-            ny_conf_live = yes var:ny_conf_seat = {
-                var:ny_era_result = 2
-            }
-        }
-    }
-    option = {
-        name = ny_era_no_completed_division
-        trigger = {
-            ny_conf_live = yes var:ny_conf_seat = {
-                NOT = {
-                    has_variable = ny_era_result
-                }
-            }
-        }
-    }
-    option = {
-        name = ny_era_return_to_council
-        trigger_event = { id = ny_era.1 }
     }
 }
 
@@ -386,7 +197,7 @@ ny_era.51 = {
                 } NOT = { has_variable = ny_era_election_round }
             }
         }
-        trigger_event = { id = ny_era.10 }
+        custom_tooltip = ny_open_native_council
         trigger_event = { id = ny_era.60 days = 35 }
     }
     option = {
@@ -426,7 +237,7 @@ ny_era.52 = {
                 } NOT = { has_variable = ny_era_election_round }
             }
         }
-        trigger_event = { id = ny_era.10 }
+        custom_tooltip = ny_open_native_council
         trigger_event = { id = ny_era.60 days = 35 }
     }
     option = {
@@ -466,7 +277,7 @@ ny_era.53 = {
                 } NOT = { has_variable = ny_era_election_round }
             }
         }
-        trigger_event = { id = ny_era.10 }
+        custom_tooltip = ny_open_native_council
         trigger_event = { id = ny_era.60 days = 35 }
     }
     option = {
@@ -506,7 +317,7 @@ ny_era.54 = {
                 } NOT = { has_variable = ny_era_election_round }
             }
         }
-        trigger_event = { id = ny_era.10 }
+        custom_tooltip = ny_open_native_council
         trigger_event = { id = ny_era.60 days = 35 }
     }
     option = {
@@ -550,14 +361,8 @@ ny_era.99 = {
     title = ny_era_t99
     desc = ny_era_d99
     picture = welcoming_window_1
-    option = {
-        name = ny_era_read_the_minutes
-        trigger_event = { id = ny_era.26 }
-    }
-    option = {
-        name = ny_era_open_the_council
-        trigger_event = { id = ny_era.1 }
-    }
+
+
     option = {
         name = ny_era_open_engine_lab
         trigger_event = { id = ny_lab.1 }

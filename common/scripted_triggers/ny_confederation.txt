@@ -47,9 +47,7 @@ ny_conf_can_invite = {
     NOT = {
         has_variable = ny_conf_recess
     }
-    NOT = {
-        has_variable = ny_conf_pending
-    }
+    OR = { NOT = { ny_conf_live = yes } var:ny_conf_seat = { NOT = { has_variable = ny_era_election_round } NOT = { has_variable = ny_era_motion } } }
     NOT = {
         exists = var:ny_conf_offer
     }
