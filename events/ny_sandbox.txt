@@ -8,13 +8,13 @@ ny_sandbox.1 = {
   if = {
    limit = {
     tag = MAM
-    exists = c:MAM c:MAM = { is_subject = no num_of_cities > 0 NOT = { ny_conf_active = yes } }
-            exists = c:MAN c:MAN = { is_subject = no num_of_cities > 0 NOT = { ny_conf_active = yes } }
-            exists = c:MAJ c:MAJ = { is_subject = no num_of_cities > 0 NOT = { ny_conf_active = yes } }
-            exists = c:MAL c:MAL = { is_subject = no num_of_cities > 0 NOT = { ny_conf_active = yes } }
-            exists = c:MAF c:MAF = { is_subject = no num_of_cities > 0 NOT = { ny_conf_active = yes } }
-            exists = c:MAI c:MAI = { is_subject = no num_of_cities > 0 NOT = { ny_conf_active = yes } }
-            exists = c:MAP c:MAP = { is_subject = no num_of_cities > 0 NOT = { ny_conf_active = yes } }
+    exists = c:MAM c:MAM = { is_subject = no num_of_cities > 0 NOT = { ny_conf_is_active = yes } }
+            exists = c:MAN c:MAN = { is_subject = no num_of_cities > 0 NOT = { ny_conf_is_active = yes } }
+            exists = c:MAJ c:MAJ = { is_subject = no num_of_cities > 0 NOT = { ny_conf_is_active = yes } }
+            exists = c:MAL c:MAL = { is_subject = no num_of_cities > 0 NOT = { ny_conf_is_active = yes } }
+            exists = c:MAF c:MAF = { is_subject = no num_of_cities > 0 NOT = { ny_conf_is_active = yes } }
+            exists = c:MAI c:MAI = { is_subject = no num_of_cities > 0 NOT = { ny_conf_is_active = yes } }
+            exists = c:MAP c:MAP = { is_subject = no num_of_cities > 0 NOT = { ny_conf_is_active = yes } }
    }
    ny_era_found = yes
    save_scope_as = ny_host
