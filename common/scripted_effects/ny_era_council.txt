@@ -75,7 +75,6 @@ ny_era_vacate = {
     remove_variable = ny_conf_shofet
     remove_variable = ny_era_presiding_realm
     remove_variable = ny_era_election_result
-    remove_variable = ny_era_mandate
     set_variable = { name = ny_era_authority value = 0 }
 }
 
@@ -471,7 +470,7 @@ every_in_list = {
 }
 if = {
     limit = {
-        is_ai = yes NOT = { has_variable = ny_era_election_round } NOT = {
+        is_ai = yes ny_conf_has_shofet = yes NOT = { has_variable = ny_era_election_round } NOT = {
             has_variable = ny_era_motion
         } NOT = {
             has_variable = ny_era_quiet_ai

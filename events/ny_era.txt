@@ -363,6 +363,7 @@ ny_era.99 = {
     picture = welcoming_window_1
 
 
+    option = { name = ny_era_adjourn }
     option = {
         name = ny_era_open_engine_lab
         trigger_event = { id = ny_lab.1 }

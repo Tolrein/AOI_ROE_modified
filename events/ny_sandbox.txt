@@ -200,3 +200,306 @@ ny_sandbox.3 = {
   if = { limit = { tag = MAM has_variable = ny_sandbox_active ny_conf_has_shofet = yes } ny_era_vacate = yes ny_era_election_tick = yes }
  }
 }
+
+ny_sandbox.4 = {
+    type = country_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                tag = MAM
+                has_variable = ny_sandbox_active
+                var:ny_conf_seat = this
+                NOT = { has_variable = ny_era_motion }
+                exists = c:MAM c:MAM = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAN c:MAN = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAJ c:MAJ = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAL c:MAL = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAF c:MAF = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAI c:MAI = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAP c:MAP = { ny_conf_live = yes var:ny_conf_seat = root }
+            }
+            debug_log = "NYSB scenario 4"
+            save_scope_as = ny_host
+            ny_era_vacate = yes
+            remove_variable = ny_era_election_round
+            ny_era_election_start = yes
+            c:MAM = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAN = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAJ = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAL = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAF = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAI = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAP = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            ny_era_election_advance = yes
+        }
+        else = { debug_log = "NYSB scenario 4 blocked" }
+    }
+}
+
+ny_sandbox.5 = {
+    type = country_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                tag = MAM
+                has_variable = ny_sandbox_active
+                var:ny_conf_seat = this
+                NOT = { has_variable = ny_era_motion }
+                exists = c:MAM c:MAM = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAN c:MAN = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAJ c:MAJ = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAL c:MAL = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAF c:MAF = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAI c:MAI = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAP c:MAP = { ny_conf_live = yes var:ny_conf_seat = root }
+            }
+            debug_log = "NYSB scenario 5"
+            save_scope_as = ny_host
+            ny_era_vacate = yes
+            remove_variable = ny_era_election_round
+            ny_era_election_start = yes
+            c:MAI = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAN = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAF = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            c:MAP = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            c:MAM = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            ny_era_election_advance = yes
+            ny_era_election_tally = yes
+        }
+        else = { debug_log = "NYSB scenario 5 blocked" }
+    }
+}
+
+ny_sandbox.6 = {
+    type = country_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                tag = MAM
+                has_variable = ny_sandbox_active
+                var:ny_conf_seat = this
+                NOT = { has_variable = ny_era_motion }
+                exists = c:MAM c:MAM = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAN c:MAN = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAJ c:MAJ = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAL c:MAL = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAF c:MAF = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAI c:MAI = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAP c:MAP = { ny_conf_live = yes var:ny_conf_seat = root }
+            }
+            debug_log = "NYSB scenario 6"
+            save_scope_as = ny_host
+            ny_era_vacate = yes
+            remove_variable = ny_era_election_round
+            ny_era_election_start = yes
+            c:MAI = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAN = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAF = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            c:MAP = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            c:MAM = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            ny_era_election_advance = yes
+            ny_era_election_tally = yes
+            if = { limit = { var:ny_era_election_round = 2 }
+            c:MAI = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAN = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAF = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            c:MAP = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            c:MAM = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            ny_era_election_finish = yes
+            }
+        }
+        else = { debug_log = "NYSB scenario 6 blocked" }
+    }
+}
+
+ny_sandbox.7 = {
+    type = country_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                tag = MAM
+                has_variable = ny_sandbox_active
+                var:ny_conf_seat = this
+                NOT = { has_variable = ny_era_motion }
+                exists = c:MAM c:MAM = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAN c:MAN = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAJ c:MAJ = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAL c:MAL = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAF c:MAF = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAI c:MAI = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAP c:MAP = { ny_conf_live = yes var:ny_conf_seat = root }
+            }
+            debug_log = "NYSB scenario 7"
+            save_scope_as = ny_host
+            ny_era_vacate = yes
+            remove_variable = ny_era_election_round
+            ny_era_election_start = yes
+            c:MAI = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAN = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAF = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            c:MAP = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            c:MAM = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            ny_era_election_advance = yes
+            ny_era_election_tally = yes
+            if = { limit = { var:ny_era_election_round = 2 }
+            c:MAN = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAP = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            ny_era_election_finish = yes
+            }
+        }
+        else = { debug_log = "NYSB scenario 7 blocked" }
+    }
+}
+
+ny_sandbox.8 = {
+    type = country_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                tag = MAM
+                has_variable = ny_sandbox_active
+                var:ny_conf_seat = this
+                NOT = { has_variable = ny_era_motion }
+                exists = c:MAM c:MAM = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAN c:MAN = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAJ c:MAJ = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAL c:MAL = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAF c:MAF = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAI c:MAI = { ny_conf_live = yes var:ny_conf_seat = root }
+                exists = c:MAP c:MAP = { ny_conf_live = yes var:ny_conf_seat = root }
+            }
+            debug_log = "NYSB scenario 8"
+            save_scope_as = ny_host
+            ny_era_vacate = yes
+            remove_variable = ny_era_election_round
+            ny_era_election_start = yes
+            c:MAI = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAN = { set_variable = { name = ny_era_election_choice value = c:MAI } }
+            c:MAF = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            c:MAP = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            c:MAM = { set_variable = { name = ny_era_election_choice value = c:MAF } }
+            ny_era_election_advance = yes
+            ny_era_election_tally = yes
+            if = {
+                limit = { var:ny_era_election_round = 2 }
+                every_in_list = {
+                    variable = ny_conf_roll
+                    limit = { ny_era_roll_member = yes }
+                    set_variable = { name = ny_era_election_choice value = c:MAN }
+                }
+                ny_era_election_tally = yes
+                if = { limit = { c:MAN = { var:ny_era_election_support = 0 } } debug_log = "NYSB eliminated MAN received zero" }
+                else = { debug_log = "NYSB FAIL eliminated MAN counted" }
+            }
+        }
+        else = { debug_log = "NYSB scenario 8 blocked" }
+    }
+}
+
+ny_sandbox.9 = {
+    type = country_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                tag = MAM
+                has_variable = ny_sandbox_active
+                var:ny_conf_seat = this
+                NOT = { has_variable = ny_era_motion }
+                var:ny_era_election_round = 2 exists = var:ny_era_election_finalist_a
+            }
+            debug_log = "NYSB scenario 9"
+            save_scope_as = ny_host
+            var:ny_era_election_finalist_a = { current_ruler = { death = { death_reason = death_battle } } }
+        }
+        else = { debug_log = "NYSB scenario 9 blocked" }
+    }
+}
+
+ny_sandbox.10 = {
+    type = country_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                tag = MAM
+                has_variable = ny_sandbox_active
+                var:ny_conf_seat = this
+                NOT = { has_variable = ny_era_motion }
+                var:ny_era_election_round = 2 exists = var:ny_era_election_finalist_a exists = var:ny_era_election_finalist_b
+            }
+            debug_log = "NYSB scenario 10"
+            save_scope_as = ny_host
+            var:ny_era_election_finalist_a = { remove_variable = ny_era_election_candidate }
+            var:ny_era_election_finalist_b = { remove_variable = ny_era_election_candidate }
+            ny_era_election_tick = yes
+        }
+        else = { debug_log = "NYSB scenario 10 blocked" }
+    }
+}
+
+ny_sandbox.11 = {
+    type = country_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                tag = MAM
+                has_variable = ny_sandbox_active
+                var:ny_conf_seat = this
+                NOT = { has_variable = ny_era_motion }
+                ny_conf_has_shofet = yes
+            }
+            debug_log = "NYSB scenario 11"
+            save_scope_as = ny_host
+            var:ny_conf_shofet = { death = { death_reason = death_battle } }
+            ny_era_election_tick = yes
+        }
+        else = { debug_log = "NYSB scenario 11 blocked" }
+    }
+}
+
+ny_sandbox.12 = {
+    type = country_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                tag = MAM
+                has_variable = ny_sandbox_active
+                var:ny_conf_seat = this
+                NOT = { has_variable = ny_era_motion }
+                has_variable = ny_era_election_round c:MAP = { var:ny_conf_seat = root }
+            }
+            debug_log = "NYSB scenario 12"
+            save_scope_as = ny_host
+            c:MAP = { ny_era_leave = yes }
+        }
+        else = { debug_log = "NYSB scenario 12 blocked" }
+    }
+}
+
+ny_sandbox.13 = {
+    type = country_event
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                tag = MAM
+                has_variable = ny_sandbox_active
+                var:ny_conf_seat = this
+                NOT = { has_variable = ny_era_motion }
+                NOT = { has_variable = ny_era_election_round }
+            }
+            debug_log = "NYSB scenario 13"
+            save_scope_as = ny_host
+            set_variable = { name = ny_era_level value = 2 }
+        }
+        else = { debug_log = "NYSB scenario 13 blocked" }
+    }
+}

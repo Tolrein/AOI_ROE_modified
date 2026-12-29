@@ -169,11 +169,9 @@ ny_era_count = {
 }
 
 ny_era_clear_motion = {
-    remove_variable = ny_era_candidate_realm
     remove_variable = ny_era_motion
     remove_variable = ny_era_target
     remove_variable = ny_era_sponsor
-    remove_variable = ny_era_candidate
     remove_variable = ny_era_deadline
 }
 
@@ -210,13 +208,16 @@ ny_era_dissolve = {
         limit = {
             var:ny_conf_seat = scope:ny_host
         }
+        save_scope_as = ny_departing
+        scope:ny_host = {
+            remove_list_variable = { name = ny_candidates target = scope:ny_departing }
+        }
         remove_variable = ny_conf_seat
         remove_variable = ny_era_ballot
     }
     remove_variable = ny_conf_seat
     remove_variable = ny_conf_shofet
     ny_era_clear_motion = yes
-    remove_variable = ny_era_mandate
     remove_variable = ny_era_crisis
 }
 

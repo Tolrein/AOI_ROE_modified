@@ -63,7 +63,7 @@
  ny_era_open_the_council:0 "Open the council"
  ny_era_open_engine_lab:0 "Open Engine Lab"
  ny_era_t99:0 "Council diagnostics"
- ny_era_d99:0 "Inspect the minutes, return to the council or open the existing Engine Lab."
+ ny_era_d99:0 "Council controls are in Nation Overview > Confederation. Open the separate Engine Lab or return to the campaign."
 
  ny_era_stats:0 "Members: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_size').GetValue|0]  Seats: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_total_seats').GetValue|0]     Cohesion: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_cohesion').GetValue|0]     Integration: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_level').GetValue|0]"
  ny_era_member_row:0 "[Country.GetName]  Seats: [Country.MakeScope.Var('ny_era_seats').GetValue|0]     Trust: [Country.MakeScope.Var('ny_era_trust').GetValue|0]     Readiness: [Country.MakeScope.Var('ny_era_ready').GetValue|0]     Vote: [Country.Custom('ny_era_show_ballot')]"

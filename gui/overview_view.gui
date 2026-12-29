@@ -245,7 +245,7 @@ widget = {
        button = { size = { 36 36 } framesize = { 56 56 } texture = "[Country.AccessCoatOfArms.GetTexture('(int32)56','(int32)56')]" frame = "[Country.AccessCoatOfArms.GetFrame('(int32)56','(int32)56')]" onclick = "[OpenDiplomacy(Country.Self)]" }
        textbox = { position = { 130 4 } size = { 480 25 } using = BaseFontS using = Black_FontColor text = "ny_gui_election_candidate_name" }
        textbox = { position = { 130 30 } size = { 540 22 } using = BaseFontS using = Black_FontColor text = "ny_gui_election_candidate_support" }
-       progressbar = { position = { 130 60 } size = { 270 12 } blockoverride "Value" { value = "[FixedPointToFloat(GuiScope.SetRoot(Country.MakeScope).ScriptValue('ny_era_election_fraction'))]" } }
+       fixed_size_progressbar = { position = { 130 60 } blockoverride "size" { size = { 270 12 } } blockoverride "Value" { value = "[FixedPointToFloat(GuiScope.SetRoot(Country.MakeScope).ScriptValue('ny_era_election_fraction'))]" } }
        textbox = { position = { 420 55 } size = { 190 27 } using = BaseFontS using = Black_FontColor text = "ny_gui_election_selected" datacontext = "[GetScriptedGui('ny_conf_gui_election_selected')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'player', Player.MakeScope ).End )]" }
        text_button_square = { position = { 420 55 } size = { 190 27 } datacontext = "[GetScriptedGui('ny_conf_gui_nominate_ruler')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'player', Player.MakeScope ).End )]" blockoverride "Center_text" { text = "ny_gui_nominate_ruler" } blockoverride "On_click" { onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'player', Player.MakeScope ).End )]" } }
       }
@@ -270,19 +270,19 @@ textbox = { position = { 12 155 } size = { 650 25 } using = BaseFontS using = Bl
 textbox = { position = { 12 167 } size = { 650 22 } using = BaseFontS using = Black_FontColor text = "ny_conf_gui_division_label" datacontext = "[GetScriptedGui('ny_conf_gui_division')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
 widget = { position = { 12 190 } size = { 650 42 } datacontext = "[GetScriptedGui('ny_conf_gui_division')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]"
  textbox = { size = { 650 20 } using = BaseFontS using = Black_FontColor text = "ny_gui_bar_yes" color = { 0.32 0.49 0.28 1 } }
- progressbar = { position = { 0 23 } size = { 620 12 } blockoverride "Value" { value = "[FixedPointToFloat(GuiScope.SetRoot(Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope).ScriptValue('ny_era_yes_fraction'))]" } }
+ fixed_size_progressbar = { position = { 0 23 } blockoverride "size" { size = { 620 12 } } blockoverride "Value" { value = "[FixedPointToFloat(GuiScope.SetRoot(Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope).ScriptValue('ny_era_yes_fraction'))]" } }
 }
 widget = { position = { 12 235 } size = { 650 42 } datacontext = "[GetScriptedGui('ny_conf_gui_division')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]"
  textbox = { size = { 650 20 } using = BaseFontS using = Black_FontColor text = "ny_gui_bar_no" color = { 0.64 0.25 0.18 1 } }
- progressbar = { position = { 0 23 } size = { 620 12 } blockoverride "Value" { value = "[FixedPointToFloat(GuiScope.SetRoot(Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope).ScriptValue('ny_era_no_fraction'))]" } }
+ fixed_size_progressbar = { position = { 0 23 } blockoverride "size" { size = { 620 12 } } blockoverride "Value" { value = "[FixedPointToFloat(GuiScope.SetRoot(Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope).ScriptValue('ny_era_no_fraction'))]" } }
 }
 widget = { position = { 12 280 } size = { 650 42 } datacontext = "[GetScriptedGui('ny_conf_gui_division')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]"
  textbox = { size = { 650 20 } using = BaseFontS using = Black_FontColor text = "ny_gui_bar_abstain" color = { 0.65 0.49 0.23 1 } }
- progressbar = { position = { 0 23 } size = { 620 12 } blockoverride "Value" { value = "[FixedPointToFloat(GuiScope.SetRoot(Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope).ScriptValue('ny_era_abstain_fraction'))]" } }
+ fixed_size_progressbar = { position = { 0 23 } blockoverride "size" { size = { 620 12 } } blockoverride "Value" { value = "[FixedPointToFloat(GuiScope.SetRoot(Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope).ScriptValue('ny_era_abstain_fraction'))]" } }
 }
 widget = { position = { 12 325 } size = { 650 42 } datacontext = "[GetScriptedGui('ny_conf_gui_division')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]"
  textbox = { size = { 650 20 } using = BaseFontS using = Black_FontColor text = "ny_gui_bar_pending" color = { 0.48 0.46 0.40 1 } }
- progressbar = { position = { 0 23 } size = { 620 12 } blockoverride "Value" { value = "[FixedPointToFloat(GuiScope.SetRoot(Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope).ScriptValue('ny_era_pending_fraction'))]" } }
+ fixed_size_progressbar = { position = { 0 23 } blockoverride "size" { size = { 620 12 } } blockoverride "Value" { value = "[FixedPointToFloat(GuiScope.SetRoot(Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope).ScriptValue('ny_era_pending_fraction'))]" } }
 }
 textbox = { position = { 12 435 } size = { 650 45 } using = BaseFontS using = Black_FontColor text = "ny_gui_threshold_unanimous" datacontext = "[GetScriptedGui('ny_conf_gui_threshold_unanimous')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
 textbox = { position = { 12 435 } size = { 650 45 } using = BaseFontS using = Black_FontColor text = "ny_gui_threshold_qualified_equal" datacontext = "[GetScriptedGui('ny_conf_gui_threshold_qualified_equal')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }

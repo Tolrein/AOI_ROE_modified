@@ -44,7 +44,6 @@ ny_era_election_tally = {
     }
     set_variable = { name = ny_cast value = 0 }
     set_variable = { name = ny_waiting value = var:ny_era_election_members }
-    save_scope_as = ny_host
     every_in_list = {
         variable = ny_conf_roll
         limit = { ny_era_roll_member = yes }
@@ -174,7 +173,7 @@ ny_era_election_install = {
         set_variable = { name = ny_conf_shofet value = scope:ny_elected_shofet }
         set_variable = { name = ny_era_presiding_realm value = var:ny_era_election_winner }
         set_variable = { name = ny_era_authority value = 50 }
-        remove_variable = ny_era_mandate
+
         set_variable = { name = ny_era_election_last_round value = var:ny_era_election_round }
         set_variable = { name = ny_era_election_last_support value = var:ny_era_election_winner.var:ny_era_election_support }
         set_variable = { name = ny_era_election_last_states value = var:ny_era_election_winner.var:ny_era_election_support_states }
@@ -248,13 +247,13 @@ ny_era_election_start = {
     if = {
         limit = { NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } NOT = { ny_conf_has_shofet = yes } }
         ny_era_election_prepare = yes
-    remove_variable = ny_era_election_finalist_a
-    remove_variable = ny_era_election_finalist_b
-    set_variable = { name = ny_era_election_round value = 1 }
-    set_variable = { name = ny_era_election_deadline days = 30 }
-    ny_start_clock = yes
-    trigger_event = { id = ny_era.62 days = 31 }
-    remove_variable = ny_era_election_result
+        remove_variable = ny_era_election_finalist_a
+        remove_variable = ny_era_election_finalist_b
+        set_variable = { name = ny_era_election_round value = 1 }
+        set_variable = { name = ny_era_election_deadline days = 30 }
+        ny_start_clock = yes
+        trigger_event = { id = ny_era.62 days = 31 }
+        remove_variable = ny_era_election_result
     }
 }
 
@@ -297,8 +296,8 @@ ny_era_election_advance = {
             }
             set_variable = { name = ny_era_election_round value = 2 }
             set_variable = { name = ny_era_election_deadline days = 30 }
-    ny_start_clock = yes
-    trigger_event = { id = ny_era.62 days = 31 }
+            ny_start_clock = yes
+            trigger_event = { id = ny_era.62 days = 31 }
         }
         else = {
             # No second candidate: reopen nominations rather than waive both majorities.

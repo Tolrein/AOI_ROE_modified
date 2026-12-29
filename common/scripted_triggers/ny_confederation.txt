@@ -44,9 +44,6 @@ ny_conf_can_negotiate = {
 
 ny_conf_can_invite = {
     ny_conf_can_negotiate = yes
-    NOT = {
-        has_variable = ny_conf_recess
-    }
     OR = { NOT = { ny_conf_live = yes } var:ny_conf_seat = { NOT = { has_variable = ny_era_election_round } NOT = { has_variable = ny_era_motion } } }
     NOT = {
         exists = var:ny_conf_offer
