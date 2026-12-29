@@ -101,4 +101,4 @@
  ny_conf_gui_weighted_label:0 "Representation: territorial"
  ny_conf_gui_division_label:0 "Support: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_yes_seats').GetValue|0] / [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_snapshot_total').GetValue|0] seats | [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_yes').GetValue|0] / [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_snapshot_size').GetValue|0] members"
 
- ny_gui_nominate_ruler:0 "Nominate ruler"
+ ny_gui_nominate_ruler:0 "Vote for ruler"
