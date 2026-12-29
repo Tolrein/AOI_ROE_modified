@@ -174,18 +174,18 @@ textbox = { position = { 12 276 } autoresize = yes using = BaseFontS using = Bla
 textbox = { position = { 12 276 } autoresize = yes using = BaseFontS using = Black_FontColor text = "ny_conf_tab_holder" datacontext = "[GetScriptedGui('ny_conf_tab_office')]"
  visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
 container = {
- position = { 530 245 } size = { 75 80 }
+ position = { 530 275 } size = { 80 140 }
  datacontext = "[GetScriptedGui('ny_conf_tab_office')]"
  visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]"
  container = { using = event_portrait datacontext = "[Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.GetVariable('ny_conf_shofet').GetCharacter]" }
 }
-sub_header = { position = { 0 332 } size = { 680 32 } blockoverride "Title_text" { text = "ny_conf_tab_business" } }
-textbox = { position = { 12 374 } autoresize = yes using = BaseFontS using = Black_FontColor text = "ny_conf_tab_agenda"  }
-text_button_square = { position = { 10 430 } size = { 310 32 } datacontext = "[GetScriptedGui('ny_conf_tab_invite')]"
+sub_header = { position = { 0 426 } size = { 680 32 } blockoverride "Title_text" { text = "ny_conf_tab_business" } }
+textbox = { position = { 12 468 } autoresize = yes using = BaseFontS using = Black_FontColor text = "ny_conf_tab_agenda"  }
+text_button_square = { position = { 10 524 } size = { 310 32 } datacontext = "[GetScriptedGui('ny_conf_tab_invite')]"
  visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]"
  blockoverride "Center_text" { text = "ny_era_open_the_council" }
  blockoverride "On_click" { onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Player.MakeScope ).End )]" } }
-text_button_square = { position = { 352 430 } size = { 310 32 } datacontext = "[GetScriptedGui('ny_conf_tab_leave')]"
+text_button_square = { position = { 352 524 } size = { 310 32 } datacontext = "[GetScriptedGui('ny_conf_tab_leave')]"
  visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]"
  blockoverride "Center_text" { text = "ny_conf_leave" }
  blockoverride "On_click" { onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Player.MakeScope ).End )]" } }

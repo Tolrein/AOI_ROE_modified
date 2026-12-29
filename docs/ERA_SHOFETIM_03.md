@@ -23,3 +23,7 @@ Zrzuty użytkownika z 14–15 maja 437 pokazują listę Judy i Samarii z herbami
 Test offline sprawdza 25 par gracz–cel, powiązania scripted GUI, nawiasy GUI i nagłówek DDS. Podczas rozruchu Imperator 2.0.5 zamontował lokalny mod i zarejestrował 18 wydarzeń ny_era. Próba ujawniła niedozwolone operatory progów, które zastąpiono porównaniem obliczonego marginesu do zera. Pierwsze uruchomienie zakończyło się wyjątkiem C0000005; kolejne dotarło do działającego okna gry. Brak wyniku pełnej symulacji, wyborów, kryzysów i ponownej regresji E01–E12 na wersji 0.3. Podstawowa instalacja gry nie zawiera polskiej lokalizacji.
 
 Wspólna obrona wystawia płatne oddziały poszczególnych państw. Mandat ofensywny i karta monarchii mają charakter polityczny. Do dalszej weryfikacji pozostają prezentacja obcej rady, tooltip wieloczłonowy, odświeżanie indeksu po aneksji oraz przebieg migracji w dużej kampanii.
+
+## Kolejna próba użytkownika — rada dwóch państw
+
+Ekran rady pokazał odrzucenie przy podziale głosów 1:1 oraz przyjęcie przy dwóch głosach za. Protokół wyświetlił przyjęcie uchwały. Kolejny zrzut pokazał Marę Davidid (ID 7651) w sekcji Szofeta wraz z jej portretem i kartą postaci. Potwierdzono angielskie etykiety głosów i wyników. Trwałość obsadzonego urzędu po wczytaniu i wygaśnięcie mandatu wymagają osobnych prób. Po teście powiększono miejsce na portret i podpis; nowy odstęp sprawdzono statycznie.
