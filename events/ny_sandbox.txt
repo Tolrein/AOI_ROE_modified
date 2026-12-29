@@ -1,0 +1,53 @@
+﻿namespace = ny_sandbox
+
+# Console only: event ny_sandbox.1 MAM. Disposable fresh save.
+ny_sandbox.1 = {
+ type = country_event
+ hidden = yes
+ immediate = {
+  if = {
+   limit = {
+    tag = MAM
+    exists = c:MAM c:MAM = { is_subject = no num_of_cities > 0 NOT = { ny_conf_active = yes } }
+            exists = c:MAN c:MAN = { is_subject = no num_of_cities > 0 NOT = { ny_conf_active = yes } }
+            exists = c:MAJ c:MAJ = { is_subject = no num_of_cities > 0 NOT = { ny_conf_active = yes } }
+            exists = c:MAL c:MAL = { is_subject = no num_of_cities > 0 NOT = { ny_conf_active = yes } }
+            exists = c:MAF c:MAF = { is_subject = no num_of_cities > 0 NOT = { ny_conf_active = yes } }
+            exists = c:MAI c:MAI = { is_subject = no num_of_cities > 0 NOT = { ny_conf_active = yes } }
+            exists = c:MAP c:MAP = { is_subject = no num_of_cities > 0 NOT = { ny_conf_active = yes } }
+   }
+   ny_era_found = yes
+   save_scope_as = ny_host
+   set_variable = { name = ny_sandbox_active value = 1 }
+   c:MAN = { ny_era_join = yes }
+   c:MAJ = { ny_era_join = yes }
+   c:MAL = { ny_era_join = yes }
+   c:MAF = { ny_era_join = yes }
+   c:MAI = { ny_era_join = yes }
+   c:MAP = { ny_era_join = yes }
+   ny_era_count = yes
+   set_variable = { name = ny_era_representation value = 1 }
+   ny_era_refresh_seats = yes
+   ny_era_election_start = yes
+   ny_era_election_ai_vote = yes
+  }
+ }
+}
+
+# Force round resolution without waiting; only in sandbox.
+ny_sandbox.2 = {
+ type = country_event
+ hidden = yes
+ immediate = {
+  if = { limit = { tag = MAM has_variable = ny_sandbox_active has_variable = ny_era_election_round } remove_variable = ny_era_election_deadline ny_era_election_tick = yes }
+ }
+}
+
+# Simulate a vacant office without killing a character.
+ny_sandbox.3 = {
+ type = country_event
+ hidden = yes
+ immediate = {
+  if = { limit = { tag = MAM has_variable = ny_sandbox_active ny_conf_has_shofet = yes } ny_era_vacate = yes ny_era_election_tick = yes }
+ }
+}
