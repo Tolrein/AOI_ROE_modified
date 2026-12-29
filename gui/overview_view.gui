@@ -149,7 +149,7 @@ base_window = {
  position = { 4 44 }
  visible = "[GetVariableSystem.HasValue( 'OverviewTabs', 'ny_conf_tab' )]"
 sub_header = { position = { 0 0 } size = { 680 32 } blockoverride "Title_text" { text = "ny_conf_tab_name" } }
-icon = { position = { 8 2 } size = { 28 28 } texture = "gfx/interface/icons/ny_conf_seal.dds" }
+
 icon = { position = { 644 2 } size = { 28 28 } texture = "gfx/interface/icons/ny_conf_seal.dds" }
 icon = { position = { 10 69 } size = { 650 5 } texture = "gfx/interface/base_parts/brown_underline_x60bd.dds" spriteType = Corneredtiled spriteborder = { 30 0 } color = { 0.48 0.29 0.18 1 } }
 icon = { position = { 10 530 } size = { 650 5 } texture = "gfx/interface/base_parts/brown_underline_x60bd.dds" spriteType = Corneredtiled spriteborder = { 30 0 } }
