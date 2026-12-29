@@ -77,6 +77,8 @@
             var:ny_era_motion = 11
         }
     }
+    text = { localization_key = ny_era_motion_12 trigger = { var:ny_era_motion = 12 } }
+    text = { localization_key = ny_era_motion_13 trigger = { var:ny_era_motion = 13 } }
 }
 
 ny_era_show_ballot = {
@@ -135,6 +137,547 @@ ny_era_show_result = {
         localization_key = ny_era_result_2
         trigger = {
             var:ny_era_result = 2
+        }
+    }
+}
+
+ny_log_1_motion = {
+    type = country
+    text = {
+        localization_key = ny_era_motion_0
+        trigger = {
+            OR = {
+                NOT = {
+                    has_variable = ny_history_1_motion
+                }
+                var:ny_history_1_motion = 0
+            }
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_1
+        trigger = {
+            var:ny_history_1_motion = 1
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_2
+        trigger = {
+            var:ny_history_1_motion = 2
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_3
+        trigger = {
+            var:ny_history_1_motion = 3
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_4
+        trigger = {
+            var:ny_history_1_motion = 4
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_5
+        trigger = {
+            var:ny_history_1_motion = 5
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_6
+        trigger = {
+            var:ny_history_1_motion = 6
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_7
+        trigger = {
+            var:ny_history_1_motion = 7
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_8
+        trigger = {
+            var:ny_history_1_motion = 8
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_9
+        trigger = {
+            var:ny_history_1_motion = 9
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_10
+        trigger = {
+            var:ny_history_1_motion = 10
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_11
+        trigger = {
+            var:ny_history_1_motion = 11
+        }
+    }
+    text = { localization_key = ny_era_motion_12 trigger = { var:ny_history_1_motion = 12 } }
+    text = { localization_key = ny_era_motion_13 trigger = { var:ny_history_1_motion = 13 } }
+}
+ny_log_2_motion = {
+    type = country
+    text = {
+        localization_key = ny_era_motion_0
+        trigger = {
+            OR = {
+                NOT = {
+                    has_variable = ny_history_2_motion
+                }
+                var:ny_history_2_motion = 0
+            }
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_1
+        trigger = {
+            var:ny_history_2_motion = 1
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_2
+        trigger = {
+            var:ny_history_2_motion = 2
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_3
+        trigger = {
+            var:ny_history_2_motion = 3
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_4
+        trigger = {
+            var:ny_history_2_motion = 4
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_5
+        trigger = {
+            var:ny_history_2_motion = 5
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_6
+        trigger = {
+            var:ny_history_2_motion = 6
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_7
+        trigger = {
+            var:ny_history_2_motion = 7
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_8
+        trigger = {
+            var:ny_history_2_motion = 8
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_9
+        trigger = {
+            var:ny_history_2_motion = 9
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_10
+        trigger = {
+            var:ny_history_2_motion = 10
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_11
+        trigger = {
+            var:ny_history_2_motion = 11
+        }
+    }
+    text = { localization_key = ny_era_motion_12 trigger = { var:ny_history_2_motion = 12 } }
+    text = { localization_key = ny_era_motion_13 trigger = { var:ny_history_2_motion = 13 } }
+}
+ny_log_3_motion = {
+    type = country
+    text = {
+        localization_key = ny_era_motion_0
+        trigger = {
+            OR = {
+                NOT = {
+                    has_variable = ny_history_3_motion
+                }
+                var:ny_history_3_motion = 0
+            }
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_1
+        trigger = {
+            var:ny_history_3_motion = 1
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_2
+        trigger = {
+            var:ny_history_3_motion = 2
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_3
+        trigger = {
+            var:ny_history_3_motion = 3
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_4
+        trigger = {
+            var:ny_history_3_motion = 4
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_5
+        trigger = {
+            var:ny_history_3_motion = 5
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_6
+        trigger = {
+            var:ny_history_3_motion = 6
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_7
+        trigger = {
+            var:ny_history_3_motion = 7
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_8
+        trigger = {
+            var:ny_history_3_motion = 8
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_9
+        trigger = {
+            var:ny_history_3_motion = 9
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_10
+        trigger = {
+            var:ny_history_3_motion = 10
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_11
+        trigger = {
+            var:ny_history_3_motion = 11
+        }
+    }
+    text = { localization_key = ny_era_motion_12 trigger = { var:ny_history_3_motion = 12 } }
+    text = { localization_key = ny_era_motion_13 trigger = { var:ny_history_3_motion = 13 } }
+}
+ny_log_4_motion = {
+    type = country
+    text = {
+        localization_key = ny_era_motion_0
+        trigger = {
+            OR = {
+                NOT = {
+                    has_variable = ny_history_4_motion
+                }
+                var:ny_history_4_motion = 0
+            }
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_1
+        trigger = {
+            var:ny_history_4_motion = 1
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_2
+        trigger = {
+            var:ny_history_4_motion = 2
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_3
+        trigger = {
+            var:ny_history_4_motion = 3
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_4
+        trigger = {
+            var:ny_history_4_motion = 4
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_5
+        trigger = {
+            var:ny_history_4_motion = 5
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_6
+        trigger = {
+            var:ny_history_4_motion = 6
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_7
+        trigger = {
+            var:ny_history_4_motion = 7
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_8
+        trigger = {
+            var:ny_history_4_motion = 8
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_9
+        trigger = {
+            var:ny_history_4_motion = 9
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_10
+        trigger = {
+            var:ny_history_4_motion = 10
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_11
+        trigger = {
+            var:ny_history_4_motion = 11
+        }
+    }
+    text = { localization_key = ny_era_motion_12 trigger = { var:ny_history_4_motion = 12 } }
+    text = { localization_key = ny_era_motion_13 trigger = { var:ny_history_4_motion = 13 } }
+}
+ny_log_5_motion = {
+    type = country
+    text = {
+        localization_key = ny_era_motion_0
+        trigger = {
+            OR = {
+                NOT = {
+                    has_variable = ny_history_5_motion
+                }
+                var:ny_history_5_motion = 0
+            }
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_1
+        trigger = {
+            var:ny_history_5_motion = 1
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_2
+        trigger = {
+            var:ny_history_5_motion = 2
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_3
+        trigger = {
+            var:ny_history_5_motion = 3
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_4
+        trigger = {
+            var:ny_history_5_motion = 4
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_5
+        trigger = {
+            var:ny_history_5_motion = 5
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_6
+        trigger = {
+            var:ny_history_5_motion = 6
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_7
+        trigger = {
+            var:ny_history_5_motion = 7
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_8
+        trigger = {
+            var:ny_history_5_motion = 8
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_9
+        trigger = {
+            var:ny_history_5_motion = 9
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_10
+        trigger = {
+            var:ny_history_5_motion = 10
+        }
+    }
+    text = {
+        localization_key = ny_era_motion_11
+        trigger = {
+            var:ny_history_5_motion = 11
+        }
+    }
+    text = { localization_key = ny_era_motion_12 trigger = { var:ny_history_5_motion = 12 } }
+    text = { localization_key = ny_era_motion_13 trigger = { var:ny_history_5_motion = 13 } }
+}
+ny_log_1_result = {
+    type = country
+    text = {
+        localization_key = ny_era_result_0
+        trigger = {
+            OR = {
+                NOT = {
+                    has_variable = ny_history_1_result
+                }
+                var:ny_history_1_result = 0
+            }
+        }
+    }
+    text = {
+        localization_key = ny_era_result_1
+        trigger = {
+            var:ny_history_1_result = 1
+        }
+    }
+    text = {
+        localization_key = ny_era_result_2
+        trigger = {
+            var:ny_history_1_result = 2
+        }
+    }
+}
+ny_log_2_result = {
+    type = country
+    text = {
+        localization_key = ny_era_result_0
+        trigger = {
+            OR = {
+                NOT = {
+                    has_variable = ny_history_2_result
+                }
+                var:ny_history_2_result = 0
+            }
+        }
+    }
+    text = {
+        localization_key = ny_era_result_1
+        trigger = {
+            var:ny_history_2_result = 1
+        }
+    }
+    text = {
+        localization_key = ny_era_result_2
+        trigger = {
+            var:ny_history_2_result = 2
+        }
+    }
+}
+ny_log_3_result = {
+    type = country
+    text = {
+        localization_key = ny_era_result_0
+        trigger = {
+            OR = {
+                NOT = {
+                    has_variable = ny_history_3_result
+                }
+                var:ny_history_3_result = 0
+            }
+        }
+    }
+    text = {
+        localization_key = ny_era_result_1
+        trigger = {
+            var:ny_history_3_result = 1
+        }
+    }
+    text = {
+        localization_key = ny_era_result_2
+        trigger = {
+            var:ny_history_3_result = 2
+        }
+    }
+}
+ny_log_4_result = {
+    type = country
+    text = {
+        localization_key = ny_era_result_0
+        trigger = {
+            OR = {
+                NOT = {
+                    has_variable = ny_history_4_result
+                }
+                var:ny_history_4_result = 0
+            }
+        }
+    }
+    text = {
+        localization_key = ny_era_result_1
+        trigger = {
+            var:ny_history_4_result = 1
+        }
+    }
+    text = {
+        localization_key = ny_era_result_2
+        trigger = {
+            var:ny_history_4_result = 2
+        }
+    }
+}
+ny_log_5_result = {
+    type = country
+    text = {
+        localization_key = ny_era_result_0
+        trigger = {
+            OR = {
+                NOT = {
+                    has_variable = ny_history_5_result
+                }
+                var:ny_history_5_result = 0
+            }
+        }
+    }
+    text = {
+        localization_key = ny_era_result_1
+        trigger = {
+            var:ny_history_5_result = 1
+        }
+    }
+    text = {
+        localization_key = ny_era_result_2
+        trigger = {
+            var:ny_history_5_result = 2
         }
     }
 }

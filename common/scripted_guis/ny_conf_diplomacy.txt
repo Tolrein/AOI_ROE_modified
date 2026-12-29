@@ -91,6 +91,6 @@ ny_conf_tab_leave = {
 ny_conf_dip_expel = {
  scope = country
  saved_scopes = { player }
- is_shown = { ny_conf_live = yes NOT = { this = scope:player } NOT = { var:ny_conf_seat = this } var:ny_conf_seat = scope:player.var:ny_conf_seat var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } } }
+ is_shown = { ny_conf_live = yes NOT = { this = scope:player } NOT = { var:ny_conf_seat = this } var:ny_conf_seat = scope:player.var:ny_conf_seat var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } NOT = { has_variable = ny_era_election_round } } }
  effect = { save_scope_as = ny_target scope:player = { save_scope_as = ny_sponsor } var:ny_conf_seat = { set_variable = { name = ny_era_target value = scope:ny_target } set_variable = { name = ny_era_motion value = 10 } ny_era_open = yes } }
 }

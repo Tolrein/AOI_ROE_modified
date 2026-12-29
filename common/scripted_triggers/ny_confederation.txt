@@ -60,7 +60,7 @@ ny_conf_has_shofet = {
     var:ny_conf_seat = {
         exists = var:ny_conf_shofet
         exists = var:ny_era_presiding_realm
-        var:ny_conf_shofet = { is_alive = yes }
+        var:ny_conf_shofet = { is_alive = yes prisoner = no }
         var:ny_era_presiding_realm = {
             ny_conf_live = yes
             is_subject = no
@@ -83,4 +83,18 @@ ny_era_roll_member = {
     var:ny_conf_seat = scope:ny_host
     is_subject = no
     num_of_cities > 0
+}
+
+ny_valid_contender = {
+    ny_conf_live = yes
+    is_subject = no
+    num_of_cities > 0
+    exists = var:ny_era_election_candidate
+    NOT = { has_variable = ny_era_election_excluded }
+    current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes is_adult = yes prisoner = no }
+    OR = {
+        var:ny_conf_seat = { var:ny_era_election_round = 1 }
+        this = var:ny_conf_seat.var:ny_era_election_finalist_a
+        this = var:ny_conf_seat.var:ny_era_election_finalist_b
+    }
 }

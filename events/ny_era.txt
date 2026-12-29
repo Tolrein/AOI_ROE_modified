@@ -574,3 +574,10 @@ ny_era.61 = {
     left_portrait = scope:ny_elected_shofet
     option = { name = ny_era_elected_acknowledge }
 }
+
+ny_era.62 = {
+    type = country_event
+    hidden = yes
+    trigger = { var:ny_conf_seat = this has_variable = ny_era_election_round NOT = { has_variable = ny_era_election_deadline } }
+    immediate = { ny_era_election_tick = yes }
+}

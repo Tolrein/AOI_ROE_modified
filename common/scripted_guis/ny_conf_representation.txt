@@ -65,8 +65,8 @@ ny_conf_gui_threshold_weighted = { scope = country is_shown = { ny_conf_live = y
 ny_conf_gui_nominate_ruler = {
  scope = country
  saved_scopes = { player }
- is_shown = { ny_conf_live = yes is_subject = no var:ny_conf_seat = scope:player.var:ny_conf_seat exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes is_adult = yes prisoner = no } scope:player = { ny_conf_live = yes NOT = { has_variable = ny_era_election_choice } var:ny_conf_seat = { has_variable = ny_era_election_round has_variable = ny_era_election_deadline } } }
- is_valid = { ny_conf_live = yes is_subject = no var:ny_conf_seat = scope:player.var:ny_conf_seat exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } current_ruler = { this = prev.var:ny_era_election_candidate is_alive = yes is_adult = yes prisoner = no } scope:player = { ny_conf_live = yes NOT = { has_variable = ny_era_election_choice } var:ny_conf_seat = { has_variable = ny_era_election_round has_variable = ny_era_election_deadline } } }
+ is_shown = { ny_conf_live = yes is_subject = no var:ny_conf_seat = scope:player.var:ny_conf_seat ny_valid_contender = yes scope:player = { ny_conf_live = yes NOT = { has_variable = ny_era_election_choice } var:ny_conf_seat = { has_variable = ny_era_election_round has_variable = ny_era_election_deadline } } }
+ is_valid = { ny_conf_live = yes is_subject = no var:ny_conf_seat = scope:player.var:ny_conf_seat ny_valid_contender = yes scope:player = { ny_conf_live = yes NOT = { has_variable = ny_era_election_choice } var:ny_conf_seat = { has_variable = ny_era_election_round has_variable = ny_era_election_deadline } } }
  effect = {
   save_scope_as = ny_election_selected
   scope:player = {
@@ -77,7 +77,7 @@ ny_conf_gui_nominate_ruler = {
 }
 
 ny_conf_gui_election_active = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_election_round } } }
-ny_conf_gui_election_candidate = { scope = country is_shown = { ny_conf_live = yes exists = var:ny_era_election_candidate NOT = { has_variable = ny_era_election_excluded } var:ny_conf_seat = { has_variable = ny_era_election_round } } }
+ny_conf_gui_election_candidate = { scope = country is_shown = { ny_conf_live = yes ny_valid_contender = yes var:ny_conf_seat = { has_variable = ny_era_election_round } } }
 
 ny_conf_gui_election_selected = { scope = country saved_scopes = { player } is_shown = { scope:player = { exists = var:ny_era_election_choice var:ny_era_election_choice = prev } } }
 ny_conf_gui_election_closed = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { NOT = { has_variable = ny_era_election_round } has_variable = ny_era_election_result var:ny_era_election_result = 1 } } }

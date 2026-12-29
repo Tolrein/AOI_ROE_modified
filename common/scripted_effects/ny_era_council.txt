@@ -23,6 +23,7 @@
                     NOT = {
                         has_variable = ny_era_motion
                     }
+                    NOT = { has_variable = ny_era_election_round }
                 }
                 set_variable = { name = ny_era_target value = scope:ny_target }
                 set_variable = { name = ny_era_motion value = 1 }
@@ -41,6 +42,7 @@ ny_era_open = {
     save_scope_as = ny_host
     set_variable = { name = ny_era_sponsor value = scope:ny_sponsor }
     set_variable = { name = ny_era_deadline days = 30 }
+    ny_start_clock = yes
     every_in_list = {
         variable = ny_conf_roll
         limit = {
@@ -341,6 +343,7 @@ ny_era_resolve = {
     set_variable = { name = ny_history_1_states value = var:ny_era_yes }
     ny_era_clear_motion = yes
     ny_era_refresh_seats = yes
+    if = { limit = { var:ny_era_last_motion = 3 var:ny_era_result = 1 } ny_era_election_tick = yes }
 }
 
 ny_era_troops = {
@@ -534,4 +537,67 @@ if = {
     }
     ny_era_election_tick = yes
     trigger_event = { id = ny_era.90 days = 30 }
+}
+
+ny_start_clock = {
+    remove_variable = ny_day_1
+    set_variable = { name = ny_day_1 days = 1 }
+    remove_variable = ny_day_2
+    set_variable = { name = ny_day_2 days = 2 }
+    remove_variable = ny_day_3
+    set_variable = { name = ny_day_3 days = 3 }
+    remove_variable = ny_day_4
+    set_variable = { name = ny_day_4 days = 4 }
+    remove_variable = ny_day_5
+    set_variable = { name = ny_day_5 days = 5 }
+    remove_variable = ny_day_6
+    set_variable = { name = ny_day_6 days = 6 }
+    remove_variable = ny_day_7
+    set_variable = { name = ny_day_7 days = 7 }
+    remove_variable = ny_day_8
+    set_variable = { name = ny_day_8 days = 8 }
+    remove_variable = ny_day_9
+    set_variable = { name = ny_day_9 days = 9 }
+    remove_variable = ny_day_10
+    set_variable = { name = ny_day_10 days = 10 }
+    remove_variable = ny_day_11
+    set_variable = { name = ny_day_11 days = 11 }
+    remove_variable = ny_day_12
+    set_variable = { name = ny_day_12 days = 12 }
+    remove_variable = ny_day_13
+    set_variable = { name = ny_day_13 days = 13 }
+    remove_variable = ny_day_14
+    set_variable = { name = ny_day_14 days = 14 }
+    remove_variable = ny_day_15
+    set_variable = { name = ny_day_15 days = 15 }
+    remove_variable = ny_day_16
+    set_variable = { name = ny_day_16 days = 16 }
+    remove_variable = ny_day_17
+    set_variable = { name = ny_day_17 days = 17 }
+    remove_variable = ny_day_18
+    set_variable = { name = ny_day_18 days = 18 }
+    remove_variable = ny_day_19
+    set_variable = { name = ny_day_19 days = 19 }
+    remove_variable = ny_day_20
+    set_variable = { name = ny_day_20 days = 20 }
+    remove_variable = ny_day_21
+    set_variable = { name = ny_day_21 days = 21 }
+    remove_variable = ny_day_22
+    set_variable = { name = ny_day_22 days = 22 }
+    remove_variable = ny_day_23
+    set_variable = { name = ny_day_23 days = 23 }
+    remove_variable = ny_day_24
+    set_variable = { name = ny_day_24 days = 24 }
+    remove_variable = ny_day_25
+    set_variable = { name = ny_day_25 days = 25 }
+    remove_variable = ny_day_26
+    set_variable = { name = ny_day_26 days = 26 }
+    remove_variable = ny_day_27
+    set_variable = { name = ny_day_27 days = 27 }
+    remove_variable = ny_day_28
+    set_variable = { name = ny_day_28 days = 28 }
+    remove_variable = ny_day_29
+    set_variable = { name = ny_day_29 days = 29 }
+    remove_variable = ny_day_30
+    set_variable = { name = ny_day_30 days = 30 }
 }

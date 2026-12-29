@@ -84,3 +84,43 @@ ny_era_election_cmp_4 = { value = var:ny_era_election_strength subtract = scope:
 ny_era_election_cmp_5 = { value = var:ny_era_election_support subtract = scope:ny_host.var:ny_era_election_half }
 ny_era_election_cmp_6 = { value = var:ny_era_election_support_states subtract = scope:ny_host.var:ny_era_election_half_states }
 ny_era_election_cmp_7 = { value = var:ny_era_election_strength subtract = scope:ny_election_voter.var:ny_era_election_ai_best }
+
+ny_runoff_support = { value = var:ny_era_election_support subtract = scope:ny_runoff_a.var:ny_era_election_support }
+
+ny_runoff_support_states = { value = var:ny_era_election_support_states subtract = scope:ny_runoff_a.var:ny_era_election_support_states }
+
+ny_runoff_strength = { value = var:ny_era_election_strength subtract = scope:ny_runoff_a.var:ny_era_election_strength }
+
+ny_days_remaining = {
+    value = 0
+    if = { limit = { has_variable = ny_day_1 } add = 1 }
+    if = { limit = { has_variable = ny_day_2 } add = 1 }
+    if = { limit = { has_variable = ny_day_3 } add = 1 }
+    if = { limit = { has_variable = ny_day_4 } add = 1 }
+    if = { limit = { has_variable = ny_day_5 } add = 1 }
+    if = { limit = { has_variable = ny_day_6 } add = 1 }
+    if = { limit = { has_variable = ny_day_7 } add = 1 }
+    if = { limit = { has_variable = ny_day_8 } add = 1 }
+    if = { limit = { has_variable = ny_day_9 } add = 1 }
+    if = { limit = { has_variable = ny_day_10 } add = 1 }
+    if = { limit = { has_variable = ny_day_11 } add = 1 }
+    if = { limit = { has_variable = ny_day_12 } add = 1 }
+    if = { limit = { has_variable = ny_day_13 } add = 1 }
+    if = { limit = { has_variable = ny_day_14 } add = 1 }
+    if = { limit = { has_variable = ny_day_15 } add = 1 }
+    if = { limit = { has_variable = ny_day_16 } add = 1 }
+    if = { limit = { has_variable = ny_day_17 } add = 1 }
+    if = { limit = { has_variable = ny_day_18 } add = 1 }
+    if = { limit = { has_variable = ny_day_19 } add = 1 }
+    if = { limit = { has_variable = ny_day_20 } add = 1 }
+    if = { limit = { has_variable = ny_day_21 } add = 1 }
+    if = { limit = { has_variable = ny_day_22 } add = 1 }
+    if = { limit = { has_variable = ny_day_23 } add = 1 }
+    if = { limit = { has_variable = ny_day_24 } add = 1 }
+    if = { limit = { has_variable = ny_day_25 } add = 1 }
+    if = { limit = { has_variable = ny_day_26 } add = 1 }
+    if = { limit = { has_variable = ny_day_27 } add = 1 }
+    if = { limit = { has_variable = ny_day_28 } add = 1 }
+    if = { limit = { has_variable = ny_day_29 } add = 1 }
+    if = { limit = { has_variable = ny_day_30 } add = 1 }
+}
