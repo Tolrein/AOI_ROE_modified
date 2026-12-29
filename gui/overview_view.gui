@@ -250,6 +250,8 @@ widget = {
 }
 widget = { size = { 680 520 } visible = "[GetVariableSystem.HasValue( 'NYCouncilPage', 'vote' )]"
 sub_header = { position = { 0 110 } size = { 680 32 } blockoverride "Title_text" { text = "ny_gui_tab_vote" } }
+textbox = { position = { 12 155 } size = { 650 45 } using = BaseFontS using = Black_FontColor text = "ny_gui_last_division" datacontext = "[GetScriptedGui('ny_conf_gui_last_division')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
+textbox = { position = { 12 155 } size = { 650 25 } using = BaseFontS using = Black_FontColor text = "ny_gui_no_division" datacontext = "[GetScriptedGui('ny_conf_gui_no_division')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
 textbox = { position = { 12 155 } size = { 650 22 } using = BaseFontS using = Black_FontColor text = "ny_conf_gui_division_label" datacontext = "[GetScriptedGui('ny_conf_gui_division')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" }
 widget = { position = { 12 190 } size = { 650 42 } datacontext = "[GetScriptedGui('ny_conf_gui_division')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]"
  textbox = { size = { 650 20 } using = BaseFontS using = Black_FontColor text = "ny_gui_bar_yes" color = { 0.32 0.49 0.28 1 } }
@@ -277,6 +279,7 @@ text_button_square = { position = { 10 390 } size = { 205 28 } datacontext = "[G
 text_button_square = { position = { 230 390 } size = { 205 28 } datacontext = "[GetScriptedGui('ny_conf_gui_vote_no')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" blockoverride "Center_text" { text = "ny_era_oppose" } blockoverride "On_click" { onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Player.MakeScope ).End )]" } }
 text_button_square = { position = { 450 390 } size = { 205 28 } datacontext = "[GetScriptedGui('ny_conf_gui_vote_abstain')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" blockoverride "Center_text" { text = "ny_era_abstain" } blockoverride "On_click" { onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Player.MakeScope ).End )]" } }
 }
+text_button_square = { position = { 10 580 } size = { 320 28 } datacontext = "[GetScriptedGui('ny_conf_gui_pending_election')]" visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]" blockoverride "Center_text" { text = "ny_gui_pending_election" } blockoverride "On_click" { onclick = "[GetVariableSystem.Set( 'NYCouncilPage', 'office' )]" } }
 text_button_square = { position = { 10 542 } size = { 310 32 } datacontext = "[GetScriptedGui('ny_conf_tab_invite')]"
  visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Player.MakeScope ).End )]"
  blockoverride "Center_text" { text = "ny_era_open_the_council" }
