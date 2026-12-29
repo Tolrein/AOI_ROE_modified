@@ -163,7 +163,7 @@ ny_era.10 = {
 
 ny_era.22 = {
     type = country_event
-    trigger = { ny_conf_live = yes var:ny_conf_seat = {
+    trigger = { is_ai = yes var:ny_era_ballot = 0 ny_conf_live = yes var:ny_conf_seat = {
             has_variable = ny_era_deadline
         } }
     title = ny_era_t22
@@ -179,24 +179,21 @@ ny_era.22 = {
             modifier = { factor = 0.3 num_of_cities >= 10 var:ny_conf_seat = { var:ny_era_motion = 13 } }
             modifier = { factor = 2 war = yes } modifier = { factor = 2 var:ny_era_trust >= 60 } modifier = { factor = 0.5 var:ny_tribal_autonomy > 70 } modifier = { factor = 1.5 var:ny_conf_seat = { var:ny_era_authority >= 50 } }
         }
-        set_variable = { name = ny_era_ballot value = 1 }
-        var:ny_conf_seat = { ny_era_tally = yes }
+        if = { limit = { ny_conf_live = yes var:ny_era_ballot = 0 var:ny_conf_seat = { has_variable = ny_era_motion has_variable = ny_era_deadline } } set_variable = { name = ny_era_ballot value = 1 } var:ny_conf_seat = { ny_era_tally = yes } }
     }
     option = {
         name = ny_era_oppose
         ai_chance = {
             factor = 35 modifier = { factor = 2 has_war_exhaustion >= 4 }
         }
-        set_variable = { name = ny_era_ballot value = 2 }
-        var:ny_conf_seat = { ny_era_tally = yes }
+        if = { limit = { ny_conf_live = yes var:ny_era_ballot = 0 var:ny_conf_seat = { has_variable = ny_era_motion has_variable = ny_era_deadline } } set_variable = { name = ny_era_ballot value = 2 } var:ny_conf_seat = { ny_era_tally = yes } }
     }
     option = {
         name = ny_era_abstain
         ai_chance = {
             factor = 10
         }
-        set_variable = { name = ny_era_ballot value = 3 }
-        var:ny_conf_seat = { ny_era_tally = yes }
+        if = { limit = { ny_conf_live = yes var:ny_era_ballot = 0 var:ny_conf_seat = { has_variable = ny_era_motion has_variable = ny_era_deadline } } set_variable = { name = ny_era_ballot value = 3 } var:ny_conf_seat = { ny_era_tally = yes } }
     }
 }
 
