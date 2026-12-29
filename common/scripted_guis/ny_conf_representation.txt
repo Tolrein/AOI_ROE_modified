@@ -31,3 +31,21 @@ ny_conf_gui_vote_abstain = {
 ny_conf_gui_law_equal = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_representation = 0 } } }
 ny_conf_gui_law_weighted = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_representation = 1 } } }
 ny_conf_gui_division = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion } } }
+
+ny_conf_gui_seat_1 = { scope = country is_shown = { ny_conf_live = yes var:ny_era_seats >= 1 } }
+
+ny_conf_gui_seat_2 = { scope = country is_shown = { ny_conf_live = yes var:ny_era_seats >= 2 } }
+
+ny_conf_gui_seat_3 = { scope = country is_shown = { ny_conf_live = yes var:ny_era_seats >= 3 } }
+
+ny_conf_gui_seat_4 = { scope = country is_shown = { ny_conf_live = yes var:ny_era_seats >= 4 } }
+
+ny_conf_gui_seat_5 = { scope = country is_shown = { ny_conf_live = yes var:ny_era_seats >= 5 } }
+
+ny_conf_gui_seat_6 = { scope = country is_shown = { ny_conf_live = yes var:ny_era_seats >= 6 } }
+
+ny_conf_gui_seat_7 = { scope = country is_shown = { ny_conf_live = yes var:ny_era_seats >= 7 } }
+
+ny_conf_gui_seat_8 = { scope = country is_shown = { ny_conf_live = yes var:ny_era_seats >= 8 } }
+
+ny_conf_gui_seat_9 = { scope = country is_shown = { ny_conf_live = yes var:ny_era_seats >= 9 } }
