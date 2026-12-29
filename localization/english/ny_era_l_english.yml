@@ -102,3 +102,8 @@
  ny_conf_gui_division_label:0 "Support: [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_yes_seats').GetValue|0] / [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_snapshot_total').GetValue|0] seats | [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_yes').GetValue|0] / [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_snapshot_size').GetValue|0] members"
 
  ny_gui_nominate_ruler:0 "Vote for ruler"
+
+ ny_gui_election_title:0 "Election of the Shofet"
+ ny_gui_election_summary:0 "Round [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_election_round').GetValue|0] of 2 | [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_election_total').GetValue|0] mandates | [Player.MakeScope.GetVariable('ny_conf_seat').GetCountry.MakeScope.Var('ny_era_election_members').GetValue|0] members"
+ ny_gui_election_candidate_name:0 "[Country.GetName]"
+ ny_gui_election_candidate_support:0 "Support: [Country.MakeScope.Var('ny_era_election_support').GetValue|0] mandates | [Country.MakeScope.Var('ny_era_election_support_states').GetValue|0] members"
