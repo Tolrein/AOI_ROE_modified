@@ -440,7 +440,7 @@ every_in_list = {
 }
 if = {
     limit = {
-        is_ai = yes NOT = {
+        is_ai = yes NOT = { has_variable = ny_era_election_round } NOT = {
             has_variable = ny_era_motion
         } NOT = {
             has_variable = ny_era_quiet_ai
@@ -502,5 +502,6 @@ if = {
         }
         ny_era_crisis_check = yes
     }
+    ny_era_election_tick = yes
     trigger_event = { id = ny_era.90 days = 30 }
 }
