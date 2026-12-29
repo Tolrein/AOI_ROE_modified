@@ -1,0 +1,33 @@
+﻿ny_conf_gui_weighted = {
+ scope = country
+ is_shown = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 0 NOT = { has_variable = ny_era_motion } } }
+ is_valid = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 0 NOT = { has_variable = ny_era_motion } } }
+ effect = { save_scope_as = ny_sponsor var:ny_conf_seat = { set_variable = { name = ny_era_motion value = 12 } ny_era_open = yes } }
+}
+ny_conf_gui_equal = {
+ scope = country
+ is_shown = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 1 NOT = { has_variable = ny_era_motion } } }
+ is_valid = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_level >= 2 var:ny_era_representation = 1 NOT = { has_variable = ny_era_motion } } }
+ effect = { save_scope_as = ny_sponsor var:ny_conf_seat = { set_variable = { name = ny_era_motion value = 13 } ny_era_open = yes } }
+}
+ny_conf_gui_vote_yes = {
+ scope = country
+ is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion has_variable = ny_era_deadline } }
+ is_valid = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion has_variable = ny_era_deadline } }
+ effect = { set_variable = { name = ny_era_ballot value = 1 } var:ny_conf_seat = { ny_era_tally = yes } }
+}
+ny_conf_gui_vote_no = {
+ scope = country
+ is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion has_variable = ny_era_deadline } }
+ is_valid = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion has_variable = ny_era_deadline } }
+ effect = { set_variable = { name = ny_era_ballot value = 2 } var:ny_conf_seat = { ny_era_tally = yes } }
+}
+ny_conf_gui_vote_abstain = {
+ scope = country
+ is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion has_variable = ny_era_deadline } }
+ is_valid = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion has_variable = ny_era_deadline } }
+ effect = { set_variable = { name = ny_era_ballot value = 3 } var:ny_conf_seat = { ny_era_tally = yes } }
+}
+ny_conf_gui_law_equal = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_representation = 0 } } }
+ny_conf_gui_law_weighted = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { var:ny_era_representation = 1 } } }
+ny_conf_gui_division = { scope = country is_shown = { ny_conf_live = yes var:ny_conf_seat = { has_variable = ny_era_motion } } }
