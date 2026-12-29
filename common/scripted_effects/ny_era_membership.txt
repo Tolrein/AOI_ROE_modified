@@ -90,7 +90,7 @@
 }
 
 ny_era_join = {
-    scope:ny_host = { ny_era_clear_motion = yes }
+    scope:ny_host = { ny_era_clear_motion = yes remove_variable = ny_era_election_round remove_variable = ny_era_election_deadline }
     ny_era_seed = yes
     save_scope_as = ny_member
     set_variable = { name = ny_conf_seat value = scope:ny_host }
@@ -167,6 +167,7 @@ ny_era_count = {
 }
 
 ny_era_clear_motion = {
+    remove_variable = ny_era_candidate_realm
     remove_variable = ny_era_motion
     remove_variable = ny_era_target
     remove_variable = ny_era_sponsor
@@ -175,7 +176,7 @@ ny_era_clear_motion = {
 }
 
 ny_era_leave = {
-    var:ny_conf_seat = { ny_era_clear_motion = yes }
+    var:ny_conf_seat = { ny_era_clear_motion = yes remove_variable = ny_era_election_round remove_variable = ny_era_election_deadline }
     save_scope_as = ny_member
     var:ny_conf_seat = {
         save_scope_as = ny_host
