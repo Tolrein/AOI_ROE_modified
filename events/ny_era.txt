@@ -69,7 +69,7 @@ ny_era.10 = {
         trigger = {
             NOT = {
                 ny_conf_has_shofet = yes
-            } any_character = { ny_era_eligible = yes }
+            } current_ruler = { is_alive = yes is_adult = yes prisoner = no }
         }
         trigger_event = { id = ny_era.15 }
     }
@@ -139,17 +139,6 @@ ny_era.10 = {
         save_scope_as = ny_sponsor
         var:ny_conf_seat = {
             set_variable = { name = ny_era_motion value = 9 }
-            ny_era_open = yes
-        }
-    }
-    option = {
-        name = ny_era_renew_the_mandate
-        trigger = {
-            ny_conf_has_shofet = yes
-        }
-        save_scope_as = ny_sponsor
-        var:ny_conf_seat = {
-            set_variable = { name = ny_era_motion value = 11 }
             ny_era_open = yes
         }
     }
@@ -593,21 +582,17 @@ ny_era.15 = {
     desc = ny_era_nominee
     picture = welcoming_window_1
     left_portrait = scope:ny_candidate
-    trigger = { ny_conf_live = yes var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } } any_character = { ny_era_eligible = yes } }
-    immediate = { random_character = { limit = { ny_era_eligible = yes } save_scope_as = ny_candidate } }
+    trigger = { ny_conf_live = yes var:ny_conf_seat = { NOT = { has_variable = ny_era_motion } } current_ruler = { is_alive = yes is_adult = yes prisoner = no } }
+    immediate = { save_scope_as = ny_candidate_realm current_ruler = { save_scope_as = ny_candidate } }
     option = {
         name = ny_era_table_nomination
         save_scope_as = ny_sponsor
         var:ny_conf_seat = {
             set_variable = { name = ny_era_candidate value = scope:ny_candidate }
+            set_variable = { name = ny_era_candidate_realm value = scope:ny_candidate_realm }
             set_variable = { name = ny_era_motion value = 2 }
             ny_era_open = yes
         }
-    }
-    option = {
-        name = ny_era_another
-        ai_chance = { factor = 0 }
-        trigger_event = { id = ny_era.15 }
     }
     option = {
         name = ny_era_adjourn
