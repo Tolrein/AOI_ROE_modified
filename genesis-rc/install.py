@@ -22,7 +22,7 @@ def install(base,steam,dest,check=False):
  output={}
  for entry in spec:
   path,data=render(entry,roots)
-  if path in output or digest(data)!=entry['result']:raise ValueError(path)
+  if digest(data)!=entry['result']:raise ValueError(path)
   output[path]=data
  if not check:
   dest.mkdir(exist_ok=True,parents=True)
