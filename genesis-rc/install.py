@@ -14,7 +14,8 @@ def render(spec,roots):
  return path,out
 def install(base,steam,dest,check=False):
  roots={'NY':base,'BAR':steam/'workshop/content/859580/2448788091','UI':steam/'workshop/content/859580/1845165876','IR':steam/'common/ImperatorRome/game'}
- spec=json.loads(Path(__file__).with_name('genesis.json').read_text('utf-8-sig'))
+ spec=[]
+ for f in sorted(Path(__file__).parent.glob('genesis*.json')):spec+=json.loads(f.read_text('utf-8-sig'))
  target=dest/'NY_Genesis_RC'
  descriptor=target.with_suffix('.mod')
  if not check and (target.exists() or descriptor.exists()):raise FileExistsError('Istnieje już NY_Genesis_RC. Wybierz inny katalog.')
