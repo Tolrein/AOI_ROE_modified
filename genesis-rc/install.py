@@ -30,6 +30,8 @@ def install(base,steam,dest,check=False):
   path,data=render(entry,roots,output)
   if digest(data)!=entry['result']:raise ValueError(path)
   output[path]=data
+ from sync_rc import finalize
+ finalize(output,Path(__file__).parent)
  if not check:
   dest.mkdir(exist_ok=True,parents=True)
   stage=dest/('ny_build_'+uuid.uuid4().hex)

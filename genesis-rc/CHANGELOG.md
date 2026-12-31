@@ -2,6 +2,13 @@
 
 Wspólny changelog projektu. Zasady: każdy autor dopisuje wpisy na górze, pod najnowszą datą, w sekcji podpisanej swoim imieniem; nie edytujemy cudzych sekcji.
 
+## 2026-12-31 — Codex · obsada, daty i grafiki po b427c91
+
+- Silnik przypisuje ID setup w kolejności ładowania. Plik 000_ny_genesis.txt zawiera ID 0–129, przeliczone odniesienia do rodziców, małżonków i władców. Nie pozostawiać starego ny_genesis.txt. Zmieniono też źródła eksportera World Forge. Usunięto błędne wymuszanie religii i kultury każdego kolejnego faraona. Merneptah ma je w setup.
+- Przywrócono 20 oryginałów Muse i odwołania w ny_baza_pictures.txt. graphics_fallbacks.json jest pusty. Instalator po warstwach JSON uruchamia sync_rc.py. Cztery tła NY wypełniają sloty 0–10. Wyłączono drugi angielski słownik BAR, zachowano 400 kluczy NY i poprawiono podwójny nagłówek lokalizacji Micpy.
+- Podpowiedź daty korzysta z kontekstu kraju gracza w InGameTopbar. Zakres 1693–2600 Y.F.F. pozostaje bez zmian.
+- Imperator 2.0.5, nowa kampania N01 bez grafiki, zapis 1693.4.1. Wszystkie 19 wartości monarch zgodne z setup, w tym Kaleb 1 i Merneptah 113. Zero błędów should have id i set_as_ruler. Pozostały asercje TAG_LIMIT. Test nie obejmował graficznego podglądu tooltipu, rotacji ilustracji ani cytatów. Rozpocząć nową kampanię.
+
 ## 2026-12-31 — Codex · GitHub
 - Test instalatora gałęzi odtworzył 179 plików. 178 identycznych z wersją lokalną. Ekran startowy pochodzi z lokalnej bazy NY. Źródła zmian edytora w world-forge/tools.
 

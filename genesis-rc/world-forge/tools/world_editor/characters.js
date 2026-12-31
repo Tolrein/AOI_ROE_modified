@@ -175,13 +175,13 @@ const CharacterForge=(()=>{
    if(!grouped.has(x.country_tag))grouped.set(x.country_tag,[])
    grouped.get(x.country_tag).push(x)
   }
-  const live=[...grouped.values()].flat(),lookup=new Map(live.map((x,j)=>[id(x),x.engine_id<5000?x.engine_id+5000:x.engine_id]))
+  const live=[...grouped.values()].flat(),lookup=new Map(live.map((x,j)=>[id(x),j]))
   let loc='l_english:\n',txt=''
   for(const x of live){
    if(!/^[A-Z0-9]{3}$/.test(x.country_tag)||/["\\\r\n$#{}]/.test(x.display_name+x.family_id)||x.traits.some(t=>!/^\w+$/.test(t)))throw Error('Niebezpieczne znaki '+id(x))
    let k=x.country_tag,j=lookup.get(id(x))
-   loc+=' ny_bg_'+(j-5000)+':0 "'+x.display_name+'"\n'
-   let lines=['first_name="ny_bg_'+(j-5000)+'"','birth_date='+(2900-x.birth_bce)+'.1.1','culture="'+x.culture+'"','religion="'+x.religion+'"','no_stats=yes','no_traits=yes']
+   loc+=' ny_bg_'+j+':0 "'+x.display_name+'"\n'
+   let lines=['first_name="ny_bg_'+j+'"','birth_date='+(2900-x.birth_bce)+'.1.1','culture="'+x.culture+'"','religion="'+x.religion+'"','no_stats=yes','no_traits=yes']
    if(x.sex==='f')lines.push('female=yes')
    if(x.family_id) {
     if(x.family_id.startsWith('ny_clan_')&&!x.family_id.startsWith('ny_clan_'+k.toLowerCase()+'_'))throw Error('Niezgodny ród '+id(x))
@@ -204,7 +204,7 @@ const CharacterForge=(()=>{
   const target=$('cfPane'),x=getRow()
   if(tab==='export'){
    let ok='';try{files()}catch(e){ok=e.message}
-   target.innerHTML='<h2>Imperator: Rome</h2>'+card(h(ok||'Relacje i identyfikatory sprawdzone.'))+card('Eksport roboczy zastępuje plik ny_genesis.txt oraz lokalizację, nie łączy się z nimi. Dodatkowe role pozostają w JSON. Zweryfikuj klucze rodów, cech, kultur, religii i ID w instalacji docelowej.')+action('json','Baza JSON')+(ok?'':action('txt','Postacie TXT')+action('loc','Lokalizacja YML'))
+   target.innerHTML='<h2>Imperator: Rome</h2>'+card(h(ok||'Relacje i identyfikatory sprawdzone.'))+card('Eksport roboczy zastępuje plik 000_ny_genesis.txt oraz lokalizację, nie łączy się z nimi. Dodatkowe role pozostają w JSON. Zweryfikuj klucze rodów, cech, kultur, religii i ID w instalacji docelowej.')+action('json','Baza JSON')+(ok?'':action('txt','Postacie TXT')+action('loc','Lokalizacja YML'))
   }else if(tab==='generate')target.innerHTML=generator()
   else if(!x)target.innerHTML=card('Brak postaci w tym widoku.')
   else target.innerHTML='<h2>'+h(x.display_name||'Nowa postać')+'</h2>'+(tab==='tree'?tree(x):form(x))
@@ -238,7 +238,7 @@ const CharacterForge=(()=>{
    if(k==='reset'||k==='cancel'){query={};page=0;draft=null;sync();return}
    if(k==='json'||k==='txt'||k==='loc'){
     const content=k==='json'?JSON.stringify(rows(),null,2):'\ufeff'+files()[k]
-    download(new Blob([content],{type:'text/plain'}),{json:'characters.json',txt:'ny_genesis.txt',loc:'ny_genesis_l_english.yml'}[k]);return
+    download(new Blob([content],{type:'text/plain'}),{json:'characters.json',txt:'000_ny_genesis.txt',loc:'ny_genesis_people_l_english.yml'}[k]);return
    }
    if(P.b!==2||scene<2)throw Error('Wybierz edytowalny scenariusz Genesis.')
    if(k==='new'){draft=blank(query.country_tag||tag);tab='edit';render();return}

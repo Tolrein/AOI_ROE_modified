@@ -1,7 +1,7 @@
 [
  {
   "character_id": "ny_jephunneh",
-  "engine_id": 5000,
+  "engine_id": 0,
   "display_name": "Yefunneh",
   "original_name": "",
   "country_tag": "N01",
@@ -37,7 +37,7 @@
  },
  {
   "character_id": "ny_caleb",
-  "engine_id": 5001,
+  "engine_id": 1,
   "display_name": "Kaleb",
   "original_name": "",
   "country_tag": "N01",
@@ -75,7 +75,7 @@
  },
  {
   "character_id": "ny_reuben_chief",
-  "engine_id": 5012,
+  "engine_id": 2,
   "display_name": "Tzurishaddai",
   "original_name": "",
   "country_tag": "N02",
@@ -113,7 +113,7 @@
  },
  {
   "character_id": "ny_ammihud_s",
-  "engine_id": 5019,
+  "engine_id": 3,
   "display_name": "Ammihud",
   "original_name": "",
   "country_tag": "N03",
@@ -149,7 +149,7 @@
  },
  {
   "character_id": "ny_shemuel",
-  "engine_id": 5020,
+  "engine_id": 4,
   "display_name": "Shemuel",
   "original_name": "",
   "country_tag": "N03",
@@ -187,7 +187,7 @@
  },
  {
   "character_id": "ny_chislon",
-  "engine_id": 5028,
+  "engine_id": 5,
   "display_name": "Kislon",
   "original_name": "",
   "country_tag": "N04",
@@ -223,7 +223,7 @@
  },
  {
   "character_id": "ny_elidad",
-  "engine_id": 5029,
+  "engine_id": 6,
   "display_name": "Elidad",
   "original_name": "",
   "country_tag": "N04",
@@ -261,7 +261,7 @@
  },
  {
   "character_id": "ny_jogli",
-  "engine_id": 5039,
+  "engine_id": 7,
   "display_name": "Yogli",
   "original_name": "",
   "country_tag": "N05",
@@ -297,7 +297,7 @@
  },
  {
   "character_id": "ny_bukki",
-  "engine_id": 5040,
+  "engine_id": 8,
   "display_name": "Bukki",
   "original_name": "",
   "country_tag": "N05",
@@ -335,7 +335,7 @@
  },
  {
   "character_id": "ny_ammihud_n",
-  "engine_id": 5044,
+  "engine_id": 9,
   "display_name": "Ammihud",
   "original_name": "",
   "country_tag": "N06",
@@ -371,7 +371,7 @@
  },
  {
   "character_id": "ny_pedahel",
-  "engine_id": 5045,
+  "engine_id": 10,
   "display_name": "Pedahel",
   "original_name": "",
   "country_tag": "N06",
@@ -409,7 +409,7 @@
  },
  {
   "character_id": "ny_gad_chief",
-  "engine_id": 5052,
+  "engine_id": 11,
   "display_name": "Abdi-Balu",
   "original_name": "",
   "country_tag": "N07",
@@ -447,7 +447,7 @@
  },
  {
   "character_id": "ny_shelomi",
-  "engine_id": 5062,
+  "engine_id": 12,
   "display_name": "Shelomi",
   "original_name": "",
   "country_tag": "N08",
@@ -483,7 +483,7 @@
  },
  {
   "character_id": "ny_ahihud",
-  "engine_id": 5063,
+  "engine_id": 13,
   "display_name": "Ahihud",
   "original_name": "",
   "country_tag": "N08",
@@ -521,7 +521,7 @@
  },
  {
   "character_id": "ny_azzan",
-  "engine_id": 5071,
+  "engine_id": 14,
   "display_name": "Azzan",
   "original_name": "",
   "country_tag": "N09",
@@ -557,7 +557,7 @@
  },
  {
   "character_id": "ny_paltiel",
-  "engine_id": 5072,
+  "engine_id": 15,
   "display_name": "Paltiel",
   "original_name": "",
   "country_tag": "N09",
@@ -595,7 +595,7 @@
  },
  {
   "character_id": "ny_parnach",
-  "engine_id": 5079,
+  "engine_id": 16,
   "display_name": "Parnakh",
   "original_name": "",
   "country_tag": "N10",
@@ -631,7 +631,7 @@
  },
  {
   "character_id": "ny_elizaphan",
-  "engine_id": 5080,
+  "engine_id": 17,
   "display_name": "Elizaphan",
   "original_name": "",
   "country_tag": "N10",
@@ -669,7 +669,7 @@
  },
  {
   "character_id": "ny_nun",
-  "engine_id": 5086,
+  "engine_id": 18,
   "display_name": "Nun",
   "original_name": "",
   "country_tag": "N11",
@@ -705,7 +705,7 @@
  },
  {
   "character_id": "ny_joshua",
-  "engine_id": 5087,
+  "engine_id": 19,
   "display_name": "Yehoshua",
   "original_name": "",
   "country_tag": "N11",
@@ -743,7 +743,7 @@
  },
  {
   "character_id": "ny_ephod",
-  "engine_id": 5101,
+  "engine_id": 20,
   "display_name": "Efod",
   "original_name": "",
   "country_tag": "N12",
@@ -779,7 +779,7 @@
  },
  {
   "character_id": "ny_hanniel",
-  "engine_id": 5102,
+  "engine_id": 21,
   "display_name": "Hanniel",
   "original_name": "",
   "country_tag": "N12",
@@ -817,7 +817,7 @@
  },
  {
   "character_id": "ny_kenaz",
-  "engine_id": 5002,
+  "engine_id": 22,
   "display_name": "Kenaz",
   "original_name": "",
   "country_tag": "N01",
@@ -853,7 +853,7 @@
  },
  {
   "character_id": "ny_othniel",
-  "engine_id": 5003,
+  "engine_id": 23,
   "display_name": "Otniel",
   "original_name": "",
   "country_tag": "N01",
@@ -893,7 +893,7 @@
  },
  {
   "character_id": "ny_achsah",
-  "engine_id": 5004,
+  "engine_id": 24,
   "display_name": "Akhsah",
   "original_name": "",
   "country_tag": "N01",
@@ -931,7 +931,7 @@
  },
  {
   "character_id": "ny_shiphtan",
-  "engine_id": 5088,
+  "engine_id": 25,
   "display_name": "Shiftan",
   "original_name": "",
   "country_tag": "N11",
@@ -967,7 +967,7 @@
  },
  {
   "character_id": "ny_kemuel",
-  "engine_id": 5089,
+  "engine_id": 26,
   "display_name": "Kemuel",
   "original_name": "",
   "country_tag": "N11",
@@ -1005,7 +1005,7 @@
  },
  {
   "character_id": "ny_aaron",
-  "engine_id": 5090,
+  "engine_id": 27,
   "display_name": "Aharon",
   "original_name": "",
   "country_tag": "N11",
@@ -1041,7 +1041,7 @@
  },
  {
   "character_id": "ny_elisheba",
-  "engine_id": 5091,
+  "engine_id": 28,
   "display_name": "Elisheva",
   "original_name": "",
   "country_tag": "N11",
@@ -1077,7 +1077,7 @@
  },
  {
   "character_id": "ny_eleazar",
-  "engine_id": 5092,
+  "engine_id": 29,
   "display_name": "Eleazar",
   "original_name": "",
   "country_tag": "N11",
@@ -1115,7 +1115,7 @@
  },
  {
   "character_id": "ny_ithamar",
-  "engine_id": 5093,
+  "engine_id": 30,
   "display_name": "Itamar",
   "original_name": "",
   "country_tag": "N11",
@@ -1153,7 +1153,7 @@
  },
  {
   "character_id": "ny_phinehas",
-  "engine_id": 5094,
+  "engine_id": 31,
   "display_name": "Pinhas",
   "original_name": "",
   "country_tag": "N11",
@@ -1191,7 +1191,7 @@
  },
  {
   "character_id": "ny_ny_clan_n01_peretz",
-  "engine_id": 5005,
+  "engine_id": 32,
   "display_name": "Ili-Balu",
   "original_name": "",
   "country_tag": "N01",
@@ -1229,7 +1229,7 @@
  },
  {
   "character_id": "ny_ny_clan_n01_zerah",
-  "engine_id": 5006,
+  "engine_id": 33,
   "display_name": "Gamliel",
   "original_name": "",
   "country_tag": "N01",
@@ -1267,7 +1267,7 @@
  },
  {
   "character_id": "ny_ny_clan_n01_shelah",
-  "engine_id": 5007,
+  "engine_id": 34,
   "display_name": "Abdi-Balu",
   "original_name": "",
   "country_tag": "N01",
@@ -1305,7 +1305,7 @@
  },
  {
   "character_id": "ny_ny_clan_n01_hetzron",
-  "engine_id": 5008,
+  "engine_id": 35,
   "display_name": "Yabni-Addu",
   "original_name": "",
   "country_tag": "N01",
@@ -1343,7 +1343,7 @@
  },
  {
   "character_id": "ny_ny_clan_n01_hamul",
-  "engine_id": 5009,
+  "engine_id": 36,
   "display_name": "Kenan",
   "original_name": "",
   "country_tag": "N01",
@@ -1381,7 +1381,7 @@
  },
  {
   "character_id": "ny_dowodca_N01",
-  "engine_id": 5010,
+  "engine_id": 37,
   "display_name": "Asahel",
   "original_name": "",
   "country_tag": "N01",
@@ -1419,7 +1419,7 @@
  },
  {
   "character_id": "ny_kaplan_N01",
-  "engine_id": 5011,
+  "engine_id": 38,
   "display_name": "Ili-milku",
   "original_name": "",
   "country_tag": "N01",
@@ -1457,7 +1457,7 @@
  },
  {
   "character_id": "ny_ny_clan_n02_hanokh",
-  "engine_id": 5013,
+  "engine_id": 39,
   "display_name": "Elyasaf",
   "original_name": "",
   "country_tag": "N02",
@@ -1495,7 +1495,7 @@
  },
  {
   "character_id": "ny_ny_clan_n02_pallu",
-  "engine_id": 5014,
+  "engine_id": 40,
   "display_name": "Uziel",
   "original_name": "",
   "country_tag": "N02",
@@ -1533,7 +1533,7 @@
  },
  {
   "character_id": "ny_ny_clan_n02_hetzron",
-  "engine_id": 5015,
+  "engine_id": 41,
   "display_name": "Nahor",
   "original_name": "",
   "country_tag": "N02",
@@ -1571,7 +1571,7 @@
  },
  {
   "character_id": "ny_ny_clan_n02_karmi",
-  "engine_id": 5016,
+  "engine_id": 42,
   "display_name": "Ili-milku",
   "original_name": "",
   "country_tag": "N02",
@@ -1609,7 +1609,7 @@
  },
  {
   "character_id": "ny_dowodca_N02",
-  "engine_id": 5017,
+  "engine_id": 43,
   "display_name": "Kenaz",
   "original_name": "",
   "country_tag": "N02",
@@ -1647,7 +1647,7 @@
  },
  {
   "character_id": "ny_kaplan_N02",
-  "engine_id": 5018,
+  "engine_id": 44,
   "display_name": "Gedalyahu",
   "original_name": "",
   "country_tag": "N02",
@@ -1685,7 +1685,7 @@
  },
  {
   "character_id": "ny_ny_clan_n03_nemuel",
-  "engine_id": 5021,
+  "engine_id": 45,
   "display_name": "Ili-milku",
   "original_name": "",
   "country_tag": "N03",
@@ -1723,7 +1723,7 @@
  },
  {
   "character_id": "ny_ny_clan_n03_yamin",
-  "engine_id": 5022,
+  "engine_id": 46,
   "display_name": "Rapi-ilu",
   "original_name": "",
   "country_tag": "N03",
@@ -1761,7 +1761,7 @@
  },
  {
   "character_id": "ny_ny_clan_n03_yakhin",
-  "engine_id": 5023,
+  "engine_id": 47,
   "display_name": "Hiddai",
   "original_name": "",
   "country_tag": "N03",
@@ -1799,7 +1799,7 @@
  },
  {
   "character_id": "ny_ny_clan_n03_zerah",
-  "engine_id": 5024,
+  "engine_id": 48,
   "display_name": "Manoah",
   "original_name": "",
   "country_tag": "N03",
@@ -1837,7 +1837,7 @@
  },
  {
   "character_id": "ny_ny_clan_n03_shaul",
-  "engine_id": 5025,
+  "engine_id": 49,
   "display_name": "Ner",
   "original_name": "",
   "country_tag": "N03",
@@ -1875,7 +1875,7 @@
  },
  {
   "character_id": "ny_dowodca_N03",
-  "engine_id": 5026,
+  "engine_id": 50,
   "display_name": "Ili-rapi",
   "original_name": "",
   "country_tag": "N03",
@@ -1913,7 +1913,7 @@
  },
  {
   "character_id": "ny_kaplan_N03",
-  "engine_id": 5027,
+  "engine_id": 51,
   "display_name": "Ili-iliya",
   "original_name": "",
   "country_tag": "N03",
@@ -1951,7 +1951,7 @@
  },
  {
   "character_id": "ny_ny_clan_n04_bela",
-  "engine_id": 5030,
+  "engine_id": 52,
   "display_name": "Ili-madhir",
   "original_name": "",
   "country_tag": "N04",
@@ -1989,7 +1989,7 @@
  },
  {
   "character_id": "ny_ny_clan_n04_ashbel",
-  "engine_id": 5031,
+  "engine_id": 53,
   "display_name": "Asayah",
   "original_name": "",
   "country_tag": "N04",
@@ -2027,7 +2027,7 @@
  },
  {
   "character_id": "ny_ny_clan_n04_ahiram",
-  "engine_id": 5032,
+  "engine_id": 54,
   "display_name": "Yabni-Addu",
   "original_name": "",
   "country_tag": "N04",
@@ -2065,7 +2065,7 @@
  },
  {
   "character_id": "ny_ny_clan_n04_shefufam",
-  "engine_id": 5033,
+  "engine_id": 55,
   "display_name": "Abdi-Nikkal",
   "original_name": "",
   "country_tag": "N04",
@@ -2103,7 +2103,7 @@
  },
  {
   "character_id": "ny_ny_clan_n04_hufam",
-  "engine_id": 5034,
+  "engine_id": 56,
   "display_name": "Mishael",
   "original_name": "",
   "country_tag": "N04",
@@ -2141,7 +2141,7 @@
  },
  {
   "character_id": "ny_ny_clan_n04_ard",
-  "engine_id": 5035,
+  "engine_id": 57,
   "display_name": "Ili-naru",
   "original_name": "",
   "country_tag": "N04",
@@ -2179,7 +2179,7 @@
  },
  {
   "character_id": "ny_ny_clan_n04_naaman",
-  "engine_id": 5036,
+  "engine_id": 58,
   "display_name": "Mishael",
   "original_name": "",
   "country_tag": "N04",
@@ -2217,7 +2217,7 @@
  },
  {
   "character_id": "ny_dowodca_N04",
-  "engine_id": 5037,
+  "engine_id": 59,
   "display_name": "Hizkiyahu",
   "original_name": "",
   "country_tag": "N04",
@@ -2255,7 +2255,7 @@
  },
  {
   "character_id": "ny_kaplan_N04",
-  "engine_id": 5038,
+  "engine_id": 60,
   "display_name": "Abdi-Yarih",
   "original_name": "",
   "country_tag": "N04",
@@ -2293,7 +2293,7 @@
  },
  {
   "character_id": "ny_ny_clan_n05_shuham",
-  "engine_id": 5041,
+  "engine_id": 61,
   "display_name": "Ili-piya",
   "original_name": "",
   "country_tag": "N05",
@@ -2331,7 +2331,7 @@
  },
  {
   "character_id": "ny_dowodca_N05",
-  "engine_id": 5042,
+  "engine_id": 62,
   "display_name": "Yotam",
   "original_name": "",
   "country_tag": "N05",
@@ -2369,7 +2369,7 @@
  },
  {
   "character_id": "ny_kaplan_N05",
-  "engine_id": 5043,
+  "engine_id": 63,
   "display_name": "Yaptih-Haddu",
   "original_name": "",
   "country_tag": "N05",
@@ -2407,7 +2407,7 @@
  },
  {
   "character_id": "ny_ny_clan_n06_yahtzeel",
-  "engine_id": 5046,
+  "engine_id": 64,
   "display_name": "Puvah",
   "original_name": "",
   "country_tag": "N06",
@@ -2445,7 +2445,7 @@
  },
  {
   "character_id": "ny_ny_clan_n06_guni",
-  "engine_id": 5047,
+  "engine_id": 65,
   "display_name": "Ashbel",
   "original_name": "",
   "country_tag": "N06",
@@ -2483,7 +2483,7 @@
  },
  {
   "character_id": "ny_ny_clan_n06_yetzer",
-  "engine_id": 5048,
+  "engine_id": 66,
   "display_name": "Ili-Balu",
   "original_name": "",
   "country_tag": "N06",
@@ -2521,7 +2521,7 @@
  },
  {
   "character_id": "ny_ny_clan_n06_shillem",
-  "engine_id": 5049,
+  "engine_id": 67,
   "display_name": "Ever",
   "original_name": "",
   "country_tag": "N06",
@@ -2559,7 +2559,7 @@
  },
  {
   "character_id": "ny_dowodca_N06",
-  "engine_id": 5050,
+  "engine_id": 68,
   "display_name": "Ili-milku",
   "original_name": "",
   "country_tag": "N06",
@@ -2597,7 +2597,7 @@
  },
  {
   "character_id": "ny_kaplan_N06",
-  "engine_id": 5051,
+  "engine_id": 69,
   "display_name": "Ili-mulik",
   "original_name": "",
   "country_tag": "N06",
@@ -2635,7 +2635,7 @@
  },
  {
   "character_id": "ny_ny_clan_n07_tzefon",
-  "engine_id": 5053,
+  "engine_id": 70,
   "display_name": "Abdi-Balu",
   "original_name": "",
   "country_tag": "N07",
@@ -2673,7 +2673,7 @@
  },
  {
   "character_id": "ny_ny_clan_n07_haggi",
-  "engine_id": 5054,
+  "engine_id": 71,
   "display_name": "Ili-madhir",
   "original_name": "",
   "country_tag": "N07",
@@ -2711,7 +2711,7 @@
  },
  {
   "character_id": "ny_ny_clan_n07_shuni",
-  "engine_id": 5055,
+  "engine_id": 72,
   "display_name": "Ner",
   "original_name": "",
   "country_tag": "N07",
@@ -2749,7 +2749,7 @@
  },
  {
   "character_id": "ny_ny_clan_n07_ozni",
-  "engine_id": 5056,
+  "engine_id": 73,
   "display_name": "Milki-ili",
   "original_name": "",
   "country_tag": "N07",
@@ -2787,7 +2787,7 @@
  },
  {
   "character_id": "ny_ny_clan_n07_eri",
-  "engine_id": 5057,
+  "engine_id": 74,
   "display_name": "Ili-mulik",
   "original_name": "",
   "country_tag": "N07",
@@ -2825,7 +2825,7 @@
  },
  {
   "character_id": "ny_ny_clan_n07_arod",
-  "engine_id": 5058,
+  "engine_id": 75,
   "display_name": "Abdi-ili",
   "original_name": "",
   "country_tag": "N07",
@@ -2863,7 +2863,7 @@
  },
  {
   "character_id": "ny_ny_clan_n07_areli",
-  "engine_id": 5059,
+  "engine_id": 76,
   "display_name": "Ili-tahmu",
   "original_name": "",
   "country_tag": "N07",
@@ -2901,7 +2901,7 @@
  },
  {
   "character_id": "ny_dowodca_N07",
-  "engine_id": 5060,
+  "engine_id": 77,
   "display_name": "Hanokh",
   "original_name": "",
   "country_tag": "N07",
@@ -2939,7 +2939,7 @@
  },
  {
   "character_id": "ny_kaplan_N07",
-  "engine_id": 5061,
+  "engine_id": 78,
   "display_name": "Kesed",
   "original_name": "",
   "country_tag": "N07",
@@ -2977,7 +2977,7 @@
  },
  {
   "character_id": "ny_ny_clan_n08_yimnah",
-  "engine_id": 5064,
+  "engine_id": 79,
   "display_name": "Ili-shalim",
   "original_name": "",
   "country_tag": "N08",
@@ -3015,7 +3015,7 @@
  },
  {
   "character_id": "ny_ny_clan_n08_yishvi",
-  "engine_id": 5065,
+  "engine_id": 80,
   "display_name": "Yaptih-Haddu",
   "original_name": "",
   "country_tag": "N08",
@@ -3053,7 +3053,7 @@
  },
  {
   "character_id": "ny_ny_clan_n08_beriah",
-  "engine_id": 5066,
+  "engine_id": 81,
   "display_name": "Aviel",
   "original_name": "",
   "country_tag": "N08",
@@ -3091,7 +3091,7 @@
  },
  {
   "character_id": "ny_ny_clan_n08_hever",
-  "engine_id": 5067,
+  "engine_id": 82,
   "display_name": "Asahel",
   "original_name": "",
   "country_tag": "N08",
@@ -3129,7 +3129,7 @@
  },
  {
   "character_id": "ny_ny_clan_n08_malkiel",
-  "engine_id": 5068,
+  "engine_id": 83,
   "display_name": "Ili-Milki",
   "original_name": "",
   "country_tag": "N08",
@@ -3167,7 +3167,7 @@
  },
  {
   "character_id": "ny_dowodca_N08",
-  "engine_id": 5069,
+  "engine_id": 84,
   "display_name": "Balu-thipti",
   "original_name": "",
   "country_tag": "N08",
@@ -3205,7 +3205,7 @@
  },
  {
   "character_id": "ny_kaplan_N08",
-  "engine_id": 5070,
+  "engine_id": 85,
   "display_name": "Ashbel",
   "original_name": "",
   "country_tag": "N08",
@@ -3243,7 +3243,7 @@
  },
  {
   "character_id": "ny_ny_clan_n09_tola",
-  "engine_id": 5073,
+  "engine_id": 86,
   "display_name": "Milki-ili",
   "original_name": "",
   "country_tag": "N09",
@@ -3281,7 +3281,7 @@
  },
  {
   "character_id": "ny_ny_clan_n09_puvah",
-  "engine_id": 5074,
+  "engine_id": 87,
   "display_name": "Balu-thipti",
   "original_name": "",
   "country_tag": "N09",
@@ -3319,7 +3319,7 @@
  },
  {
   "character_id": "ny_ny_clan_n09_yashuv",
-  "engine_id": 5075,
+  "engine_id": 88,
   "display_name": "Balu-thipti",
   "original_name": "",
   "country_tag": "N09",
@@ -3357,7 +3357,7 @@
  },
  {
   "character_id": "ny_ny_clan_n09_shimron",
-  "engine_id": 5076,
+  "engine_id": 89,
   "display_name": "Yanhamu",
   "original_name": "",
   "country_tag": "N09",
@@ -3395,7 +3395,7 @@
  },
  {
   "character_id": "ny_dowodca_N09",
-  "engine_id": 5077,
+  "engine_id": 90,
   "display_name": "Munahhimu",
   "original_name": "",
   "country_tag": "N09",
@@ -3433,7 +3433,7 @@
  },
  {
   "character_id": "ny_kaplan_N09",
-  "engine_id": 5078,
+  "engine_id": 91,
   "display_name": "Ili-Balu",
   "original_name": "",
   "country_tag": "N09",
@@ -3471,7 +3471,7 @@
  },
  {
   "character_id": "ny_ny_clan_n10_sered",
-  "engine_id": 5081,
+  "engine_id": 92,
   "display_name": "Ili-ramu",
   "original_name": "",
   "country_tag": "N10",
@@ -3509,7 +3509,7 @@
  },
  {
   "character_id": "ny_ny_clan_n10_elon",
-  "engine_id": 5082,
+  "engine_id": 93,
   "display_name": "Rapi-ilu",
   "original_name": "",
   "country_tag": "N10",
@@ -3547,7 +3547,7 @@
  },
  {
   "character_id": "ny_ny_clan_n10_yahleel",
-  "engine_id": 5083,
+  "engine_id": 94,
   "display_name": "Abdi-Balu",
   "original_name": "",
   "country_tag": "N10",
@@ -3585,7 +3585,7 @@
  },
  {
   "character_id": "ny_dowodca_N10",
-  "engine_id": 5084,
+  "engine_id": 95,
   "display_name": "Netanel",
   "original_name": "",
   "country_tag": "N10",
@@ -3623,7 +3623,7 @@
  },
  {
   "character_id": "ny_kaplan_N10",
-  "engine_id": 5085,
+  "engine_id": 96,
   "display_name": "Nahbi",
   "original_name": "",
   "country_tag": "N10",
@@ -3661,7 +3661,7 @@
  },
  {
   "character_id": "ny_ny_clan_n11_shutelah",
-  "engine_id": 5095,
+  "engine_id": 97,
   "display_name": "Ili-tahmu",
   "original_name": "",
   "country_tag": "N11",
@@ -3699,7 +3699,7 @@
  },
  {
   "character_id": "ny_ny_clan_n11_bekher",
-  "engine_id": 5096,
+  "engine_id": 98,
   "display_name": "Elishama",
   "original_name": "",
   "country_tag": "N11",
@@ -3737,7 +3737,7 @@
  },
  {
   "character_id": "ny_ny_clan_n11_tahan",
-  "engine_id": 5097,
+  "engine_id": 99,
   "display_name": "Gaddi",
   "original_name": "",
   "country_tag": "N11",
@@ -3775,7 +3775,7 @@
  },
  {
   "character_id": "ny_ny_clan_n11_eran",
-  "engine_id": 5098,
+  "engine_id": 100,
   "display_name": "Abi-ili",
   "original_name": "",
   "country_tag": "N11",
@@ -3813,7 +3813,7 @@
  },
  {
   "character_id": "ny_dowodca_N11",
-  "engine_id": 5099,
+  "engine_id": 101,
   "display_name": "Abdi-Anati",
   "original_name": "",
   "country_tag": "N11",
@@ -3851,7 +3851,7 @@
  },
  {
   "character_id": "ny_kaplan_N11",
-  "engine_id": 5100,
+  "engine_id": 102,
   "display_name": "Eliam",
   "original_name": "",
   "country_tag": "N11",
@@ -3889,7 +3889,7 @@
  },
  {
   "character_id": "ny_ny_clan_n12_makhir",
-  "engine_id": 5103,
+  "engine_id": 103,
   "display_name": "Nefeg",
   "original_name": "",
   "country_tag": "N12",
@@ -3927,7 +3927,7 @@
  },
  {
   "character_id": "ny_ny_clan_n12_gilead",
-  "engine_id": 5104,
+  "engine_id": 104,
   "display_name": "Ittai",
   "original_name": "",
   "country_tag": "N12",
@@ -3965,7 +3965,7 @@
  },
  {
   "character_id": "ny_ny_clan_n12_aviezer",
-  "engine_id": 5105,
+  "engine_id": 105,
   "display_name": "Balu-thipti",
   "original_name": "",
   "country_tag": "N12",
@@ -4003,7 +4003,7 @@
  },
  {
   "character_id": "ny_ny_clan_n12_helek",
-  "engine_id": 5106,
+  "engine_id": 106,
   "display_name": "Eldaah",
   "original_name": "",
   "country_tag": "N12",
@@ -4041,7 +4041,7 @@
  },
  {
   "character_id": "ny_ny_clan_n12_asriel",
-  "engine_id": 5107,
+  "engine_id": 107,
   "display_name": "Ammishaddai",
   "original_name": "",
   "country_tag": "N12",
@@ -4079,7 +4079,7 @@
  },
  {
   "character_id": "ny_ny_clan_n12_shekhem",
-  "engine_id": 5108,
+  "engine_id": 108,
   "display_name": "Gedalyahu",
   "original_name": "",
   "country_tag": "N12",
@@ -4117,7 +4117,7 @@
  },
  {
   "character_id": "ny_ny_clan_n12_hefer",
-  "engine_id": 5109,
+  "engine_id": 109,
   "display_name": "Balu-thipti",
   "original_name": "",
   "country_tag": "N12",
@@ -4155,7 +4155,7 @@
  },
  {
   "character_id": "ny_ny_clan_n12_shemida",
-  "engine_id": 5110,
+  "engine_id": 110,
   "display_name": "Ili-Balu",
   "original_name": "",
   "country_tag": "N12",
@@ -4193,7 +4193,7 @@
  },
  {
   "character_id": "ny_dowodca_N12",
-  "engine_id": 5111,
+  "engine_id": 111,
   "display_name": "Ili-ramu",
   "original_name": "",
   "country_tag": "N12",
@@ -4231,7 +4231,7 @@
  },
  {
   "character_id": "ny_kaplan_N12",
-  "engine_id": 5112,
+  "engine_id": 112,
   "display_name": "Agee",
   "original_name": "",
   "country_tag": "N12",
@@ -4269,7 +4269,7 @@
  },
  {
   "character_id": "ny_merneptah",
-  "engine_id": 5113,
+  "engine_id": 113,
   "display_name": "Merneptah",
   "original_name": "",
   "country_tag": "WAS",
@@ -4309,7 +4309,7 @@
  },
  {
   "character_id": "ny_tausert",
-  "engine_id": 5114,
+  "engine_id": 114,
   "display_name": "Tausert",
   "original_name": "",
   "country_tag": "WAS",
@@ -4347,7 +4347,7 @@
  },
  {
   "character_id": "ny_seti",
-  "engine_id": 5115,
+  "engine_id": 115,
   "display_name": "Seti II",
   "original_name": "",
   "country_tag": "WAS",
@@ -4383,7 +4383,7 @@
  },
  {
   "character_id": "ny_setnakht",
-  "engine_id": 5116,
+  "engine_id": 116,
   "display_name": "Setnakht",
   "original_name": "",
   "country_tag": "WAS",
@@ -4419,7 +4419,7 @@
  },
  {
   "character_id": "ny_ramesses",
-  "engine_id": 5117,
+  "engine_id": 117,
   "display_name": "Ramesses",
   "original_name": "",
   "country_tag": "WAS",
@@ -4455,7 +4455,7 @@
  },
  {
   "character_id": "ny_bay",
-  "engine_id": 5118,
+  "engine_id": 118,
   "display_name": "Bay",
   "original_name": "",
   "country_tag": "WAS",
@@ -4493,7 +4493,7 @@
  },
  {
   "character_id": "ny_ashur_nirari",
-  "engine_id": 5119,
+  "engine_id": 119,
   "display_name": "Ashur-nirari III",
   "original_name": "Aššur-nērārī III",
   "country_tag": "ASR",
@@ -4531,7 +4531,7 @@
  },
  {
   "character_id": "ny_enlil",
-  "engine_id": 5120,
+  "engine_id": 120,
   "display_name": "Enlil-kudurri-usur",
   "original_name": "",
   "country_tag": "ASR",
@@ -4567,7 +4567,7 @@
  },
  {
   "character_id": "ny_ninurta",
-  "engine_id": 5121,
+  "engine_id": 121,
   "display_name": "Ninurta-apil-Ekur",
   "original_name": "",
   "country_tag": "ASR",
@@ -4603,7 +4603,7 @@
  },
  {
   "character_id": "ny_ashur_dan",
-  "engine_id": 5122,
+  "engine_id": 122,
   "display_name": "Ashur-dan",
   "original_name": "",
   "country_tag": "ASR",
@@ -4639,7 +4639,7 @@
  },
  {
   "character_id": "ny_adad",
-  "engine_id": 5123,
+  "engine_id": 123,
   "display_name": "Adad-shuma-usur",
   "original_name": "Adad-šuma-uṣur",
   "country_tag": "BBL",
@@ -4677,7 +4677,7 @@
  },
  {
   "character_id": "ny_suppiluliuma",
-  "engine_id": 5124,
+  "engine_id": 124,
   "display_name": "Suppiluliuma II",
   "original_name": "Šuppiluliuma II",
   "country_tag": "HTT",
@@ -4715,7 +4715,7 @@
  },
  {
   "character_id": "ny_talmi",
-  "engine_id": 5125,
+  "engine_id": 125,
   "display_name": "Talmi-Teshub",
   "original_name": "",
   "country_tag": "KMS",
@@ -4753,7 +4753,7 @@
  },
  {
   "character_id": "ny_kuzi",
-  "engine_id": 5126,
+  "engine_id": 126,
   "display_name": "Kuzi-Teshub",
   "original_name": "",
   "country_tag": "KMS",
@@ -4789,7 +4789,7 @@
  },
  {
   "character_id": "ny_ammurapi",
-  "engine_id": 5127,
+  "engine_id": 127,
   "display_name": "Ammurapi",
   "original_name": "",
   "country_tag": "UGA",
@@ -4827,7 +4827,7 @@
  },
  {
   "character_id": "ny_hallutush",
-  "engine_id": 5128,
+  "engine_id": 128,
   "display_name": "Hallutush-Inshushinak",
   "original_name": "",
   "country_tag": "SUS",
@@ -4865,7 +4865,7 @@
  },
  {
   "character_id": "ny_shutruk",
-  "engine_id": 5129,
+  "engine_id": 129,
   "display_name": "Shutruk-Nahhunte",
   "original_name": "",
   "country_tag": "SUS",
