@@ -1,0 +1,22 @@
+{
+  "gfx/interface/event_window/ny_sea_peoples.dds": "gfx/interface/event_window/ny_benjamin_war.dds",
+  "gfx/interface/event_window/ny_prophet.dds": "gfx/interface/event_window/ny_samuel.dds",
+  "gfx/interface/event_window/ny_ammonites.dds": "gfx/interface/event_window/ny_council.dds",
+  "gfx/interface/event_window/ny_levite_priest.dds": "gfx/interface/event_window/ny_levite.dds",
+  "gfx/interface/event_window/ny_oracle.dds": "gfx/interface/event_window/ny_sacrifice.dds",
+  "gfx/interface/event_window/ny_ugarit_fall.dds": "gfx/interface/event_window/ny_oath_refused.dds",
+  "gfx/interface/event_window/ny_midianites.dds": "gfx/interface/event_window/ny_nebo.dds",
+  "gfx/interface/event_window/ny_moabites.dds": "gfx/interface/event_window/ny_council.dds",
+  "gfx/interface/event_window/ny_idol.dds": "gfx/interface/event_window/ny_sacrifice.dds",
+  "gfx/interface/event_window/ny_caravan.dds": "gfx/interface/event_window/ny_nebo.dds",
+  "gfx/interface/event_window/ny_raid.dds": "gfx/interface/event_window/ny_benjamin_war.dds",
+  "gfx/interface/event_window/ny_egyptians.dds": "gfx/interface/event_window/ny_merneptah.dds",
+  "gfx/interface/event_window/ny_pilgrimage.dds": "gfx/interface/event_window/ny_levite.dds",
+  "gfx/interface/event_window/ny_hattusa_fall.dds": "gfx/interface/event_window/ny_oath_refused.dds",
+  "gfx/interface/event_window/ny_rain.dds": "gfx/interface/event_window/ny_sacrifice.dds",
+  "gfx/interface/event_window/ny_troy_fall.dds": "gfx/interface/event_window/ny_oath_refused.dds",
+  "gfx/interface/event_window/ny_famine.dds": "gfx/interface/event_window/ny_nebo.dds",
+  "gfx/interface/event_window/ny_sacred_tree.dds": "gfx/interface/event_window/ny_sacrifice.dds",
+  "gfx/interface/event_window/ny_phoenicians.dds": "gfx/interface/event_window/ny_council.dds",
+  "gfx/interface/event_window/ny_philistines.dds": "gfx/interface/event_window/ny_benjamin_war.dds"
+}

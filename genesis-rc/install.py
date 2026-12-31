@@ -2,15 +2,21 @@
 from pathlib import Path
 import argparse,hashlib,json,base64,os,uuid
 def digest(b):return hashlib.sha256(b).hexdigest()
-def render(spec,roots):
+def render(spec,roots,output):
  path=Path(spec['path'])
  if path.is_absolute() or '..' in path.parts or path.drive or ':' in str(path):raise ValueError(path)
- src=(roots[spec['source']]/path).read_bytes() if spec['source'] else b''
- if digest(src)!=spec['original']:raise ValueError(f'Niepasująca wersja {spec["source"]}/{path}')
+ if spec['source']=='PREV':
+  src=output[path]
+ elif spec['source']=='ART':
+  if path.suffix!='.dds' or path.parts[:2]!=('gfx','interface'):raise ValueError(path)
+  asset=path.with_name('ny_clan_chiefs.dds') if path.name=='Event_gallic_clan_chiefs_discussing.dds' else path
+  src=(Path(__file__).parent/asset).read_bytes()
+ else:src=(roots[spec['source']]/path).read_bytes() if spec['source'] else b''
+ if digest(src)!=spec['original']:raise ValueError(f'NiepasujÄ…ca wersja {spec["source"]}/{path}')
  if 'ops' not in spec:return path,src
  lines=src.splitlines(keepends=True)
  out=b''.join(base64.b64decode(x,validate=True) if isinstance(x,str) else b''.join(l.rstrip(b'\r\n')+x[2].encode('ascii') for l in lines[x[0]:x[1]]) if len(x)==3 else b''.join(lines[x[0]:x[1]]) for x in spec['ops'])
- if digest(out)!=spec['result']:raise ValueError(f'Błąd rekonstrukcji {path}')
+ if digest(out)!=spec['result']:raise ValueError(f'BĹ‚Ä…d rekonstrukcji {path}')
  return path,out
 def install(base,steam,dest,check=False):
  roots={'NY':base,'BAR':steam/'workshop/content/859580/2448788091','UI':steam/'workshop/content/859580/1845165876','IR':steam/'common/ImperatorRome/game'}
@@ -18,10 +24,10 @@ def install(base,steam,dest,check=False):
  for f in sorted(Path(__file__).parent.glob('genesis*.json')):spec+=json.loads(f.read_text('utf-8-sig'))
  target=dest/'NY_Genesis_RC'
  descriptor=target.with_suffix('.mod')
- if not check and (target.exists() or descriptor.exists()):raise FileExistsError('Istnieje już NY_Genesis_RC. Wybierz inny katalog.')
+ if not check and (target.exists() or descriptor.exists()):raise FileExistsError('Istnieje juĹĽ NY_Genesis_RC. Wybierz inny katalog.')
  output={}
  for entry in spec:
-  path,data=render(entry,roots)
+  path,data=render(entry,roots,output)
   if digest(data)!=entry['result']:raise ValueError(path)
   output[path]=data
  if not check:
