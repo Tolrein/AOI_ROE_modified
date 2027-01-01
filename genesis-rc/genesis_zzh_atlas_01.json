@@ -1,0 +1,11 @@
+[
+  {
+    "path": "localization/english/replace/ny_atlas_1207_l_english.yml",
+    "source": "",
+    "ops": [
+      "77u/bF9lbmdsaXNoOg0KIFdBU0VUSU5UUk86MCAiI1QgRWd5cHQgfCAxMjA3IEJDRSMhXG5NZXJuZXB0YWggb2YgdGhlIE5pbmV0ZWVudGggRHluYXN0eSBydWxlcyBmcm9tIFBlci1SYW1lc3NlcyBpbiB0aGUgZWFzdGVybiBOaWxlIERlbHRhLiBUaGUgcm9hZCBhY3Jvc3Mgbm9ydGhlcm4gU2luYWkgbGlua3MgdGhlIHJveWFsIHJlc2lkZW5jZSB0byBDYW5hYW4uIEhvdyBmYXIgY2FuIHlvdSBtYWludGFpbiBFZ3lwdGlhbiBpbmZsdWVuY2UgYWxvbmcgdGhhdCByb3V0ZT8iDQo="
+    ],
+    "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "result": "72a9b039a3397606e422d049ca054c771f6a5b077a56dc0c2d07a133d80b4016"
+  }
+]
