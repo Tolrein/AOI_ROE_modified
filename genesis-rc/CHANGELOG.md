@@ -2,6 +2,14 @@
 
 Wspólny changelog projektu. Zasady: każdy autor dopisuje wpisy na górze, pod najnowszą datą, w sekcji podpisanej swoim imieniem; nie edytujemy cudzych sekcji.
 
+## 2027-01-01 — Codex · izolacja obsady i NY Test + AutoTest
+
+- Zapis NY_TEST_1.rome potwierdził 1/19 prawidłowych tronów i 4/24 poprawne relacje. W logach występowały starsze pliki ANH, MAU, NBT, PAR i PON. Deskryptor izoluje setup/characters, a instalator przesłania te pięć plików i odrzuca obcą aktywną obsadę. ID pozostają sekwencyjne. Walidator sprawdza imię źródłowe i datę urodzenia niezależnie od ID.
+- WAS korzysta z ny_nineteenth_dynasty_heritage. Instalator pobiera modyfikatory z lokalnego BAR. THE_WORLD na ekranie wyboru wyświetla 1207 BCE. Plemiona zaczynają z ny_shevet bez ponownego ustawiania identycznego ustroju.
+- NY Test łączy wykrywanie archiwów Muse, instalację z kopią, uruchomienie Steam i sprawdzenie nowego ręcznego zapisu. Kod paczki nie jest wykonywany. NY AutoTest odczytuje monarch, rody, ojców, matki, małżeństwa i office_job. Raporty tekstowe i JSON. Instrukcja w diagnostics/README.md.
+- Testy silnika 2.0.5 bez grafiki dla N01, WAS, N10 oraz N11 z dodatkowym modem zawierającym konfliktowy 00_PON.txt. Zero przesunięć ID w próbie konfliktowej. W każdym zapisie 1693.2.1 zgodne 19/19 tronów, 130/130 postaci, 108/108 przypisań rodowych, 24/24 relacje, 12/12 ustrojów i dziedzictw plemion oraz XIX dynastia. 35/36 urzędów. W N10 zamiast Ili-ramu urząd starszego otrzymuje inna postać. Eksperymentalne wymuszanie nominacji nie jest aktywne. AI później zmienia urzędy i przynależność rodową. Asercje TAG_LIMIT nadal występują.
+- Nie sprawdzono graficznie lobby ani działania Steam od kliknięcia do zapisu. Starych zapisów nie migrujemy. Wymagana nowa kampania.
+
 ## 2026-12-31 — Codex · obsada, daty i grafiki po b427c91
 
 - Silnik przypisuje ID setup w kolejności ładowania. Plik 000_ny_genesis.txt zawiera ID 0–129, przeliczone odniesienia do rodziców, małżonków i władców. Nie pozostawiać starego ny_genesis.txt. Zmieniono też źródła eksportera World Forge. Usunięto błędne wymuszanie religii i kultury każdego kolejnego faraona. Merneptah ma je w setup.

@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 
-def finalize(out, root):
+def finalize(out, root, bar):
     def get(path):
         return out[Path(path)].decode('utf-8-sig').replace('\r\n','\n')
     def put(path,text):
@@ -47,3 +47,50 @@ def finalize(out, root):
     put(key,gui)
     key='localization/english/replace/ny_genesis_l_english.yml'
     put(key,get(key).replace("SCOPE.ScriptValue","GuiScope.SetRoot( InGameTopbar.GetPlayer.MakeScope ).ScriptValue"))
+    # Own the entire setup namespace. DLC may inject these even with BAR.
+    desc=Path('descriptor.mod')
+    out[desc]=(get(desc).rstrip()+'\nreplace_path="setup/characters"\n').encode()
+    for tag in ('ANH','MAU','NBT','PAR','PON'):
+        put('setup/characters/00_'+tag+'.txt','# Ancient vanilla cast intentionally excluded in Genesis.\n')
+    active=[p for p in out if p.parent==Path('setup/characters') and re.search(r'(?m)^\s*[^#\s]',get(p))]
+    if active != [Path('setup/characters/000_ny_genesis.txt')]:
+        raise ValueError(f'Unexpected character setup: {active}')
+    # BAR assigns this legacy key only to WAS. Preserve its balance modifiers.
+    put('localization/english/replace/ny_start_l_english.yml','''l_english:
+ THE_WORLD:0 "[GetDateString] Y.F.F. (1207 BCE)"
+ THE_WORLD_CATCHING_UP:0 "Catching up ([GetDateString] Y.F.F.)"
+ ny_nineteenth_dynasty_heritage:0 "Nineteenth Dynasty"
+ ny_nineteenth_dynasty_heritage_desc:0 "The Ramesside court governs Egypt from the eastern Delta. Merneptah must secure the frontiers and preserve the succession."
+''')
+    key='common/heritage/00_country_specific.txt'
+    source=(bar/key).read_text('utf-8-sig')
+    if source.count('eleventh_dynasty_heritage') != 1:
+        raise ValueError('Check WAS heritage after BAR update')
+    put(key,source.replace('eleventh_dynasty_heritage','ny_nineteenth_dynasty_heritage'))
+    key='setup/main/00_default.txt'
+    text,count=re.subn(r'(?m)(^N(?:0[1-9]|1[012]) = \{\n(?: family = \d+\n)* government = )settled_tribal_chiefdom',r'\g<1>ny_shevet',get(key))
+    if count!=12: raise ValueError(f'Expected twelve tribe governments, found {count}')
+    out[Path(key)]=text.encode('utf8')
+    for key in ['common/on_action/ny_genesis_opening.txt','common/scripted_effects/ny_bg_first_month.txt']:
+        put(key,get(key).replace('change_government = ny_shevet','if = { limit = { NOT = { government = ny_shevet } } change_government = ny_shevet }',1))
+
+
+def experimental_elder_override(get, put):
+    # Lab only. Not called by finalize: AI nominations supersede it.
+    # Identify the intended elder by his setup flag, not a savegame ID.
+    cast=Path('setup/characters/000_ny_genesis.txt')
+    text=get(cast)
+    ten=text.split('"N10"={',1)[1].split('"N11"={',1)[0]
+    if ten.count('give_office=office_elder')!=1: raise ValueError('N10 elder')
+    put(cast,text.replace(ten,ten.replace('give_office=office_elder','give_office=office_elder\n  set_variable = { name = ny_genesis_elder value = 1 }')))
+    key='common/on_action/ny_genesis_opening.txt'
+    put(key,get(key).replace(' effect = {',''' effect = {
+  if = {
+   limit = { tag = N10 current_date < 1693.2.1 }
+   every_character = { limit = { has_office = office_elder NOT = { has_variable = ny_genesis_elder } } remove_office = office_elder }
+   every_character = {
+    limit = { has_variable = ny_genesis_elder }
+    if = { limit = { NOT = { has_office = office_elder } } give_office = office_elder }
+    remove_variable = ny_genesis_elder
+   }
+  }''',1))
