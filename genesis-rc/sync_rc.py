@@ -34,6 +34,7 @@ def finalize(out, root, bar):
     # Both BAR and vanilla index load_0 ... load_10.
     directory=Path('gfx/loadingscreens')
     for i in range(11):
+        if i==9: continue  # Better UI menu uses the verified NY shepherd scene.
         data=(root/directory/f'load_{i%4}.dds').read_bytes()
         if not data.startswith(b'DDS '): raise ValueError(i)
         out[directory/f'load_{i}.dds']=data
@@ -73,6 +74,29 @@ def finalize(out, root, bar):
     out[Path(key)]=text.encode('utf8')
     for key in ['common/on_action/ny_genesis_opening.txt','common/scripted_effects/ny_bg_first_month.txt']:
         put(key,get(key).replace('change_government = ny_shevet','if = { limit = { NOT = { government = ny_shevet } } change_government = ny_shevet }',1))
+
+    # N10: keep the three clan representatives, appoint Yahleel's Abdi-Balu.
+    # Sered and Elon lose the cabinet seat at startup in 2.0.5.
+    cast='setup/characters/000_ny_genesis.txt'
+    text=get(cast)
+    start=text.index('"N10"={')
+    end=text.index('"N11"={',start)
+    ten=text[start:end]
+    old='family = c:N10.fam:ny_clan_n10_sered\n  give_office=office_elder'
+    new='family = c:N10.fam:ny_clan_n10_yahleel'
+    if ten.count('give_office=office_elder')!=1 or old not in ten:
+        raise ValueError('Review N10 appointment before installing')
+    ten=ten.replace(old,old.splitlines()[0])
+    marker='first_name="ny_bg_83"'
+    offset=ten.index(new,ten.index(marker))+len(new)
+    if '}' in ten[ten.index(marker):offset] or 'ny_bg_83:0 "Abdi-Balu"' not in get('localization/english/replace/ny_genesis_people_l_english.yml'):
+        raise ValueError('Expected Abdi-Balu of Yahleel')
+    put(cast,text[:start]+ten[:offset]+'\n  give_office=office_elder'+ten[offset:]+text[end:])
+    # Keep BAR's Egypt unification decision compatible with the new WAS heritage.
+    key='decisions/endgame_tags/form_one_egypt.txt'
+    decision=(bar/key).read_text('utf-8-sig')
+    if 'eleventh_dynasty_heritage' in decision:
+        put(key,decision.replace('eleventh_dynasty_heritage','ny_nineteenth_dynasty_heritage'))
 
 
 def experimental_elder_override(get, put):

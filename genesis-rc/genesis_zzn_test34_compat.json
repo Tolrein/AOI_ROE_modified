@@ -1,0 +1,44 @@
+[
+  {
+    "path": "common/scripted_effects/ny_bg_first_month.txt",
+    "source": "PREV",
+    "ops": [
+      "77u/bnlfYmdfZmlyc3RfbW9udGggPSB7Cg==",
+      [
+        1,
+        4
+      ],
+      "ICBpZiA9IHsgbGltaXQgPSB7IE5PVCA9IHsgZ292ZXJubWVudCA9IG55X3NoZXZldCB9IH0gY2hhbmdlX2dvdmVybm1lbnQgPSBueV9zaGV2ZXQgfQo=",
+      [
+        5,
+        11
+      ],
+      [
+        15,
+        18
+      ]
+    ],
+    "original": "53b4aa1917eac3fd2f1352196b583a2baee01e2c488b59e807a857210bf9dc48",
+    "result": "0ac86cd830a070f12e3f5d17664460b793e97d6769646bffcf7cbbee11c95620"
+  },
+  {
+    "path": "localization/english/ny_mizpah_l_english.yml",
+    "source": "PREV",
+    "ops": [
+      [
+        0,
+        40
+      ],
+      [
+        42,
+        51
+      ],
+      [
+        54,
+        91
+      ]
+    ],
+    "original": "13843900522651a6aa47491146d6ad012c733b27fad265c55b867825c5b4c344",
+    "result": "3a0670b15cbd4d6a462ac435d901f90e76c1bb3103e7f941470d1d8beb678144"
+  }
+]

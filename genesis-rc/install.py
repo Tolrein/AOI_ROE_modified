@@ -20,8 +20,10 @@ def render(spec,roots,output):
  return path,out
 def install(base,steam,dest,check=False):
  roots={'NY':base,'BAR':steam/'workshop/content/859580/2448788091','UI':steam/'workshop/content/859580/1845165876','IR':steam/'common/ImperatorRome/game'}
- spec=[]
- for f in sorted(Path(__file__).parent.glob('genesis*.json')):spec+=json.loads(f.read_text('utf-8-sig'))
+ spec,late=[],[]
+ for f in sorted(Path(__file__).parent.glob('genesis*.json')):
+  layer=late if f.name.startswith(('genesis_zzm_', 'genesis_zzn_')) else spec
+  layer.extend(json.loads(f.read_text('utf-8-sig')))
  target=dest/'NY_Genesis_RC'
  descriptor=target.with_suffix('.mod')
  if not check and (target.exists() or descriptor.exists()):raise FileExistsError('Istnieje juĹĽ NY_Genesis_RC. Wybierz inny katalog.')
@@ -32,6 +34,11 @@ def install(base,steam,dest,check=False):
   output[path]=data
  from sync_rc import finalize
  finalize(output,Path(__file__).parent,roots['BAR'])
+ # Apply Muse's full-file layers last, after RC setup normalization.
+ for entry in late:
+  path,data=render(entry,roots,output)
+  if digest(data)!=entry['result']:raise ValueError(path)
+  output[path]=data
  if not check:
   dest.mkdir(exist_ok=True,parents=True)
   stage=dest/('ny_build_'+uuid.uuid4().hex)

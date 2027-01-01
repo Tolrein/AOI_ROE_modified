@@ -2,6 +2,23 @@
 
 Wspólny changelog projektu. Zasady: każdy autor dopisuje wpisy na górze, pod najnowszą datą, w sekcji podpisanej swoim imieniem; nie edytujemy cudzych sekcji.
 
+## 2027-01-01 — Codex · integracja Muse test34
+
+- Muse AI dostarczył 23 warstwy genesis_zzm_*, dwa DDS i dzienniki CHANGELOG_konfederacja.md oraz CHANGELOG_shevet.md. Zachowane bajt w bajt. Instalator kończy normalizację Codexa przed zzm. Poprawki zgodności są w genesis_zzn_test34_compat.json i genesis_zzn_test34_engine.json. Po zmianie powiązanych plików trzeba sprawdzić kontekst i odnowić PREV po porównaniu treści.
+- Zachowano miesięczny pulse Muse. Korekty obejmują wymuszanie religii i rządu WAS, lokalizację Micpy (300 p.n.e.), duplikaty tekstów, znaczniki obrony, modyfikatory Meroz i rejestrację opinii. Warunek Leave w ny_conf_tab_leave sprawdza udział po stronie obrońców także w innych wojnach. Do próby w aktywnej wojnie.
+- Zabulon otrzymuje starszego Abdi-Balu (83, Yahleel) zamiast Ili-ramu (81). Obaj pozostają w obsadzie. Spójna nominacja w źródle edytora World Forge. Poprawiono odwołanie do dziedzictwa Egiptu w decyzji zjednoczenia.
+- NY_Test integruje scenariusze i znaczniki Muse NY_EventTester, raport logu i CSV dla pojedynczego zapisu. Brak wartości nie oznacza zera.
+- genesis_zzn_test34_runtime.json zabezpiecza odczyt Trust, inicjuje licznik przed zwiększeniem i ogranicza obserwację obrony do plemion z inicjalizacją ny_era_seed. NY_EventTester.bat obsługuje --scenariusze przed odczytem zapisu.
+- NY_Test z grafiką, N10, autozapis 1693.2.1. Abdi-Balu 83 potwierdzony, 36/36 urzędów, 19/19 tronów, 130/130 postaci, 108/108 rodów i 24/24 powiązań. W drugiej próbie 0 zamiast 2178 błędów linii 166–168 panelu. Brak Trust/Ready i ny_bg_checked na pierwszym zapisie N01–N12. Sprawdzić kolejny pulse i ny_conf_seat poza Izraelem (F9K) oraz raise_legion w sumerian_revolt_start_effect. Nie potwierdzono pełnego przebiegu konfederacji.
+- TAG_LIMIT nadal otwarty. Próba kontrolna 2.0.5 bez modów również dała asercję. Podnoszenie limitu nie usunęło błędu. Pozostawiono 4096 i raportowanie.
+- Kolejny etap Historical Atlas obejmie historyczność mapy 1207 p.n.e., pozycje REVIEW i balans Egiptu. Do weryfikacji pozostają punktacja Covenant Vassalage, podwójna kategoria akcji, wojny, głosowania i przebiegi 5–10 lat.
+
+## 2027-01-01 — Codex · automatyczna kampania i menu (lokalnie)
+
+- NY_Test_Auto.exe otwiera launcher przez Steam i uruchamia własną kampanię. Analiza pierwszego autozapisu, zamknięcie testowej gry, raport i zachowanie ścieżki ręcznej.
+- Graficzna próba N01 1693.2.1 w Imperator 2.0.5 potwierdziła 19/19 tronów i 35/36 urzędów. Pozostają N10 i TAG_LIMIT.
+- Przywrócono scenę z pasterzem w load_9.dds. Instalator pomija ten slot podczas rotacji.
+
 ## 2027-01-01 — Codex · izolacja obsady i NY Test + AutoTest
 
 - Zapis NY_TEST_1.rome potwierdził 1/19 prawidłowych tronów i 4/24 poprawne relacje. W logach występowały starsze pliki ANH, MAU, NBT, PAR i PON. Deskryptor izoluje setup/characters, a instalator przesłania te pięć plików i odrzuca obcą aktywną obsadę. ID pozostają sekwencyjne. Walidator sprawdza imię źródłowe i datę urodzenia niezależnie od ID.

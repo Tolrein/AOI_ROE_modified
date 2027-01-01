@@ -135,6 +135,12 @@ class App:
             self.log("Zapis "+str(save))
             text=read_save(save)
             result=audit(text,MOD)
+            from NY_EventTester import snapshot
+            log=Path.home()/'Documents/Paradox Interactive/Imperator/logs/error.log'
+            folder=LOGDIR/datetime.now().strftime('manual_%Y%m%d_%H%M%S_%f')
+            folder.mkdir()
+            result['events']=snapshot(text,log.read_text('utf8',errors='replace') if log.exists() else '',folder,result['date'])
+            for line in result['events']:self.log(line)
             self.log("Data "+result['date']+" • porównanie ze startem. Późniejsze migracje, zgony i nominacje mogą zmienić wynik.")
             self.root.after(0,lambda:[self.table.delete(i) for i in self.table.get_children()])
             for row in result['rows']:

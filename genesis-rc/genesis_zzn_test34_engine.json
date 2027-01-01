@@ -1,0 +1,87 @@
+[
+  {
+    "path": "common/scripted_effects/ny_conf_defense.txt",
+    "source": "PREV",
+    "ops": [
+      "77u/IyBNb250aGx5IHdhdGNoLCBjYWxsZWQgZnJvbSBueV9iZ19maXJzdF9tb250aCBmb3IgZXZlcnkgY291bnRyeS4K",
+      [
+        1,
+        7
+      ],
+      "ICAgICAgICBpZiA9IHsgbGltaXQgPSB7IE5PVCA9IHsgbnlfY29uZl9oYXNfc2hvZmV0ID0geWVzIH0gTk9UID0geyBoYXNfdmFyaWFibGUgPSBueV93YXJfbGVhZGVyX3JhaXNlZCB9IGFueV9pbl9saXN0ID0geyB2YXJpYWJsZSA9IG55X2NvbmZfcm9sbCBueV9lcmFfcm9sbF9tZW1iZXIgPSB5ZXMgd2FyID0geWVzIH0gfQogICAgICAgICAgICBzZXRfdmFyaWFibGUgPSB7IG5hbWUgPSBueV93YXJfbGVhZGVyX3JhaXNlZCB2YWx1ZSA9IDEgfQo=",
+      [
+        9,
+        11
+      ],
+      "ICAgICAgICBpZiA9IHsgbGltaXQgPSB7IG55X2NvbmZfaGFzX3Nob2ZldCA9IHllcyB9IHJlbW92ZV92YXJpYWJsZSA9IG55X3dhcl9sZWFkZXJfcmFpc2VkIH0K",
+      [
+        12,
+        198
+      ]
+    ],
+    "original": "d4b419af9f6947d7dc08ae1c89257ada2e98aee21ae384cca5cdbea1d485ae29",
+    "result": "0bfe0bb5b979543e7ac2a8599b537fb8d8ae01363e9cb385ebd69406d5e38e62"
+  },
+  {
+    "path": "common/modifiers/ny_defense_modifiers.txt",
+    "source": "PREV",
+    "ops": [
+      "77u/bnlfbWVyb3pfY3Vyc2UgPSB7Cg==",
+      [
+        1,
+        2
+      ],
+      "ICAgIGdsb2JhbF9wb3B1bGF0aW9uX2hhcHBpbmVzcyA9IC0wLjA1CiAgICBnbG9iYWxfdW5yZXN0ID0gMQogICAgbGV2eV9zaXplX211bHRpcGxpZXIgPSAtMC4xCg==",
+      [
+        5,
+        6
+      ]
+    ],
+    "original": "5d54090bec169c62a5aed8cda6aff64fa4a51c2fffbad57afc74821dfbbd9823",
+    "result": "8c4a5e662b05ba0af5f08b469d0a32e0a534953d82c3646397afa9788d617a48"
+  },
+  {
+    "path": "events/ny_conf_defense.txt",
+    "source": "PREV",
+    "ops": [
+      [
+        0,
+        69
+      ],
+      "ICAgICAgICBhZGRfY291bnRyeV9tb2RpZmllciA9IHsgbmFtZSA9IG55X21lcm96X2N1cnNlIGR1cmF0aW9uID0gMTgwIH0K",
+      [
+        70,
+        209
+      ]
+    ],
+    "original": "ecb47dec97aa58ca1db8df81e5cad8f3b4580144c763be2a510a613d3b524459",
+    "result": "5f396ab8ad73bac38bc7626832c9864d3d01b3a6b5d9720d531d84a7da1703d9"
+  },
+  {
+    "path": "common/opinions/ny_defense_opinions.txt",
+    "source": "",
+    "ops": [
+      "77u/bnlfcmVmdXNlZF9zdW1tb25zID0gewogICAgdmFsdWUgPSAtMjUKICAgIHllYXJseV9kZWNheSA9IDEyLjUKfQo="
+    ],
+    "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "result": "7c7883e2e9c0d4f28e3bc7657e872aa681cae3998c4232058166aa95727dc6ef"
+  },
+  {
+    "path": "common/scripted_guis/ny_conf_diplomacy.txt",
+    "source": "PREV",
+    "ops": [
+      "77u/bnlfY29uZl9kaXBfb3duID0gewo=",
+      [
+        1,
+        80
+      ],
+      "IGlzX3ZhbGlkID0geyBueV9jb25mX3RydWVfbWVtYmVyID0geWVzIE5PVCA9IHsgYW55X2N1cnJlbnRfd2FyID0geyBhbnlfd2FyX2RlZmVuZGVyID0geyB0aGlzID0gcm9vdCB9IH0gfSB9Cg==",
+      [
+        81,
+        91
+      ]
+    ],
+    "original": "92ed7c1f60aa6e721eff06fd96ffaf9f98e8a5fdc0d5e8c5d898d055092fa02a",
+    "result": "cfb849527492707b59c814f3bcb227839e5a144eff844046de42f129bca0b7e3"
+  }
+]

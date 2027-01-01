@@ -1,0 +1,53 @@
+[
+  {
+    "path": "common/scripted_guis/ny_conf_representation.txt",
+    "source": "PREV",
+    "ops": [
+      [
+        0,
+        165
+      ],
+      "bnlfZ3VpX3RydXN0X2xvdyA9IHsgc2NvcGUgPSBjb3VudHJ5IGlzX3Nob3duID0geyBoYXNfdmFyaWFibGUgPSBueV9lcmFfdHJ1c3QgdmFyOm55X2VyYV90cnVzdCA8IDM1IH0gfQpueV9ndWlfdHJ1c3RfbWlkID0geyBzY29wZSA9IGNvdW50cnkgaXNfc2hvd24gPSB7IGhhc192YXJpYWJsZSA9IG55X2VyYV90cnVzdCB2YXI6bnlfZXJhX3RydXN0ID49IDM1IHZhcjpueV9lcmFfdHJ1c3QgPCA2NSB9IH0KbnlfZ3VpX3RydXN0X2hpZ2ggPSB7IHNjb3BlID0gY291bnRyeSBpc19zaG93biA9IHsgaGFzX3ZhcmlhYmxlID0gbnlfZXJhX3RydXN0IHZhcjpueV9lcmFfdHJ1c3QgPj0gNjUgfSB9Cg==",
+      [
+        168,
+        169
+      ]
+    ],
+    "original": "c2b5e1d1d2376c2edbaaef7c2928505ee22d5feb116b0afa9b0179306e3d2716",
+    "result": "58eff67be7e1f4481a14c56011d307b7ae1fc8ab2ef6d16a2313448e2ea520d5"
+  },
+  {
+    "path": "common/scripted_effects/ny_bg_first_month.txt",
+    "source": "PREV",
+    "ops": [
+      [
+        0,
+        12
+      ],
+      "IGlmID0geyBsaW1pdCA9IHsgbnlfaXNfaXNyYWVsX3RyaWJlID0geWVzIH0KICBueV9lcmFfc2VlZCA9IHllcwogIG55X2NvbmZfZGVmZW5zZV93YXRjaCA9IHllcwogfQo=",
+      [
+        13,
+        14
+      ]
+    ],
+    "original": "0ac86cd830a070f12e3f5d17664460b793e97d6769646bffcf7cbbee11c95620",
+    "result": "1a66492366b614dc86a3a06d6e1db432a5cce07d342ca1c8da14c755d4307a31"
+  },
+  {
+    "path": "common/scripted_effects/ny_conf_defense.txt",
+    "source": "PREV",
+    "ops": [
+      [
+        0,
+        6
+      ],
+      "ICAgICAgICBpZiA9IHsgbGltaXQgPSB7IE5PVCA9IHsgaGFzX3ZhcmlhYmxlID0gbnlfbW9udGhfY291bnRlciB9IH0gc2V0X3ZhcmlhYmxlID0geyBuYW1lID0gbnlfbW9udGhfY291bnRlciB2YWx1ZSA9IDAgfSB9Cg==",
+      [
+        6,
+        198
+      ]
+    ],
+    "original": "0bfe0bb5b979543e7ac2a8599b537fb8d8ae01363e9cb385ebd69406d5e38e62",
+    "result": "29f52e3c6acec40a449a137ac5ec47e14f2bab4c14923ffe03c4083234aead1d"
+  }
+]

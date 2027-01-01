@@ -193,7 +193,8 @@ const CharacterForge=(()=>{
    for(const p of attrs)lines.push('add_'+p+'='+x[p])
    for(const t of x.traits)lines.push('add_trait='+t)
    const office=({starszy:'office_elder','dowódca':'office_warchief','kapłan':'office_high_priest'})[x.office]
-   if(office && /^N(0[1-9]|1[0-2])$/.test(k) && !(x.death_bce>=1207) && !(out[k]||[]).some(row=>row.includes('give_office='+office+'\n')))lines.push('give_office='+office)
+   const selectedElder = k!=='N10'||office!=='office_elder'||x.character_id==='ny_ny_clan_n10_yahleel'||!live.some(y=>y.country_tag===k&&y.character_id==='ny_ny_clan_n10_yahleel'&&y.office==='starszy'&&!(y.death_bce>=1207))
+   if(selectedElder && office && /^N(0[1-9]|1[0-2])$/.test(k) && !(x.death_bce>=1207) && !(out[k]||[]).some(row=>row.includes('give_office='+office+'\n')))lines.push('give_office='+office)
    if(x.office==='ruler'&&!(x.death_bce>=1207))lines.push('c:'+k+'={ set_as_ruler=char:'+j+' }')
    ;(out[k]??=[]).push(' '+j+'={\n  '+lines.join('\n  ')+'\n }')
   }
