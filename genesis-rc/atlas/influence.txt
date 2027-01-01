@@ -1,0 +1,15 @@
+﻿ny_delta_tribute = {
+    subject_pays = subject_pays_tributary
+    joins_overlord_in_war = no
+    protected_when_attacked = no
+    has_overlords_ruler = no
+    can_be_integrated = no
+    costs_diplomatic_slot = no
+    subject_can_cancel = yes
+    has_limited_diplomacy = no
+    allow = {
+        OR = { tag = ALN tag = ASD tag = MGD tag = GUB tag = KMD }
+        scope:future_overlord = { tag = WAS is_subject = no }
+    }
+    diplo_chance = { base = { offset = -80 } }
+}

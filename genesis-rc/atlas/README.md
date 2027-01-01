@@ -2,6 +2,8 @@
 
 Gałąź ny-historical-atlas startuje z ny-genesis-1.0-rc 8d673c5. Muse rozwija warstwy genesis_zzm_* na dotychczasowej gałęzi. Codex utrzymuje katalog atlas i genesis_zzh_atlas_*.json. Instalator ładuje zzh przed normalizacją i przed zzm. Nie dodawać tu plików przejętych przez Muse. Sprawdzić wynik obu kompilacji przed integracją. Brak zmian w aktywnej instalacji i głównym changelogu Muse.
 
+Aktualne zmiany, wyniki i polecenia zawiera [etap 02](STAGE_02.md). Poniżej archiwalny stan pierwszej iteracji.
+
 ## Egipt i południowy Lewant
 
 | Ośrodek | Stan scenariusza | Decyzja dla etapu 01 |
@@ -28,6 +30,6 @@ Uruchomić z genesis-rc po kompilacji bazowej RC i osobnej kompilacji Atlasu. Da
 python atlas/atlas.py <mod_atlas> <BAR_territories.csv> <katalog_wyników> --base <mod_RC>
 ```
 
-Opcja --layer odtwarza warstwę z atlas/egypt.yml. Eksport countries.csv obejmuje państwa terytorialne z own_control_core, territories.csv porównuje setup_owner BAR z RC, protected.csv oznacza ziemie plemion. UNREVIEWED oznacza brak pełnego audytu w Atlasie, zachowujemy wcześniejsze oceny Genesis w osobnych danych.
+Od etapu 02 generatorem warstwy jest model.py. Eksport countries.csv obejmuje państwa terytorialne z own_control_core, territories.csv porównuje setup_owner BAR z RC, protected.csv oznacza ziemie plemion. UNREVIEWED oznacza brak pełnego audytu w Atlasie, zachowujemy wcześniejsze oceny Genesis w osobnych danych.
 
 Wynik statyczny dla 8d673c5 i etapu 01: 665 państw, 5396 przypisanych terytoriów, 17 zależności bez cykli i brakujących państw, wszystkie stolice u właścicieli. 231 plików identycznych, jedna nowa lokalizacja. Nie wykonano testu graficznego lobby ani symulacji. docs/DESIGN_BIBLE.md wskazany w AGENTS.md nie występuje w bazowej rewizji.

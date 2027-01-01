@@ -1,5 +1,5 @@
 """Read the compiled 1207 setup. Write research tables outside the mod."""
-import argparse, csv, re, hashlib, base64, json
+import argparse, csv, re, hashlib
 from pathlib import Path
 from collections import Counter
 ROOT=Path(__file__).resolve().parent
@@ -10,11 +10,25 @@ def write(path,cols,rows):
         out=csv.writer(f)
         out.writerow(cols)
         out.writerows(rows)
-def layer():
-    data=(ROOT/'egypt.yml').read_bytes()
-    if not data.startswith(b'\xef\xbb\xbf'):raise ValueError('BOM')
-    spec=dict(path='localization/english/replace/ny_atlas_1207_l_english.yml',source='',ops=[base64.b64encode(data).decode()],original=hashlib.sha256(b'').hexdigest(),result=hashlib.sha256(data).hexdigest())
-    (ROOT.parent/'genesis_zzh_atlas_01.json').write_text(json.dumps([spec],indent=2)+'\n','utf8')
+from model import change,SOFT,HARD,SETUP,SUB,LOC
+def validate(base,mod,deps):
+    def manifest(root):
+        return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).digest() for p in root.rglob('*') if p.is_file()}
+    before,after=manifest(base),manifest(mod)
+    changed={k for k in before.keys()|after.keys() if before.get(k)!=after.get(k)}
+    if changed!={LOC,SUB,SETUP}:raise ValueError(('Unexpected diff',changed))
+    if change((base/SETUP).read_bytes())[0]!=(mod/SETUP).read_bytes():raise ValueError('Setup outside approved treaty changes')
+    for path,filename in [(LOC,'egypt.yml'),(SUB,'influence.txt')]:
+        if (mod/path).read_bytes()!=(ROOT/filename).read_bytes():raise ValueError(path)
+    if {t:k for t,(parent,k) in deps.items() if parent=='WAS'}!={**dict.fromkeys(SOFT,'ny_delta_tribute'),**dict.fromkeys(HARD,'tributary')}:raise ValueError('Egyptian treaties')
+    if LOCK & set(deps):raise ValueError('Tribe is a subject')
+    script=read(mod/SUB)
+    if set(re.findall(r'tag = (\w+)',script))!=set(SOFT)|{'WAS'}:raise ValueError('Scope')
+    for k in ['protected_when_attacked = no','has_limited_diplomacy = no','subject_can_cancel = yes','joins_overlord_in_war = no','can_be_integrated = no']:
+        if script.count(k)!=1:raise ValueError(k)
+    keys=re.findall(r'(?m)^ (\w+):0 "[^"\n]+"$',read(mod/LOC))
+    if len(keys)!=len(set(keys)) or len(keys)!=len(read(mod/LOC).splitlines())-1:raise ValueError('Localization')
+
 def scan(mod):
     text=re.sub(r'#.*','',read(mod/'setup/main/00_default.txt'))
     states={};owners={}
@@ -53,26 +67,36 @@ def run(mod,territories,out,base):
             if node in seen:raise ValueError(('cycle',child))
             seen.add(node);node=deps[node][0]
     print('Dependencies',len(deps),'outside territorial list',sorted(({x[0] for x in deps.values()}|deps.keys())-states.keys())[:12])
+    reviewed={**dict.fromkeys(SOFT,'DELTA_TRIBUTE'),**dict.fromkeys(HARD,'KEEP_PROTECTION'),
+              'WAS':'KEEP_CAPITAL_REVISE_TREATIES','HTT':'KEEP_CORE_REVIEW_VASSALS',
+              'ASR':'KEEP_CORE_REVIEW_RULER','BBL':'KEEP_CORE_REVIEW_EAST',
+              'SUS':'KEEP_CORE_REVIEW_DYNASTY','GZR':'KEEP_AUTONOMY','JSM':'KEEP_AUTONOMY'}
     for tag,row in states.items():
+        if tag in reviewed:row[6]=reviewed[tag]
         row.extend(deps.get(tag,('','')))
-    if base:
-        def static(root):
-            return {p.relative_to(root):hashlib.sha256(p.read_bytes()).digest() for p in root.rglob('*') if p.is_file() and p.name!='ny_atlas_1207_l_english.yml'}
-        if static(base)!=static(mod):raise ValueError('Unexpected changes beyond atlas localization')
-        if (mod/'localization/english/replace/ny_atlas_1207_l_english.yml').read_bytes()!=(ROOT/'egypt.yml').read_bytes():raise ValueError('Wrong localization')
+    if (set(deps)|{x[0] for x in deps.values()})-states.keys():raise ValueError('Missing country')
+    if base:validate(base,mod,deps)
+    if any(owners.get(r[1])!=t for t,r in states.items()):raise ValueError('Capital outside ownership')
     with territories.open(encoding='utf-8-sig') as f:bar={a['id']:a for a in csv.DictReader(f)}
     if owners.keys()-bar.keys():raise ValueError('Unknown IDs')
+    observed={'4287':'N01','4152':'N02','4255':'N04','4252':'N11'}
+    for i,tag in observed.items():
+        if owners.get(i,tag)!=tag:raise ValueError(('Reserved after first month',i,tag))
     out.mkdir(parents=True,exist_ok=True)
+    write(out/'reserved_after_start.csv',['id','observed_tag'],sorted(observed.items()))
+    borders=Counter()
+    for i,tag in owners.items():
+        for j in bar[i]['neighbors'].split():
+            if j in owners and owners[j]!=tag:
+                borders[tag,owners[j]]+=1
+    write(out/'frontiers.csv',['power','neighbor','adjacencies','neighbor_overlord'],([t,n,borders[t,n],deps.get(n,('',''))[0]] for t,n in sorted(borders) if t in {'WAS','HTT','ASR','BBL','SUS'}))
     write(out/'countries.csv',['tag','capital','count','government','culture','religion','atlas_review','overlord','subject_type'],sorted(states.values()))
     write(out/'territories.csv',['id','BAR_name','BAR_area','BAR_owner','RC_owner','capital','locked'],([i,bar[i]['name'],bar[i]['area'],bar[i]['setup_owner'],owners.get(i,''),int(i==states[owners[i]][1]) if i in owners else '',int(owners.get(i) in LOCK)] for i in sorted(bar,key=int)))
     write(out/'protected.csv',['id','owner','capital'],([i,t,states[t][1]] for i,t in sorted(owners.items()) if t in LOCK))
-    if any(owners.get(r[1])!=t for t,r in states.items()):raise ValueError('Capital outside ownership')
-    print(len(states),len(owners),sum(t in LOCK for t in owners.values()),'capital issues',[(t,r[1]) for t,r in states.items() if owners.get(r[1])!=t][:15])
+    print(len(states),len(owners),sum(t in LOCK for t in owners.values()),'capital issues 0')
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     for arg in ['mod','territories','out']:p.add_argument(arg,type=Path)
     p.add_argument('--base',type=Path)
-    p.add_argument('--layer',action='store_true')
     a=p.parse_args()
-    if a.layer:layer()
     run(a.mod,a.territories,a.out,a.base)
