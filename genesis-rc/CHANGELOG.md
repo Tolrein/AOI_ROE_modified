@@ -2,6 +2,15 @@
 
 Wspólny changelog projektu. Zasady: każdy autor dopisuje wpisy na górze, pod najnowszą datą, w sekcji podpisanej swoim imieniem; nie edytujemy cudzych sekcji.
 
+## 2027-01-02 — Claude Code · Religia C, etapy i dane plemion
+
+- Nechusztan (Juda, Symeon, etapy I–II) i Dagan jako regionalna ekonomia Judy i Asera. Wszystkie bóstwa mają nazwę hebrajską, tłumaczenie angielskie i źródło w catalog.json.
+- Etap I jest bardziej pogański: co najmniej dwa kulty lokalne i najwyżej jeden epitet Jahwe w każdym panteonie startowym. Etap II daje Jahwe ponad połowę udziałów wierzeń.
+- Reforma Odnowienie przymierza: decyzja, scripted GUI dla panelu, postęp miesięczny, wydarzenia i wymiana niedozwolonych kultów przy przejściu etapów.
+- Dane państwa: arcykapłan, wierność, centralizacja, udziały, praktyki, sanktuarium, Arka, Lewici. Nazwy w religion_core/DANE_PANELU.md.
+- ny_rel_tribe obejmuje każde państwo ny_yahweh, więc buntownicy też mogą wybierać bóstwa.
+- audit.py sprawdza stan religii przez religion.py. stage_lab.py testuje etapy II–IV w silniku bez grafiki. Wyniki i ograniczenia w religion_core/README.md.
+
 ## 2027-01-02 — Codex · Ikony religii v3
 
 - Zaktualizowano Anat i Jareach. Pozostałe 25 ikon jest zgodnych pikselowo z v3. Oryginał panelu Better UI przekazany w lokalnym ZIP poza repozytorium.
