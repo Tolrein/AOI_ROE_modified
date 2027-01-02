@@ -1,0 +1,24 @@
+[
+  {
+    "path": "common/on_action/00_monthly_country.txt",
+    "source": "PREV",
+    "ops": [
+      [
+        0,
+        17
+      ],
+      [
+        18,
+        27
+      ],
+      "CQlueV90cmliYWxfZmFtaWx5X2ZhbGxfcHVsc2UNCg==",
+      [
+        27,
+        33
+      ],
+      "DQojIFRoZSBzZXR1cCBnaXZlcyBOMDEtTjEyIG1vcmUgY2xhbnMgdGhhbiB0aGUgZW5naW5lIGxpbWl0LiBLZWVwIHRoZW0gYWxsLg0KIyBFdmVyeSBvdGhlciB0cmliZSBrZWVwcyB0aGUgb3JpZ2luYWwgbW9udGhseSBjaGVjay4NCm55X3RyaWJhbF9mYW1pbHlfZmFsbF9wdWxzZSA9IHsNCgl0cmlnZ2VyID0geyBOT1QgPSB7IG55X2lzX2lzcmFlbF90cmliZSA9IHllcyB9IH0NCglldmVudHMgPSB7DQoJCWZhbWlseV9ldmVudHMuNyAjVHJpYmFsIGZhbWlseSBmYWxsDQoJfQ0KfQ0K"
+    ],
+    "original": "e140f7cba72172e2382d6184b021661767fca532e160656b64e1fb41b8c5f6d9",
+    "result": "ab311994d1d3e1ca3f63c75929419e6ebb0a3c67deb563f3e26ae449918320c8"
+  }
+]

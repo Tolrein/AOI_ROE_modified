@@ -6,7 +6,8 @@ Wspólny changelog projektu. Zasady: każdy autor dopisuje wpisy na górze, pod 
 
 - Setup daje plemionom do 8 rodów przy limicie 3 dla państw tej rangi. Miesięczne family_events.7 usuwa po jednym rodzie z plemienia, a wygnana głowa rodu traci urząd. Wyjaśnia to wszystkie różnice rodów i urzędów z 1693.3.1 poza arcykapłanem N11.
 - Nowy diagnostics/roster_diff.py podaje w CSV i JSON wartość oczekiwaną, odczytaną, dowód, klasyfikację i przyczynę oraz porównuje dwie kampanie. NY_Test dołącza ten wynik do raportu. Jedenaście testów w test_roster.py. audit.py bez zmian.
-- Analiza istniejących zapisów, bez uruchamiania gry i bez przebudowy EXE. Scenariusz bez zmian, propozycja poprawki w CLAUDE_001.md.
+- Za zgodą Michała warstwa genesis_zzn_tribal_clans.json wyłącza family_events.7 dla N01–N12. Pozostałe plemiona zachowują miesięczną kontrolę liczby rodów. Setup, limity i pliki BAR bez zmian. Utraconych już rodów nie przywraca.
+- Kompilacja próbna różni się od religion02 jednym plikiem, 00_monthly_country.txt. Poprawki nie sprawdzono jeszcze w grze. EXE bez przebudowy.
 
 ## 2027-01-02 — Codex · Religia C, etap 1
 

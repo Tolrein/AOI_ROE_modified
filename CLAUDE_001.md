@@ -95,18 +95,19 @@ Kod wyjścia 1 oznacza różnice, jak w `audit.py`.
 | Zapis lutowy seed38c | 144/144 |
 | Zapis 1695.1.1 atlasFive | 111 zgodnych, 33 różnice, zgodny z audytem |
 
-## Propozycja poprawki scenariusza, do osobnej zgody
+## Poprawka scenariusza, zaakceptowana przez Michała 2027-01-02
 
-Niczego w scenariuszu nie zmieniłem. Zalecam wyłączyć `family_events.7` dla N01–N12 w `common/on_action/00_monthly_country.txt`, który NY już nadpisuje: usunąć wpis z listy i wywoływać zdarzenie z warunkiem wykluczającym plemiona. Trzeba sprawdzić w grze, czy wywołanie przez `trigger_event` zachowuje warunki zdarzenia.
+Warstwa `genesis-rc/genesis_zzn_tribal_clans.json` przenosi `family_events.7` z listy zdarzeń do osobnej akcji `ny_tribal_family_fall_pulse` z warunkiem `NOT = { ny_is_israel_tribe = yes }`. Ten sam układ, czyli akcja z własnym warunkiem wywoływana z `monthly_country_pulse`, stosuje już gra. Warunki samego zdarzenia pozostają bez zmian, a inne państwa zachowują się jak dotąd.
 
-- Podniesienie `FAMILY_COUNT_*` zadziała globalnie i spowoduje tworzenie nowych rodów w innych państwach, więc go nie zalecam.
-- Ograniczenie setup do 3 rodów usuwa problem, ale kosztem danych historycznych.
-- Dan (N05) wymaga osobnej decyzji: drugi i trzeci ród albo wyłączenie `family_events.6`.
+- Kompilacja próbna przechodzi i różni się od bazy religion02 tylko plikiem `00_monthly_country.txt`.
+- Poprawki nie sprawdzono jeszcze w grze.
+- Podniesienie `FAMILY_COUNT_*` odrzucono, bo tworzyłoby nowe rody w innych państwach.
+- Dan (N05) nadal dostaje dwa rody z nazwami obcych plemion przez `family_events.6`. To wymaga osobnej decyzji.
 
 ## Ograniczenia i dalsze próby
 
 - Nie uruchomiono NY_Test z grą ani nie przebudowano EXE. Integrację sprawdzono importem modułów i testami funkcji raportu.
 - Późne zapisy mogą tracić ślady. W atlasFive N08 Ili-shalim ma `PRZYCZYNA_NIEUSTALONA`, bo znacznika upadku rodu już nie ma.
 - Zapis atlasFive porównano z bazą seed38, a nie z jego własną.
-- Po akceptacji poprawki: nowa kampania do 1693.6.1 i 1694.1.1, oczekiwane 57 rodów z setup, kontrola lojalności i obsady przy liczbie rodów ponad limit.
+- Do sprawdzenia poprawki: nowa kampania do 1693.6.1 i 1694.1.1, oczekiwane 57 rodów z setup, kontrola lojalności i obsady przy liczbie rodów ponad limit.
 - Dla Eleazara: dzienne zapisy od 1693.1.31 do 1693.2.2, także po wyłączeniu `family_events.7`.
