@@ -1,0 +1,357 @@
+id,bar_area,bar_region,new_area,region,english,neighbors
+1420,gaza_area,canaan_region,gaza_area,3,Gaza,4308
+3575,petra_area,moab_and_edom_region,petra_area,5,Edom Highlands,3928 3969 4392 4399
+3872,sigata_area,phoenicia_region,sigata_area,0,Sigata,3873 3875
+3873,sigata_area,phoenicia_region,sigata_area,0,Sigata,3872 3874 3875
+3874,sigata_area,phoenicia_region,sigata_area,0,Sigata,3873 3875 3879 3880
+3875,sigata_area,phoenicia_region,sigata_area,0,Sigata,3872 3873 3874 3876 3880 3885
+3876,sigata_area,phoenicia_region,sigata_area,0,Sigata,3875 3877 3885
+3877,sigata_area,phoenicia_region,sigata_area,0,Sigata,3876 3884 3885
+3879,sigata_area,phoenicia_region,sigata_area,0,Sigata,3874 3880 3881
+3880,sigata_area,phoenicia_region,sigata_area,0,Sigata,3874 3875 3879 3881 3885 3886
+3881,sigata_area,phoenicia_region,sigata_area,0,Sigata,3879 3880 3882 3886
+3882,gubla_area,phoenicia_region,gubla_area,0,Byblos,3881 3883 3886 3888
+3883,gubla_area,phoenicia_region,gubla_area,0,Byblos,3882 3888 3889 3891 3892
+3884,gubla_area,phoenicia_region,gubla_area,0,Byblos,3877 3885 3887 3888
+3885,sigata_area,phoenicia_region,sigata_area,0,Sigata,3875 3876 3877 3880 3884 3886 3888
+3886,gubla_area,phoenicia_region,gubla_area,0,Byblos,3880 3881 3882 3885 3888
+3887,gubla_area,phoenicia_region,gubla_area,0,Byblos,3884 3888 3889
+3888,gubla_area,phoenicia_region,gubla_area,0,Byblos,3882 3883 3884 3885 3886 3887 3889
+3889,gubla_area,phoenicia_region,gubla_area,0,Byblos,3883 3887 3888 3890 3891
+3890,gubla_area,phoenicia_region,gubla_area,0,Byblos,3889 3891 3894 3895
+3891,gubla_area,phoenicia_region,gubla_area,0,Byblos,3883 3889 3890 3892 3895
+3892,gubla_area,phoenicia_region,gubla_area,0,Byblos,3883 3891 3895
+3893,beirut_area,phoenicia_region,beirut_area,0,Beirut,3894 3896
+3894,beirut_area,phoenicia_region,beirut_area,0,Beirut,3890 3893 3895 3896 3898
+3895,gubla_area,phoenicia_region,gubla_area,0,Byblos,3890 3891 3892 3894 3897 3898
+3896,beirut_area,phoenicia_region,beirut_area,0,Beirut,3893 3894 3898 3900
+3897,beirut_area,phoenicia_region,beirut_area,0,Beirut,3895 3898 3899
+3898,beirut_area,phoenicia_region,beirut_area,0,Beirut,3894 3895 3896 3897 3899 3900
+3899,beirut_area,phoenicia_region,beirut_area,0,Beirut,3897 3898 3900 3901 3902
+3900,beirut_area,phoenicia_region,beirut_area,0,Beirut,3896 3898 3899 3901
+3901,beirut_area,phoenicia_region,beirut_area,0,Beirut,3899 3900 3902 3903
+3902,beirut_area,phoenicia_region,beirut_area,0,Beirut,3899 3901 3903 3906
+3903,beirut_area,phoenicia_region,beirut_area,0,Beirut,3901 3902 3905 3906
+3905,sidon_area,phoenicia_region,sidon_area,0,Sidon,3903 3906 3908 3911
+3906,sidon_area,phoenicia_region,sidon_area,0,Sidon,3902 3903 3905 3907 3911
+3907,sidon_area,phoenicia_region,sidon_area,0,Sidon,3906 3911 3912 3913
+3908,sidon_area,phoenicia_region,sidon_area,0,Sidon,3905 3910 3911 3983
+3910,sidon_area,phoenicia_region,sidon_area,0,Sidon,3908 3911 3912 3983 3984
+3911,sidon_area,phoenicia_region,sidon_area,0,Sidon,3905 3906 3907 3908 3910 3912
+3912,sidon_area,phoenicia_region,sidon_area,0,Sidon,3907 3910 3911 3913 3984 3985
+3913,sidon_area,phoenicia_region,sidon_area,0,Sidon,3907 3912 3964 3971 3985
+3928,elath_area,moab_and_edom_region,elath_area,5,Elath,3575 3959 3969 4392 4397 4398
+3941,hazabu_area,phoenicia_region,hazabu_area,0,Beqaa,3950 3951 3952
+3949,elath_area,moab_and_edom_region,elath_area,5,Elath,3957 3959 4396 4397
+3950,hazabu_area,phoenicia_region,hazabu_area,0,Beqaa,3941 3952 3953
+3951,hazabu_area,phoenicia_region,hazabu_area,0,Beqaa,3941 3952 3953 3958 3968
+3952,hazabu_area,phoenicia_region,hazabu_area,0,Beqaa,3941 3950 3951 3953
+3953,hazabu_area,phoenicia_region,hazabu_area,0,Beqaa,3950 3951 3952 3954 3958
+3954,hazabu_area,phoenicia_region,hazabu_area,0,Beqaa,3953 3955 3958
+3955,hazabu_area,phoenicia_region,hazabu_area,0,Beqaa,3954 3956 3958 3960 3961
+3956,danabu_area,phoenicia_region,danabu_area,0,Danabu,3955 3961 3962 3963
+3957,elath_area,moab_and_edom_region,elath_area,5,Elath,3949 4394 4395 4396 4397
+3958,hazabu_area,phoenicia_region,hazabu_area,0,Beqaa,3951 3953 3954 3955 3960 3968
+3959,elath_area,moab_and_edom_region,elath_area,5,Elath,3928 3949 4397 4398
+3960,hazabu_area,phoenicia_region,hazabu_area,0,Beqaa,3955 3958 3961 3967 3968
+3961,danabu_area,phoenicia_region,danabu_area,0,Danabu,3955 3956 3960 3962 3966 3967
+3962,danabu_area,phoenicia_region,danabu_area,0,Danabu,3956 3961 3963 3966
+3963,danabu_area,phoenicia_region,danabu_area,0,Danabu,3956 3962 3964 3965 3966
+3964,danabu_area,phoenicia_region,danabu_area,0,Danabu,3913 3963 3965 3970 3971
+3965,danabu_area,phoenicia_region,danabu_area,0,Danabu,3963 3964 3966 3970
+3966,danabu_area,phoenicia_region,danabu_area,0,Danabu,3961 3962 3963 3965 3967
+3967,danabu_area,phoenicia_region,danabu_area,0,Danabu,3960 3961 3966 3968
+3968,hazabu_area,phoenicia_region,hazabu_area,0,Beqaa,3951 3958 3960 3967
+3969,petra_area,moab_and_edom_region,petra_area,5,Edom Highlands,3575 3928 4398 4399 4400 4409
+3970,danabu_area,phoenicia_region,hazor_area,1,Hazor,3964 3965 3971 3972 3973
+3971,danabu_area,phoenicia_region,hazor_area,1,Hazor,3913 3964 3970 3972 3985 3986
+3972,hazor_area,phoenicia_region,hazor_area,1,Hazor,3970 3971 3973 3974 3977 3986
+3973,hazor_area,phoenicia_region,hazor_area,1,Hazor,3970 3972 3977
+3974,hazor_area,phoenicia_region,hazor_area,1,Hazor,3972 3975 3977 3978 3986 4179
+3975,hazor_area,phoenicia_region,hazor_area,1,Hazor,3974 3976 3978 4179 4180
+3976,hazor_area,phoenicia_region,hazor_area,1,Hazor,3975 3978 3979 4177 4180
+3977,hazor_area,phoenicia_region,hazor_area,1,Hazor,3972 3973 3974 3978
+3978,hazor_area,phoenicia_region,hazor_area,1,Hazor,3974 3975 3976 3977 3979
+3979,hazor_area,phoenicia_region,hazor_area,1,Hazor,3976 3978
+3982,tyre_area,phoenicia_region,tyre_area,0,Tyre,3983 3989 3992
+3983,tyre_area,phoenicia_region,tyre_area,0,Tyre,3908 3910 3982 3984 3989
+3984,sidon_area,phoenicia_region,sidon_area,0,Sidon,3910 3912 3983 3985 3987 3989 3990
+3985,sidon_area,phoenicia_region,sidon_area,0,Sidon,3912 3913 3971 3984 3986 3987 3988
+3986,hazor_area,phoenicia_region,ny_uppergal_area,1,Upper Galilee,3971 3972 3974 3985 3988 4179
+3987,tyre_area,phoenicia_region,tyre_area,0,Tyre,3984 3985 3988 3990 3991
+3988,tyre_area,phoenicia_region,ny_uppergal_area,1,Upper Galilee,3985 3986 3987 3991 4179
+3989,tyre_area,phoenicia_region,tyre_area,0,Tyre,3982 3983 3984 3990 3992 3993
+3990,tyre_area,phoenicia_region,tyre_area,0,Tyre,3984 3987 3989 3991 3993
+3991,tyre_area,phoenicia_region,ny_uppergal_area,1,Upper Galilee,3987 3988 3990 3993 4179 4181 4182
+3992,tyre_area,phoenicia_region,tyre_area,0,Tyre,3982 3989 3993 3994
+3993,tyre_area,phoenicia_region,tyre_area,0,Tyre,3989 3990 3991 3992 3994 4182 4183
+3994,tyre_area,phoenicia_region,tyre_area,0,Tyre,3992 3993 3995 4183
+3995,acre_area,phoenicia_region,acre_area,1,Akko,3994 3996 4183 4184
+3996,acre_area,phoenicia_region,acre_area,1,Akko,3995 3997 4184 4187
+3997,acre_area,phoenicia_region,acre_area,1,Akko,3996 3998 4187 4191
+3998,acre_area,phoenicia_region,acre_area,1,Akko,3997 3999 4191 4192
+3999,dor_area,canaan_region,acre_area,1,Akko,3998 4000 4192 4204
+4000,dor_area,canaan_region,acre_area,1,Akko,3999 4204 4206
+4086,qamon_area,jordan_rift_valley_region,qamon_area,4,Kamon,4087 4094 4095
+4087,qamon_area,jordan_rift_valley_region,qamon_area,4,Kamon,4086 4088 4091 4094
+4088,gilad_area,jordan_rift_valley_region,gilad_area,4,Gilead,4087 4089 4090 4091 4132
+4089,gilad_area,jordan_rift_valley_region,gilad_area,4,Gilead,4088 4090 4132 4133 4134 4135
+4090,gilad_area,jordan_rift_valley_region,gilad_area,4,Gilead,4088 4089 4091 4092 4128 4135
+4091,gilad_area,jordan_rift_valley_region,gilad_area,4,Gilead,4087 4088 4090 4092 4093 4094
+4092,gilad_area,jordan_rift_valley_region,gilad_area,4,Gilead,4090 4091 4093 4123 4128
+4093,qamon_area,jordan_rift_valley_region,qamon_area,4,Kamon,4091 4092 4094 4096 4105
+4094,qamon_area,jordan_rift_valley_region,qamon_area,4,Kamon,4086 4087 4091 4093 4095 4096
+4095,qamon_area,jordan_rift_valley_region,qamon_area,4,Kamon,4086 4094 4096 4097 4099 4100
+4096,qamon_area,jordan_rift_valley_region,qamon_area,4,Kamon,4093 4094 4095 4097 4105
+4097,qamon_area,jordan_rift_valley_region,qamon_area,4,Kamon,4095 4096 4098 4099 4105
+4098,qamon_area,jordan_rift_valley_region,qamon_area,4,Kamon,4097 4099 4102 4103 4104 4105
+4099,raqqat_area,jordan_rift_valley_region,raqqat_area,1,Rakkat,4095 4097 4098 4100 4101 4102
+4100,raqqat_area,jordan_rift_valley_region,raqqat_area,1,Rakkat,4095 4099 4101
+4101,raqqat_area,jordan_rift_valley_region,raqqat_area,1,Rakkat,4099 4100 4102 4178 4199 4327
+4102,raqqat_area,jordan_rift_valley_region,raqqat_area,1,Rakkat,4098 4099 4101 4103 4199 4201
+4103,jordan_area,jordan_rift_valley_region,jordan_area,1,Beth Shean,4098 4102 4104 4106 4107 4201 4202
+4104,jordan_area,jordan_rift_valley_region,jordan_area,1,Beth Shean,4098 4103 4105 4106
+4105,qamon_area,jordan_rift_valley_region,qamon_area,4,Kamon,4093 4096 4097 4098 4104
+4106,jordan_area,jordan_rift_valley_region,jordan_area,1,Beth Shean,4103 4104 4107 4122
+4107,jordan_area,jordan_rift_valley_region,jordan_area,1,Beth Shean,4103 4106 4108 4122 4202 4231 4233
+4108,jordan_area,jordan_rift_valley_region,jordan_area,1,Beth Shean,4107 4109 4120 4121 4122 4233 4234
+4109,jordan_area,jordan_rift_valley_region,jordan_area,1,Beth Shean,4108 4111 4120 4234 4235
+4111,jericho_area,jordan_rift_valley_region,jericho_area,2,Jericho,4109 4112 4117 4119 4120 4235 4236
+4112,jericho_area,jordan_rift_valley_region,jericho_area,2,Jericho,4111 4113 4114 4117 4236
+4113,jericho_area,jordan_rift_valley_region,jericho_area,2,Jericho,4112 4114 4115 4116 4117 4238
+4114,jericho_area,jordan_rift_valley_region,jericho_area,2,Jericho,4112 4113 4236 4237 4238
+4115,dibon_area,moab_and_edom_region,dibon_area,5,Dibon,4113 4116 4150 4151 4152
+4116,jericho_area,jordan_rift_valley_region,rabbatammon_area,4,Rabbah,4113 4115 4117 4150
+4117,jericho_area,jordan_rift_valley_region,rabbatammon_area,4,Rabbah,4111 4112 4113 4116 4119 4149 4150
+4119,jericho_area,jordan_rift_valley_region,jericho_area,2,Jericho,4111 4117 4120 4140 4149
+4120,mahanayim_area,jordan_rift_valley_region,mahanayim_area,4,Mahanaim,4108 4109 4111 4119 4121 4124 4140
+4121,mahanayim_area,jordan_rift_valley_region,mahanayim_area,4,Mahanaim,4108 4120 4122 4123 4124
+4122,jordan_area,jordan_rift_valley_region,jordan_area,1,Beth Shean,4106 4107 4108 4121 4123
+4123,mahanayim_area,jordan_rift_valley_region,mahanayim_area,4,Mahanaim,4092 4121 4122 4124
+4124,mahanayim_area,jordan_rift_valley_region,mahanayim_area,4,Mahanaim,4120 4121 4123 4125 4140 4141
+4125,mahanayim_area,jordan_rift_valley_region,mahanayim_area,4,Mahanaim,4124 4127 4141 4142
+4126,petra_area,moab_and_edom_region,petra_area,5,Edom Highlands,4390 4391 4416
+4127,mahanayim_area,jordan_rift_valley_region,mahanayim_area,4,Mahanaim,4125 4128 4136 4142
+4128,gilad_area,jordan_rift_valley_region,gilad_area,4,Gilead,4090 4092 4127 4135 4136
+4132,gilad_area,jordan_rift_valley_region,gilad_area,4,Gilead,4088 4089 4133
+4133,gilad_area,jordan_rift_valley_region,gilad_area,4,Gilead,4089 4132 4134
+4134,gilad_area,jordan_rift_valley_region,gilad_area,4,Gilead,4089 4133 4135
+4135,gilad_area,jordan_rift_valley_region,gilad_area,4,Gilead,4089 4090 4128 4134 4136 4137
+4136,gilad_area,jordan_rift_valley_region,gilad_area,4,Gilead,4127 4128 4135 4137 4142 4143
+4137,gilad_area,jordan_rift_valley_region,gilad_area,4,Gilead,4135 4136 4143 4170
+4140,mahanayim_area,jordan_rift_valley_region,mahanayim_area,4,Mahanaim,4119 4120 4124 4141
+4141,mahanayim_area,jordan_rift_valley_region,mahanayim_area,4,Mahanaim,4124 4125 4140 4142 4145
+4142,mahanayim_area,jordan_rift_valley_region,mahanayim_area,4,Mahanaim,4125 4127 4136 4141 4143 4145 4146
+4143,rabbatammon_area,jordan_rift_valley_region,rabbatammon_area,4,Rabbah,4136 4137 4142 4144 4146 4170
+4144,rabbatammon_area,jordan_rift_valley_region,rabbatammon_area,4,Rabbah,4143 4146 4147 4160 4169 4170
+4145,mahanayim_area,jordan_rift_valley_region,mahanayim_area,4,Mahanaim,4141 4142 4146 4147 4148
+4146,rabbatammon_area,jordan_rift_valley_region,rabbatammon_area,4,Rabbah,4142 4143 4144 4145 4147
+4147,rabbatammon_area,jordan_rift_valley_region,rabbatammon_area,4,Rabbah,4144 4145 4146 4148 4160 4161
+4148,rabbatammon_area,jordan_rift_valley_region,rabbatammon_area,4,Rabbah,4145 4147 4149 4150 4161
+4149,jericho_area,jordan_rift_valley_region,rabbatammon_area,4,Rabbah,4117 4119 4148 4150
+4150,rabbatammon_area,jordan_rift_valley_region,rabbatammon_area,4,Rabbah,4115 4116 4117 4148 4149 4151 4161
+4151,dibon_area,moab_and_edom_region,dibon_area,5,Dibon,4115 4150 4152 4154 4161 4162 4164
+4152,dibon_area,moab_and_edom_region,dibon_area,5,Dibon,4115 4151 4153 4154
+4153,dibon_area,moab_and_edom_region,dibon_area,5,Dibon,4152 4154 4155 4156 4157
+4154,dibon_area,moab_and_edom_region,dibon_area,5,Dibon,4151 4152 4153 4155 4162
+4155,dibon_area,moab_and_edom_region,dibon_area,5,Dibon,4153 4154 4157 4158 4159 4162 4163
+4156,ar_area,moab_and_edom_region,ar_area,5,Ar,4153 4157 4380
+4157,ar_area,moab_and_edom_region,ar_area,5,Ar,4153 4155 4156 4158
+4158,ar_area,moab_and_edom_region,ar_area,5,Ar,4155 4157 4159 4172 4173
+4159,ar_area,moab_and_edom_region,ar_area,5,Ar,4155 4158 4163 4171 4172
+4160,rabbatammon_area,jordan_rift_valley_region,rabbatammon_area,4,Rabbah,4144 4147 4161 4165 4169
+4161,rabbatammon_area,jordan_rift_valley_region,dibon_area,5,Dibon,4147 4148 4150 4151 4160 4164 4165
+4162,dibon_area,moab_and_edom_region,dibon_area,5,Dibon,4151 4154 4155 4163 4164 4166
+4163,dibon_area,moab_and_edom_region,dibon_area,5,Dibon,4155 4159 4162 4166 4167 4171
+4164,dibon_area,moab_and_edom_region,dibon_area,5,Dibon,4151 4161 4162 4165 4166
+4165,rabbatammon_area,jordan_rift_valley_region,rabbatammon_area,4,Rabbah,4160 4161 4164 4166 4168 4169
+4166,dibon_area,moab_and_edom_region,dibon_area,5,Dibon,4162 4163 4164 4165 4167 4168
+4167,dibon_area,moab_and_edom_region,dibon_area,5,Dibon,4163 4166 4168 4171
+4168,dibon_area,moab_and_edom_region,dibon_area,5,Dibon,4165 4166 4167 4169
+4169,rabbatammon_area,jordan_rift_valley_region,rabbatammon_area,4,Rabbah,4144 4160 4165 4168 4170
+4170,rabbatammon_area,jordan_rift_valley_region,rabbatammon_area,4,Rabbah,4137 4143 4144 4169
+4171,ar_area,moab_and_edom_region,ar_area,5,Ar,4159 4163 4167 4172
+4172,ar_area,moab_and_edom_region,ar_area,5,Ar,4158 4159 4171 4173 4174 4175
+4173,ar_area,moab_and_edom_region,ar_area,5,Ar,4158 4172 4175 4380 4382
+4174,ar_area,moab_and_edom_region,ar_area,5,Ar,4172 4175 4386 4387
+4175,ar_area,moab_and_edom_region,ar_area,5,Ar,4172 4173 4174 4382 4386
+4177,raqqat_area,jordan_rift_valley_region,raqqat_area,1,Rakkat,3976 4180 4188 4327
+4178,raqqat_area,jordan_rift_valley_region,ny_lowergal_area,1,Lower Galilee,4101 4190 4197 4199 4200 4327
+4179,hazor_area,phoenicia_region,ny_uppergal_area,1,Upper Galilee,3974 3975 3986 3988 3991 4180 4181
+4180,hazor_area,phoenicia_region,hazor_area,1,Hazor,3975 3976 4177 4179 4181 4185 4188
+4181,hazor_area,phoenicia_region,ny_uppergal_area,1,Upper Galilee,3991 4179 4180 4182 4185
+4182,tyre_area,phoenicia_region,ny_uppergal_area,1,Upper Galilee,3991 3993 4181 4183 4184 4185
+4183,tyre_area,phoenicia_region,ny_uppergal_area,1,Upper Galilee,3993 3994 3995 4182 4184
+4184,acre_area,phoenicia_region,ny_uppergal_area,1,Upper Galilee,3995 3996 4182 4183 4185 4186 4187
+4185,acre_area,phoenicia_region,ny_uppergal_area,1,Upper Galilee,4180 4181 4182 4184 4186 4188 4189
+4186,acre_area,phoenicia_region,ny_uppergal_area,1,Upper Galilee,4184 4185 4187 4189
+4187,acre_area,phoenicia_region,ny_lowergal_area,1,Lower Galilee,3996 3997 4184 4186 4189 4191 4196
+4188,raqqat_area,jordan_rift_valley_region,ny_lowergal_area,1,Lower Galilee,4177 4180 4185 4189 4190 4327
+4189,acre_area,phoenicia_region,ny_lowergal_area,1,Lower Galilee,4185 4186 4187 4188 4190 4196
+4190,raqqat_area,jordan_rift_valley_region,ny_lowergal_area,1,Lower Galilee,4178 4188 4189 4196 4197 4327
+4191,acre_area,phoenicia_region,ny_lowergal_area,1,Lower Galilee,3997 3998 4187 4192 4195 4196
+4192,acre_area,phoenicia_region,acre_area,1,Akko,3998 3999 4191 4193 4195 4204
+4193,yizrael_area,jordan_rift_valley_region,yizrael_area,1,Jezreel,4192 4194 4195 4204 4205
+4194,yizrael_area,jordan_rift_valley_region,yizrael_area,1,Jezreel,4193 4195 4198 4203 4205 4226 4227
+4195,yizrael_area,jordan_rift_valley_region,yizrael_area,1,Jezreel,4191 4192 4193 4194 4196 4197 4198
+4196,acre_area,phoenicia_region,ny_lowergal_area,1,Lower Galilee,4187 4189 4190 4191 4195 4197
+4197,yizrael_area,jordan_rift_valley_region,ny_lowergal_area,1,Lower Galilee,4178 4190 4195 4196 4198 4200
+4198,yizrael_area,jordan_rift_valley_region,yizrael_area,1,Jezreel,4194 4195 4197 4200 4201 4203
+4199,raqqat_area,jordan_rift_valley_region,yizrael_area,1,Jezreel,4101 4102 4178 4200 4201
+4200,raqqat_area,jordan_rift_valley_region,yizrael_area,1,Jezreel,4178 4197 4198 4199 4201
+4201,yizrael_area,jordan_rift_valley_region,yizrael_area,1,Jezreel,4102 4103 4198 4199 4200 4202 4203
+4202,jordan_area,jordan_rift_valley_region,jordan_area,1,Beth Shean,4103 4107 4201 4203 4231
+4203,yizrael_area,jordan_rift_valley_region,yizrael_area,1,Jezreel,4194 4198 4201 4202 4227 4228 4231
+4204,dor_area,canaan_region,dor_area,1,Dor,3999 4000 4192 4193 4205 4206 4207
+4205,dor_area,canaan_region,dor_area,1,Dor,4193 4194 4204 4207 4223 4226
+4206,dor_area,canaan_region,dor_area,1,Dor,4000 4204 4207 4208
+4207,dor_area,canaan_region,dor_area,1,Dor,4204 4205 4206 4208 4223
+4208,dor_area,canaan_region,dor_area,1,Dor,4206 4207 4209 4221 4223
+4209,yapo_area,canaan_region,yapo_area,3,Jaffa,4208 4210 4221 4222
+4210,yapo_area,canaan_region,yapo_area,3,Jaffa,4209 4211 4222 4225 4245 4250
+4211,yapo_area,canaan_region,yapo_area,3,Jaffa,4210 4212 4250 4251
+4212,yapo_area,canaan_region,yapo_area,3,Jaffa,4211 4213 4251 4264
+4213,yapo_area,canaan_region,yapo_area,3,Jaffa,4212 4214 4264 4268 4269
+4214,ashkalon_area,canaan_region,ashkalon_area,3,Ashkelon,4213 4215 4269 4270
+4215,ashkalon_area,canaan_region,ashkalon_area,3,Ashkelon,4214 4216 4270 4271
+4216,ashkalon_area,canaan_region,ashkalon_area,3,Ashkelon,4215 4217 4271 4290
+4217,ashkalon_area,canaan_region,ashkalon_area,3,Ashkelon,4216 4218 4290 4291 4292
+4218,gaza_area,canaan_region,gaza_area,3,Gaza,4217 4219 4291 4300 4301
+4219,gaza_area,canaan_region,gaza_area,3,Gaza,4218 4220 4300 4303
+4220,gaza_area,canaan_region,gaza_area,3,Gaza,4219 4303 4307 4310
+4221,dor_area,canaan_region,dor_area,1,Dor,4208 4209 4222 4223 4224
+4222,yapo_area,canaan_region,yapo_area,3,Jaffa,4209 4210 4221 4224 4225
+4223,dor_area,canaan_region,dor_area,1,Dor,4205 4207 4208 4221 4224 4226 4229
+4224,samaria_area,canaan_region,samaria_area,2,Shechem,4221 4222 4223 4225 4229 4243
+4225,yapo_area,canaan_region,yapo_area,3,Jaffa,4210 4222 4224 4243 4245
+4226,dor_area,canaan_region,dor_area,1,Dor,4194 4205 4223 4227 4229
+4227,yizrael_area,jordan_rift_valley_region,yizrael_area,1,Jezreel,4194 4203 4226 4228 4229 4230
+4228,yizrael_area,jordan_rift_valley_region,yizrael_area,1,Jezreel,4203 4227 4230 4231 4232
+4229,samaria_area,canaan_region,samaria_area,2,Shechem,4223 4224 4226 4227 4230 4243 4244
+4230,samaria_area,canaan_region,samaria_area,2,Shechem,4227 4228 4229 4232 4244
+4231,jordan_area,jordan_rift_valley_region,jordan_area,1,Beth Shean,4107 4202 4203 4228 4232 4233
+4232,samaria_area,canaan_region,samaria_area,2,Shechem,4228 4230 4231 4233 4244 4246
+4233,jordan_area,jordan_rift_valley_region,samaria_area,2,Shechem,4107 4108 4231 4232 4234 4246
+4234,jordan_area,jordan_rift_valley_region,jordan_area,1,Beth Shean,4108 4109 4233 4235 4246
+4235,jericho_area,jordan_rift_valley_region,jericho_area,2,Jericho,4109 4111 4234 4236 4255
+4236,jericho_area,jordan_rift_valley_region,jericho_area,2,Jericho,4111 4112 4114 4235 4237 4255 4257
+4237,jerusalem_area,canaan_region,jerusalem_area,2,Jerusalem,4114 4236 4238 4257 4258 4279
+4238,western_dead_sea_area,moab_and_edom_region,jericho_area,2,Jericho,4113 4114 4237 4239 4279 4280
+4239,western_dead_sea_area,moab_and_edom_region,western_dead_sea_area,2,Judean Desert,4238 4240 4280 4281
+4240,western_dead_sea_area,moab_and_edom_region,western_dead_sea_area,2,Judean Desert,4239 4241 4281 4282 4318
+4241,western_dead_sea_area,moab_and_edom_region,western_dead_sea_area,2,Judean Desert,4240 4318 4384 4404
+4242,jerusalem_area,canaan_region,jerusalem_area,2,Jerusalem,4258 4259 4263 4277 4278 4279 4280
+4243,samaria_area,canaan_region,samaria_area,2,Shechem,4224 4225 4229 4244 4245 4249
+4244,samaria_area,canaan_region,samaria_area,2,Shechem,4229 4230 4232 4243 4246 4248 4249
+4245,samaria_area,canaan_region,samaria_area,2,Shechem,4210 4225 4243 4249 4250 4252
+4246,samaria_area,canaan_region,samaria_area,2,Shechem,4232 4233 4234 4244 4247 4248
+4247,samaria_area,canaan_region,samaria_area,2,Shechem,4246 4248 4253
+4248,samaria_area,canaan_region,samaria_area,2,Shechem,4244 4246 4247 4249 4253 4254
+4249,samaria_area,canaan_region,samaria_area,2,Shechem,4243 4244 4245 4248 4252 4254
+4250,yapo_area,canaan_region,yapo_area,3,Jaffa,4210 4211 4245 4251 4252
+4251,yapo_area,canaan_region,yapo_area,3,Jaffa,4211 4212 4250 4252 4262 4264 4265
+4252,eprayim_area,canaan_region,eprayim_area,2,Shiloh,4245 4249 4250 4251 4254 4262
+4253,eprayim_area,canaan_region,eprayim_area,2,Shiloh,4247 4248 4254 4256 4261
+4254,eprayim_area,canaan_region,eprayim_area,2,Shiloh,4248 4249 4252 4253 4261 4262
+4255,eprayim_area,canaan_region,eprayim_area,2,Shiloh,4235 4236 4256 4257
+4256,eprayim_area,canaan_region,eprayim_area,2,Shiloh,4253 4255 4257 4260 4261
+4257,jerusalem_area,canaan_region,jerusalem_area,2,Jerusalem,4236 4237 4255 4256 4258 4260
+4258,jerusalem_area,canaan_region,jerusalem_area,2,Jerusalem,4237 4242 4257 4259 4260 4279
+4259,jerusalem_area,canaan_region,jerusalem_area,2,Jerusalem,4242 4258 4260 4263 4266
+4260,eprayim_area,canaan_region,eprayim_area,2,Shiloh,4256 4257 4258 4259 4261 4266
+4261,eprayim_area,canaan_region,eprayim_area,2,Shiloh,4253 4254 4256 4260 4262 4266
+4262,eprayim_area,canaan_region,eprayim_area,2,Shiloh,4251 4252 4254 4261 4265 4266
+4263,jerusalem_area,canaan_region,ny_gezer_area,3,Gezer,4242 4259 4266 4267 4274 4277
+4264,yapo_area,canaan_region,yapo_area,3,Jaffa,4212 4213 4251 4265 4268
+4265,eprayim_area,canaan_region,ny_gezer_area,3,Gezer,4251 4262 4264 4266 4267 4268
+4266,eprayim_area,canaan_region,ny_gezer_area,3,Gezer,4259 4260 4261 4262 4263 4265 4267
+4267,jerusalem_area,canaan_region,ny_gezer_area,3,Gezer,4263 4265 4266 4268 4274
+4268,yapo_area,canaan_region,ny_gezer_area,3,Gezer,4213 4264 4265 4267 4269 4273 4274
+4269,ashkalon_area,canaan_region,ashkalon_area,3,Ashkelon,4213 4214 4268 4270 4273
+4270,ashkalon_area,canaan_region,ashkalon_area,3,Ashkelon,4214 4215 4269 4271 4272 4273 4275
+4271,ashkalon_area,canaan_region,ashkalon_area,3,Ashkelon,4215 4216 4270 4272 4290
+4272,ashkalon_area,canaan_region,ny_lakish_area,3,Lachish,4270 4271 4275 4289 4290 4293
+4273,ashkalon_area,canaan_region,ny_gezer_area,3,Gezer,4268 4269 4270 4274 4275 4276
+4274,jerusalem_area,canaan_region,ny_gezer_area,3,Gezer,4263 4267 4268 4273 4276 4277
+4275,hebron_area,canaan_region,ny_lakish_area,3,Lachish,4270 4272 4273 4276 4288 4289
+4276,jerusalem_area,canaan_region,ny_gezer_area,3,Gezer,4273 4274 4275 4277 4283 4288
+4277,jerusalem_area,canaan_region,ny_gezer_area,3,Gezer,4242 4263 4274 4276 4278 4283
+4278,jerusalem_area,canaan_region,hebron_area,2,Hebron,4242 4277 4280 4283 4284
+4279,western_dead_sea_area,moab_and_edom_region,western_dead_sea_area,2,Judean Desert,4237 4238 4242 4258 4280
+4280,western_dead_sea_area,moab_and_edom_region,western_dead_sea_area,2,Judean Desert,4238 4239 4242 4278 4279 4281
+4281,western_dead_sea_area,moab_and_edom_region,western_dead_sea_area,2,Judean Desert,4239 4240 4280 4282
+4282,western_dead_sea_area,moab_and_edom_region,western_dead_sea_area,2,Judean Desert,4240 4281 4287 4317 4318
+4283,jerusalem_area,canaan_region,hebron_area,2,Hebron,4276 4277 4278 4284 4286 4288
+4284,hebron_area,canaan_region,hebron_area,2,Hebron,4278 4283 4285 4286
+4285,hebron_area,canaan_region,hebron_area,2,Hebron,4284 4286 4287 4295 4299
+4286,hebron_area,canaan_region,hebron_area,2,Hebron,4283 4284 4285 4288 4294 4295
+4287,western_dead_sea_area,moab_and_edom_region,hebron_area,2,Hebron,4282 4285 4299 4316 4317
+4288,hebron_area,canaan_region,hebron_area,2,Hebron,4275 4276 4283 4286 4289 4294
+4289,hebron_area,canaan_region,ny_lakish_area,3,Lachish,4272 4275 4288 4293 4294
+4290,ashkalon_area,canaan_region,ny_lakish_area,3,Lachish,4216 4217 4271 4272 4292 4293
+4291,gaza_area,canaan_region,ny_lakish_area,3,Lachish,4217 4218 4292 4298 4301
+4292,ashkalon_area,canaan_region,ny_lakish_area,3,Lachish,4217 4290 4291 4293 4297 4298
+4293,ashkalon_area,canaan_region,ny_lakish_area,3,Lachish,4272 4289 4290 4292 4294 4297
+4294,hebron_area,canaan_region,ny_lakish_area,3,Lachish,4286 4288 4289 4293 4295 4296 4297
+4295,hebron_area,canaan_region,hebron_area,2,Hebron,4285 4286 4294 4296 4299 4305 4306
+4296,hebron_area,canaan_region,simon_area,2,Beersheba,4294 4295 4297 4305
+4297,hebron_area,canaan_region,simon_area,2,Beersheba,4292 4293 4294 4296 4298 4302 4305
+4298,gaza_area,canaan_region,simon_area,2,Beersheba,4291 4292 4297 4301 4302 4304
+4299,hebron_area,canaan_region,hebron_area,2,Hebron,4285 4287 4295 4306 4316
+4300,gaza_area,canaan_region,gaza_area,3,Gaza,4218 4219 4301 4303 4304
+4301,gaza_area,canaan_region,gaza_area,3,Gaza,4218 4291 4298 4300 4304
+4302,simon_area,canaan_region,simon_area,2,Beersheba,4297 4298 4304 4305 4314
+4303,gaza_area,canaan_region,gaza_area,3,Gaza,4219 4220 4300 4304 4310 4311 4313
+4304,simon_area,canaan_region,simon_area,2,Beersheba,4298 4300 4301 4302 4303 4313 4314
+4305,hebron_area,canaan_region,simon_area,2,Beersheba,4295 4296 4297 4302 4306 4314 4315
+4306,hebron_area,canaan_region,hebron_area,2,Hebron,4295 4299 4305 4315 4316
+4307,gaza_area,canaan_region,gaza_area,3,Gaza,4220 4308 4309 4310
+4308,gaza_area,canaan_region,gaza_area,3,Gaza,1420 4307 4309
+4309,gaza_area,canaan_region,gaza_area,3,Gaza,4307 4308 4310 4312
+4310,gaza_area,canaan_region,gaza_area,3,Gaza,4220 4303 4307 4309 4311 4312
+4311,simon_area,canaan_region,simon_area,2,Beersheba,4303 4310 4312 4313 4319
+4312,simon_area,canaan_region,simon_area,2,Beersheba,4309 4310 4311 4319
+4313,simon_area,canaan_region,simon_area,2,Beersheba,4303 4304 4311 4314 4319 4320
+4314,simon_area,canaan_region,simon_area,2,Beersheba,4302 4304 4305 4313 4315 4320
+4315,simon_area,canaan_region,ny_beersouth_area,2,Southern Negev,4305 4306 4314 4316 4320 4321
+4316,simon_area,canaan_region,ny_beersouth_area,2,Southern Negev,4287 4299 4306 4315 4317 4321
+4317,western_dead_sea_area,moab_and_edom_region,ny_beersouth_area,2,Southern Negev,4282 4287 4316 4318 4321 4406
+4318,western_dead_sea_area,moab_and_edom_region,ny_beersouth_area,2,Southern Negev,4240 4241 4282 4317 4404 4406
+4319,simon_area,canaan_region,simon_area,2,Beersheba,4311 4312 4313 4320 4408
+4320,simon_area,canaan_region,simon_area,2,Beersheba,4313 4314 4315 4319 4321 4408
+4321,simon_area,canaan_region,ny_beersouth_area,2,Southern Negev,4315 4316 4317 4320 4406 4408
+4327,raqqat_area,jordan_rift_valley_region,raqqat_area,1,Rakkat,4101 4177 4178 4188 4190
+4380,ar_area,moab_and_edom_region,ar_area,5,Ar,4156 4173 4381
+4381,soar_area,moab_and_edom_region,soar_area,5,Zoar,4380 4382 4383
+4382,ar_area,moab_and_edom_region,ar_area,5,Ar,4173 4175 4381 4383 4385 4386
+4383,soar_area,moab_and_edom_region,soar_area,5,Zoar,4381 4382 4384 4402
+4384,soar_area,moab_and_edom_region,soar_area,5,Zoar,4241 4383 4402 4403 4404
+4385,soar_area,moab_and_edom_region,soar_area,5,Zoar,4382 4386 4387 4388 4402
+4386,ar_area,moab_and_edom_region,ar_area,5,Ar,4174 4175 4382 4385 4387
+4387,soar_area,moab_and_edom_region,soar_area,5,Zoar,4174 4385 4386 4388
+4388,soar_area,moab_and_edom_region,soar_area,5,Zoar,4385 4387 4402 4432
+4389,petra_area,moab_and_edom_region,petra_area,5,Edom Highlands,4390 4401 4416 4432 4433
+4390,petra_area,moab_and_edom_region,petra_area,5,Edom Highlands,4126 4389 4391 4416
+4391,petra_area,moab_and_edom_region,petra_area,5,Edom Highlands,4126 4390 4392
+4392,elath_area,moab_and_edom_region,elath_area,5,Elath,3575 3928 4391 4393
+4393,elath_area,moab_and_edom_region,elath_area,5,Elath,4392 4394 4446
+4394,elath_area,moab_and_edom_region,elath_area,5,Elath,3957 4393 4395 4446
+4395,elath_area,moab_and_edom_region,elath_area,5,Elath,3957 4394 4396
+4396,elath_area,moab_and_edom_region,elath_area,5,Elath,3949 3957 4395
+4397,elath_area,moab_and_edom_region,elath_area,5,Elath,3928 3949 3957 3959
+4398,elath_area,moab_and_edom_region,elath_area,5,Elath,3928 3959 3969 4409
+4399,petra_area,moab_and_edom_region,petra_area,5,Edom Highlands,3575 3969 4400 4433
+4400,petra_area,moab_and_edom_region,petra_area,5,Edom Highlands,3969 4399 4401 4405 4409 4433
+4401,petra_area,moab_and_edom_region,petra_area,5,Edom Highlands,4389 4400 4403 4405
+4402,soar_area,moab_and_edom_region,soar_area,5,Zoar,4383 4384 4385 4388 4403
+4403,soar_area,moab_and_edom_region,soar_area,5,Zoar,4384 4401 4402 4404 4405 4432
+4404,soar_area,moab_and_edom_region,ny_beersouth_area,2,Southern Negev,4241 4318 4384 4403 4405 4406
+4405,soar_area,moab_and_edom_region,soar_area,5,Zoar,4400 4401 4403 4404 4406 4407 4409
+4406,soar_area,moab_and_edom_region,ny_beersouth_area,2,Southern Negev,4317 4318 4321 4404 4405 4407 4408
+4407,soar_area,moab_and_edom_region,ny_beersouth_area,2,Southern Negev,4405 4406 4408 4409
+4408,simon_area,canaan_region,ny_beersouth_area,2,Southern Negev,4319 4320 4321 4406 4407
+4409,petra_area,moab_and_edom_region,petra_area,5,Edom Highlands,3969 4398 4400 4405 4407
+4416,petra_area,moab_and_edom_region,petra_area,5,Edom Highlands,4126 4389 4390 4432
+4432,petra_area,moab_and_edom_region,petra_area,5,Edom Highlands,4388 4389 4403 4416
+4433,petra_area,moab_and_edom_region,petra_area,5,Edom Highlands,4389 4399 4400
+4446,elath_area,moab_and_edom_region,elath_area,5,Elath,4393 4394

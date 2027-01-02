@@ -1,3 +1,5 @@
+## [Etap 05 • Codex • Kanaan, 6 regionów i 37 prowincji](STAGE_05.md)
+
 ## [Etap 03 • Codex • audyt kultur i pilotaż Judy](STAGE_03.md)
 
 Kompilacja i testy statyczne 6/6. Test w silniku pozostaje do wykonania. Poniżej historia projektu.
