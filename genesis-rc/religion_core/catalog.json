@@ -12,7 +12,11 @@
       "omen": [
         "discipline",
         "omen_discipline_svalue"
-      ]
+      ],
+      "en": "Yahweh of Hosts",
+      "short": "of Hosts",
+      "source": "1 Sm 1,3",
+      "early": true
     },
     "gibbor": {
       "id": 1801,
@@ -26,7 +30,11 @@
       "omen": [
         "land_morale_modifier",
         "omen_land_morale_modifier_svalue"
-      ]
+      ],
+      "en": "Yahweh, Mighty in Battle",
+      "short": "Mighty in Battle",
+      "source": "Ps 24,8; por. Wj 15,3",
+      "early": true
     },
     "rachum": {
       "id": 1802,
@@ -40,7 +48,10 @@
       "omen": [
         "stability_monthly_change",
         "omen_stability_monthly_change_svalue"
-      ]
+      ],
+      "en": "Yahweh, Merciful and Gracious",
+      "short": "Merciful and Gracious",
+      "source": "Wj 34,6"
     },
     "roi": {
       "id": 1803,
@@ -54,7 +65,10 @@
       "omen": [
         "cohort_reinforcement_speed",
         "deity_cohort_reinforcement_speed_svalue"
-      ]
+      ],
+      "en": "Yahweh My Shepherd",
+      "short": "My Shepherd",
+      "source": "Ps 23,1"
     },
     "szofet": {
       "id": 1804,
@@ -68,7 +82,10 @@
       "omen": [
         "global_population_happiness",
         "omen_global_population_happiness"
-      ]
+      ],
+      "en": "Yahweh the Judge",
+      "short": "the Judge",
+      "source": "Sdz 11,27"
     },
     "jire": {
       "id": 1805,
@@ -82,7 +99,11 @@
       "omen": [
         "global_tax_modifier",
         "omen_global_tax_modifier_svalue"
-      ]
+      ],
+      "en": "Yahweh Will Provide",
+      "short": "Will Provide",
+      "source": "Rdz 22,14",
+      "early": true
     },
     "nissi": {
       "id": 1806,
@@ -96,7 +117,11 @@
       "omen": [
         "ruler_popularity_gain",
         "omen_ruler_popularity_gain_svalue"
-      ]
+      ],
+      "en": "Yahweh My Banner",
+      "short": "My Banner",
+      "source": "Wj 17,15",
+      "early": true
     },
     "szalom": {
       "id": 1807,
@@ -110,7 +135,10 @@
       "omen": [
         "diplomatic_reputation",
         "deity_diplomatic_reputation_svalue"
-      ]
+      ],
+      "en": "Yahweh Is Peace",
+      "short": "Is Peace",
+      "source": "Sdz 6,24"
     },
     "cidkenu": {
       "id": 1808,
@@ -124,7 +152,10 @@
       "omen": [
         "monthly_political_influence_modifier",
         "deity_monthly_political_influence_modifier_svalue"
-      ]
+      ],
+      "en": "Yahweh Our Righteousness",
+      "short": "Our Righteousness",
+      "source": "Jr 23,6"
     },
     "mekaddesz": {
       "id": 1809,
@@ -138,7 +169,10 @@
       "omen": [
         "global_pop_conversion_speed_modifier",
         "omen_global_pop_conversion_speed_modifier_svalue"
-      ]
+      ],
+      "en": "Yahweh Who Sanctifies",
+      "short": "Who Sanctifies",
+      "source": "Wj 31,13"
     },
     "szaddaj": {
       "id": 1810,
@@ -152,7 +186,10 @@
       "omen": [
         "ruler_popularity_gain",
         "omen_ruler_popularity_gain_svalue"
-      ]
+      ],
+      "en": "God Almighty",
+      "short": "Almighty",
+      "source": "Rdz 17,1; tłumaczenie tradycyjne, etymologia sporna"
     },
     "eljon": {
       "id": 1811,
@@ -166,7 +203,10 @@
       "omen": [
         "diplomatic_reputation",
         "deity_diplomatic_reputation_svalue"
-      ]
+      ],
+      "en": "God Most High",
+      "short": "Most High",
+      "source": "Rdz 14,18"
     },
     "olam": {
       "id": 1812,
@@ -180,7 +220,10 @@
       "omen": [
         "global_population_growth",
         "omen_global_population_growth"
-      ]
+      ],
+      "en": "Everlasting God",
+      "short": "Everlasting",
+      "source": "Rdz 21,33, Beer-Szewa"
     },
     "el_roi": {
       "id": 1813,
@@ -194,7 +237,10 @@
       "omen": [
         "global_population_happiness",
         "omen_global_population_happiness"
-      ]
+      ],
+      "en": "God Who Sees Me",
+      "short": "Who Sees Me",
+      "source": "Rdz 16,13"
     },
     "bet_el": {
       "id": 1814,
@@ -208,7 +254,10 @@
       "omen": [
         "global_commerce_modifier",
         "omen_global_commerce_modifier_svalue"
-      ]
+      ],
+      "en": "God of Bethel",
+      "short": "of Bethel",
+      "source": "Rdz 35,7"
     },
     "elohe": {
       "id": 1815,
@@ -222,7 +271,10 @@
       "omen": [
         "global_tribesmen_happyness",
         "omen_global_tribesmen_happiness_svalue"
-      ]
+      ],
+      "en": "God, the God of Israel",
+      "short": "God of Israel",
+      "source": "Rdz 33,20, Sychem"
     },
     "hadad": {
       "id": 1816,
@@ -236,7 +288,10 @@
       "omen": [
         "land_morale_modifier",
         "omen_land_morale_modifier_svalue"
-      ]
+      ],
+      "en": "Hadad the Thunderer",
+      "short": "the Thunderer",
+      "source": "Ugarit; bóg burzy"
     },
     "aszera": {
       "id": 1817,
@@ -250,7 +305,10 @@
       "omen": [
         "global_population_growth",
         "omen_global_population_growth"
-      ]
+      ],
+      "en": "Asherah",
+      "short": "Asherah",
+      "source": "Ugarit; Sdz 6,25"
     },
     "asztoret": {
       "id": 1818,
@@ -264,7 +322,10 @@
       "omen": [
         "manpower_recovery_speed",
         "omen_manpower_recovery_speed"
-      ]
+      ],
+      "en": "Astarte",
+      "short": "Astarte",
+      "source": "Sdz 2,13"
     },
     "baal": {
       "id": 1819,
@@ -278,7 +339,10 @@
       "omen": [
         "land_morale_modifier",
         "omen_land_morale_modifier_svalue"
-      ]
+      ],
+      "en": "The Lord",
+      "short": "the Lord",
+      "source": "Ugarit; Sdz 6,25"
     },
     "anat": {
       "id": 1820,
@@ -292,7 +356,10 @@
       "omen": [
         "discipline",
         "omen_discipline_svalue"
-      ]
+      ],
+      "en": "Anath",
+      "short": "Anath",
+      "source": "Ugarit; Bet-Anat, Joz 19,38; Anatot, Jr 1,1"
     },
     "kothar": {
       "id": 1821,
@@ -306,7 +373,10 @@
       "omen": [
         "research_points_modifier",
         "omen_research_points_modifier_svalue"
-      ]
+      ],
+      "en": "Skilled and Wise",
+      "short": "Skilled and Wise",
+      "source": "Ugarit"
     },
     "eszmun": {
       "id": 1822,
@@ -320,7 +390,10 @@
       "omen": [
         "global_population_happiness",
         "omen_global_population_happiness"
-      ]
+      ],
+      "en": "Eshmun the Healer",
+      "short": "the Healer",
+      "source": "Fenicja"
     },
     "szemesz": {
       "id": 1823,
@@ -334,7 +407,10 @@
       "omen": [
         "global_monthly_state_loyalty",
         "omen_global_monthly_state_loyalty"
-      ]
+      ],
+      "en": "The Sun",
+      "short": "the Sun",
+      "source": "Bet-Szemesz, Joz 15,10; 19,38"
     },
     "jareach": {
       "id": 1824,
@@ -348,7 +424,10 @@
       "omen": [
         "global_commerce_modifier",
         "omen_global_commerce_modifier_svalue"
-      ]
+      ],
+      "en": "The Moon",
+      "short": "the Moon",
+      "source": "Ugarit"
     },
     "mot": {
       "id": 1825,
@@ -362,7 +441,10 @@
       "omen": [
         "hostile_attrition",
         "omen_hostile_attrition_svalue"
-      ]
+      ],
+      "en": "Death",
+      "short": "Death",
+      "source": "Ugarit"
     },
     "jam": {
       "id": 1826,
@@ -376,26 +458,86 @@
       "omen": [
         "naval_damage_done",
         "omen_naval_damage_done_svalue"
+      ],
+      "en": "The Sea",
+      "short": "the Sea",
+      "source": "Ugarit"
+    },
+    "nechusztan": {
+      "id": 1831,
+      "name": "Nechusztan",
+      "category": "fertility",
+      "group": "Relic",
+      "passive": [
+        "happiness_for_same_religion_modifier",
+        "deity_happiness_for_same_religion_modifier"
+      ],
+      "omen": [
+        "global_population_growth",
+        "omen_global_population_growth"
+      ],
+      "en": "The Bronze Serpent",
+      "short": "Bronze Serpent",
+      "source": "Lb 21,4-9; 2 Krl 18,4. Regionalność Judy i Symeona to interpretacja",
+      "regions": [
+        "N01",
+        "N03"
       ]
+    },
+    "dagan": {
+      "id": 1832,
+      "name": "Dagan",
+      "category": "economy",
+      "group": "Canaan",
+      "icon": "deity_tribal_wealth",
+      "passive": [
+        "global_tax_modifier",
+        "deity_global_tax_modifier_svalue"
+      ],
+      "omen": [
+        "global_monthly_food_modifier",
+        "omen_global_monthly_food_modifier"
+      ],
+      "en": "The Grain",
+      "short": "the Grain",
+      "source": "Bet-Dagon w Judzie, Joz 15,41, i w Aserze, Joz 19,27. Lokalny kult to wniosek z nazw"
     }
   },
   "profiles": {
     "N01": {
       "start": [
-        "cewaot",
-        "bet_el",
-        "szofet",
+        "gibbor",
+        "dagan",
+        "szemesz",
         "aszera"
       ],
       "regional": [
         "aszera",
         "szemesz",
-        "mot"
-      ]
+        "mot",
+        "dagan"
+      ],
+      "fidelity": 30,
+      "centralization": 12,
+      "shares": {
+        "el": 20,
+        "yahweh": 20,
+        "mixed": 25,
+        "local": 35
+      },
+      "practices": {
+        "baal": 35,
+        "asherah": 45,
+        "heights": 75,
+        "home": 80
+      },
+      "sanctuary": 4284,
+      "sanctuary_basis": "tradycja",
+      "sanctuary_note": "Hebron: ołtarz w Mamre, Rdz 13,18; 2 Sm 15,7"
     },
     "N02": {
       "start": [
-        "nissi",
+        "baal",
         "jire",
         "elohe",
         "hadad"
@@ -404,39 +546,90 @@
         "hadad",
         "szemesz",
         "baal"
-      ]
+      ],
+      "fidelity": 22,
+      "centralization": 10,
+      "shares": {
+        "el": 25,
+        "yahweh": 10,
+        "mixed": 25,
+        "local": 40
+      },
+      "practices": {
+        "baal": 55,
+        "asherah": 35,
+        "heights": 75,
+        "home": 75
+      },
+      "sanctuary": 4151,
+      "sanctuary_basis": "epigrafika",
+      "sanctuary_note": "Nebo: naczynia Jahwe na steli Meszy, IX w. p.n.e."
     },
     "N03": {
       "start": [
         "gibbor",
         "bet_el",
         "szemesz",
-        "roi"
+        "nechusztan"
       ],
       "regional": [
         "szemesz",
         "mot",
         "aszera"
-      ]
+      ],
+      "fidelity": 28,
+      "centralization": 12,
+      "shares": {
+        "el": 20,
+        "yahweh": 20,
+        "mixed": 20,
+        "local": 40
+      },
+      "practices": {
+        "baal": 30,
+        "asherah": 35,
+        "heights": 70,
+        "home": 85
+      },
+      "sanctuary": 4313,
+      "sanctuary_basis": "tradycja",
+      "sanctuary_note": "Beer-Szewa: El Olam, Rdz 21,33"
     },
     "N04": {
       "start": [
         "anat",
         "jire",
         "eljon",
-        "roi"
+        "aszera"
       ],
       "regional": [
         "anat",
         "aszera",
         "szemesz"
-      ]
+      ],
+      "fidelity": 25,
+      "centralization": 15,
+      "shares": {
+        "el": 30,
+        "yahweh": 10,
+        "mixed": 25,
+        "local": 35
+      },
+      "practices": {
+        "baal": 40,
+        "asherah": 45,
+        "heights": 75,
+        "home": 80
+      },
+      "sanctuary": 4258,
+      "sanctuary_basis": "tradycja",
+      "sanctuary_note": "Rama: ołtarz Samuela, 1 Sm 7,17"
     },
     "N05": {
       "start": [
         "asztoret",
         "kothar",
-        "szalom",
+        "szemesz",
         "olam"
       ],
       "regional": [
@@ -444,26 +637,63 @@
         "kothar",
         "jam",
         "anat",
-        "aszera"
-      ]
+        "aszera",
+        "szemesz"
+      ],
+      "fidelity": 15,
+      "centralization": 8,
+      "shares": {
+        "el": 20,
+        "yahweh": 5,
+        "mixed": 20,
+        "local": 55
+      },
+      "practices": {
+        "baal": 50,
+        "asherah": 45,
+        "heights": 75,
+        "home": 80
+      },
+      "sanctuary": 4276,
+      "sanctuary_basis": "tradycja",
+      "sanctuary_note": "Sorea: ołtarz Manoacha, Sdz 13,19"
     },
     "N06": {
       "start": [
         "baal",
         "bet_el",
-        "rachum",
+        "eljon",
         "hadad"
       ],
       "regional": [
         "baal",
         "hadad",
         "eszmun",
-        "aszera"
-      ]
+        "aszera",
+        "anat",
+        "szemesz"
+      ],
+      "fidelity": 18,
+      "centralization": 8,
+      "shares": {
+        "el": 25,
+        "yahweh": 5,
+        "mixed": 20,
+        "local": 50
+      },
+      "practices": {
+        "baal": 60,
+        "asherah": 45,
+        "heights": 75,
+        "home": 80
+      },
+      "sanctuary": 4179,
+      "sanctuary_basis": "interpretacja",
+      "sanctuary_note": "Kedesz: miasto schronienia, Joz 20,7"
     },
     "N07": {
       "start": [
-        "gibbor",
+        "baal",
         "jire",
         "szaddaj",
         "hadad"
@@ -472,11 +702,28 @@
         "hadad",
         "baal",
         "mot"
-      ]
+      ],
+      "fidelity": 24,
+      "centralization": 8,
+      "shares": {
+        "el": 30,
+        "yahweh": 10,
+        "mixed": 25,
+        "local": 35
+      },
+      "practices": {
+        "baal": 50,
+        "asherah": 40,
+        "heights": 75,
+        "home": 80
+      },
+      "sanctuary": 4149,
+      "sanctuary_basis": "interpretacja",
+      "sanctuary_note": "Jazer: miasto lewickie, Joz 21,39"
     },
     "N08": {
       "start": [
-        "nissi",
+        "asztoret",
         "jam",
         "eljon",
         "eszmun"
@@ -486,13 +733,31 @@
         "eszmun",
         "jareach",
         "asztoret",
-        "aszera"
-      ]
+        "aszera",
+        "dagan"
+      ],
+      "fidelity": 12,
+      "centralization": 5,
+      "shares": {
+        "el": 15,
+        "yahweh": 3,
+        "mixed": 17,
+        "local": 65
+      },
+      "practices": {
+        "baal": 70,
+        "asherah": 55,
+        "heights": 75,
+        "home": 85
+      },
+      "sanctuary": 4187,
+      "sanctuary_basis": "interpretacja",
+      "sanctuary_note": "Kabul: brak poświadczonego sanktuarium"
     },
     "N09": {
       "start": [
         "anat",
-        "jire",
+        "kothar",
         "elohe",
         "hadad"
       ],
@@ -501,11 +766,28 @@
         "hadad",
         "aszera",
         "kothar"
-      ]
+      ],
+      "fidelity": 18,
+      "centralization": 6,
+      "shares": {
+        "el": 25,
+        "yahweh": 5,
+        "mixed": 20,
+        "local": 50
+      },
+      "practices": {
+        "baal": 60,
+        "asherah": 45,
+        "heights": 75,
+        "home": 80
+      },
+      "sanctuary": 4199,
+      "sanctuary_basis": "interpretacja",
+      "sanctuary_note": "En-Dor: okolica Taboru, Pwt 33,19"
     },
     "N10": {
       "start": [
-        "cewaot",
+        "baal",
         "jareach",
         "eljon",
         "eszmun"
@@ -515,34 +797,132 @@
         "eszmun",
         "jam",
         "baal"
-      ]
+      ],
+      "fidelity": 16,
+      "centralization": 6,
+      "shares": {
+        "el": 20,
+        "yahweh": 5,
+        "mixed": 20,
+        "local": 55
+      },
+      "practices": {
+        "baal": 60,
+        "asherah": 45,
+        "heights": 75,
+        "home": 80
+      },
+      "sanctuary": 4190,
+      "sanctuary_basis": "interpretacja",
+      "sanctuary_note": "Rimmon: miasto lewickie, 1 Krn 6,62"
     },
     "N11": {
       "start": [
         "cewaot",
         "bet_el",
-        "mekaddesz",
+        "szemesz",
         "aszera"
       ],
       "regional": [
         "aszera",
         "anat",
         "szemesz"
-      ]
+      ],
+      "fidelity": 35,
+      "centralization": 30,
+      "shares": {
+        "el": 35,
+        "yahweh": 15,
+        "mixed": 25,
+        "local": 25
+      },
+      "practices": {
+        "baal": 40,
+        "asherah": 45,
+        "heights": 65,
+        "home": 75
+      },
+      "sanctuary": 4261,
+      "sanctuary_basis": "tradycja",
+      "sanctuary_note": "Szilo: Joz 18,1; 1 Sm 1-4"
     },
     "N12": {
       "start": [
         "baal",
         "jire",
         "elohe",
-        "el_roi"
+        "aszera"
       ],
       "regional": [
         "baal",
         "hadad",
         "kothar",
-        "mot"
-      ]
+        "mot",
+        "aszera"
+      ],
+      "fidelity": 25,
+      "centralization": 12,
+      "shares": {
+        "el": 30,
+        "yahweh": 10,
+        "mixed": 25,
+        "local": 35
+      },
+      "practices": {
+        "baal": 60,
+        "asherah": 50,
+        "heights": 75,
+        "home": 80
+      },
+      "sanctuary": 4246,
+      "sanctuary_basis": "interpretacja",
+      "sanctuary_note": "Tirsa: w regionie wzgórza z figurką byka, XII w. p.n.e."
+    }
+  },
+  "other": {
+    "fidelity": 20,
+    "centralization": 10,
+    "shares": {
+      "el": 25,
+      "yahweh": 10,
+      "mixed": 25,
+      "local": 40
+    },
+    "practices": {
+      "baal": 50,
+      "asherah": 45,
+      "heights": 75,
+      "home": 80
+    }
+  },
+  "ark": {
+    "site": 4261,
+    "note": "Szilo: Joz 18,1; 1 Sm 4. Miejsce w 1207 p.n.e. to tradycja biblijna, nie ustalenie archeologiczne"
+  },
+  "levite_cities": {
+    "4284": "Hebron, Joz 21,11",
+    "4295": "Esztemoa, Joz 21,14",
+    "4237": "Geba, Joz 21,17",
+    "4179": "Kedesz, Joz 21,32",
+    "4190": "Rimmon, 1 Krn 6,62",
+    "4149": "Jazer, Joz 21,39",
+    "4161": "Cheszbon, Joz 21,39"
+  },
+  "reform": {
+    "2": {
+      "fidelity": 45,
+      "centralization": 20,
+      "ai_from": 1860
+    },
+    "3": {
+      "fidelity": 65,
+      "centralization": 50,
+      "ai_from": 2150
+    },
+    "4": {
+      "fidelity": 80,
+      "centralization": 70,
+      "ai_from": 2400
     }
   }
 }

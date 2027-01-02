@@ -1,31 +1,40 @@
 """Build the variant C overlay in the installer output only."""
 import json,re
 from pathlib import Path
+from . import mechanics
 
 HERE=Path(__file__).parent
 BLESSINGS=['hosts','fields','covenant','flocks']
 CATEGORIES=['war','economy','culture','fertility']
-def validate(db,profiles):
-    if set(profiles)!={f'N{i:02}' for i in range(1,13)} or len(db)!=27:
-        raise ValueError('Incomplete catalog')
-    if {r['id'] for r in db.values()}!=set(range(1800,1827)):
-        raise ValueError('Duplicate or shifted deity IDs')
-    if [sum(r['group']==g for r in db.values()) for g in ['YHWH','El','Canaan']]!=[10,6,11]:
-        raise ValueError('Invalid deity groups')
+GROUPS=dict(YHWH=10,El=6,Canaan=12,Relic=1)
+TAGS=[f'N{i:02}' for i in range(1,13)]
+def validate(catalog):
+    db,profiles=catalog['deities'],catalog['profiles']
+    if list(profiles)!=TAGS or len(db)!=29:raise ValueError('Incomplete catalog')
+    # 1827-1830 belong to the four blessings of stage IV.
+    if sorted(r['id'] for r in db.values())!=[*range(1800,1827),1831,1832]:raise ValueError('Duplicate or shifted deity IDs')
+    if {g:sum(r['group']==g for r in db.values()) for g in GROUPS}!=GROUPS:raise ValueError('Invalid deity groups')
+    if any(not r.get(f) for r in db.values() for f in ('name','en','short','source')):raise ValueError('Missing translation or source')
     for tag,p in profiles.items():
         initial=[db[k] for k in p['start']]
-        if [r['category'] for r in initial]!=CATEGORIES or len({r['group'] for r in initial})!=3:
-            raise ValueError(tag+' mixed pantheon')
-        if any(db[k]['group']!='Canaan' for k in p['regional']) or any(
-            db[k]['group']=='Canaan' and k not in p['regional'] for k in p['start']):
-            raise ValueError(tag+' regional catalog')
+        if [r['category'] for r in initial]!=CATEGORIES:raise ValueError(tag+' pantheon slots')
+        if sum(r['group'] in ('Canaan','Relic') for r in initial)<2 or sum(r['group']=='YHWH' for r in initial)>1:
+            raise ValueError(tag+' stage I must stay mostly pagan')
+        for k in p['start']:
+            r=db[k]
+            if (r['group']=='YHWH' and not r.get('early')) or (r['group']=='Canaan' and k not in p['regional']) or (r['group']=='Relic' and tag not in r['regions']):
+                raise ValueError(tag+' cannot start with '+k)
+        if any(db[k]['group']!='Canaan' for k in p['regional']):raise ValueError(tag+' regional catalog')
+    for name,p in {**profiles,'other':catalog['other']}.items():
+        if sum(p['shares'].values())!=100:raise ValueError(name+' shares')
+        if not all(0<=v<=100 for v in [p['fidelity'],p['centralization'],*p['shares'].values(),*p['practices'].values()]):raise ValueError(name+' range')
     if set.union(*(set(p['regional']) for p in profiles.values()))!={k for k,r in db.items() if r['group']=='Canaan'}:
         raise ValueError('Unreachable regional cult')
 
 def apply(output,roots):
     catalog=json.loads((HERE/'catalog.json').read_text('utf8'))
     db,profiles=catalog['deities'],catalog['profiles']
-    validate(db,profiles)
+    validate(catalog)
     def get(path):return output[Path(path)].decode('utf-8-sig')
     def put(path,text):output[Path(path)]=text.encode('utf8' if path.startswith('setup/') else 'utf-8-sig')
     def once(path,needle,replacement):
@@ -40,7 +49,7 @@ def apply(output,roots):
         table.update({p.name:v.decode('utf-8-sig') for p,v in output.items() if p.parent==Path(folder)})
         return table
     for name,s in merged('setup/main/deities').items():
-        if any(1800<=int(i)<=1830 for i in re.findall(r'(?m)^\s*(\d+)\s*=\s*\{',s)):
+        if any(1800<=int(i)<=1899 for i in re.findall(r'(?m)^\s*(\d+)\s*=\s*\{',s)):
             raise ValueError('Deity ID collision '+name)
     sv='\n'.join(merged('common/script_values').values())
     loc=['l_english:']
@@ -50,17 +59,23 @@ def apply(output,roots):
         key='ny_rel_'+k
         entries.append((row['id'],key))
         icon='ny_deity_'+k
-        blob=(HERE/'icons'/(icon+'.dds')).read_bytes()
-        if blob[:4]!=b'DDS ' or [int.from_bytes(blob[i:i+4],'little') for i in (12,16)]!=[100,100]:
-            raise ValueError(icon)
-        output[Path('gfx/interface/icons/deities')/(icon+'.dds')]=blob
+        if 'icon' in row: # Borrowed from the local game or BAR until Muse paints one.
+            icon=row['icon']
+            if not any((roots[r]/'gfx/interface/icons/deities'/(icon+'.dds')).exists() for r in ('IR','BAR')):raise ValueError(icon)
+        else:
+            blob=(HERE/'icons'/(icon+'.dds')).read_bytes()
+            if blob[:4]!=b'DDS ' or [int.from_bytes(blob[i:i+4],'little') for i in (12,16)]!=[100,100]:
+                raise ValueError(icon)
+            output[Path('gfx/interface/icons/deities')/(icon+'.dds')]=blob
         group=row['group']
         gate='ny_rel_tribe = yes '
         if group=='Canaan':
             tags=' '.join('tag = '+t for t,p in profiles.items() if k in p['regional'])
-            gate+='ny_rel_stage_1 = yes OR = { '+tags+' }'
+            gate+='ny_rel_stage_1 = yes OR = { '+tags+' ny_rel_other = yes }'
         elif group=='El':gate+='OR = { ny_rel_stage_1 = yes ny_rel_stage_2 = yes }'
-        else:gate+='NOT = { ny_rel_stage_4 = yes }'
+        elif group=='Relic':gate+='OR = { ny_rel_stage_1 = yes ny_rel_stage_2 = yes } OR = { '+' '.join('tag = '+t for t in row['regions'])+' }'
+        elif row.get('early'):gate+='NOT = { ny_rel_stage_4 = yes }'
+        else:gate+='OR = { ny_rel_stage_2 = yes ny_rel_stage_3 = yes }'
         p,v=row['passive'];o,w=row['omen']
         for val in (v,w):
             if not re.search(r'(?m)^\s*'+re.escape(val)+r'\s*=',sv):raise ValueError(val)
@@ -73,8 +88,9 @@ def apply(output,roots):
     deity_category = {row['category']}
     deification_trigger = {{ always = no }}
 }}""")
-        for prefix in ('deity_','omen_'):loc.append(f' {prefix}{key}:0 "{row["name"]}"')
-        loc.append(f' omen_{key}_desc:0 "{row["name"]} | {group} | {row["category"].title()}"')
+        for prefix in ('deity_','omen_'):loc.append(f' {prefix}{key}:0 "{row["name"]} ({row["short"]})"')
+        loc+=[f' {key}_name:0 "{row["name"]}"',f' {key}_en:0 "{row["en"]}"']
+        loc.append(f' omen_{key}_desc:0 "{row["name"]}, {row["en"]} | {group} | {row["category"].title()}"')
     put('common/deities/ny_rel_core.txt','\n'.join(defs)+'\n')
     for idx,name in enumerate(BLESSINGS):entries.append((1827+idx,'ny_'+name))
     put('setup/main/deities/ny_rel_core.txt','deity_manager = {\n deities_database = {\n'+''.join(
@@ -96,20 +112,16 @@ def apply(output,roots):
         if not m or 'religion = ny_yahweh' not in m[1] or 'pantheon' in m[1]:raise ValueError(tag)
         slots=''.join('  { deity = %d }\n'%db[k]['id'] for k in profile['start'])
         put(path,s[:m.end(1)]+' pantheon = {\n'+slots+' }\n'+s[m.end(1):])
-    triggers=['ny_rel_tribe = { religion = ny_yahweh OR = { '+' '.join('tag = '+t for t in profiles)+' } }']
+    state,rules,words=mechanics.files(catalog)
+    triggers=[rules]
     for i,name in enumerate(('Polytheism','Yahwism','Monolatry','Judaism'),1):
         clause=f'has_variable = ny_rel_stage var:ny_rel_stage = {i}'
         if i==1:clause='OR = { NOT = { has_variable = ny_rel_stage } AND = { '+clause+' } }'
         triggers.append(f'ny_rel_stage_{i} = {{ {clause} }}')
         loc.append(f' ny_rel_stage_{i}:0 "{name}"')
     put('common/scripted_triggers/ny_rel_core.txt','\n'.join(triggers)+'\n')
+    loc+=[f' {k}:0 "{v}"' for k,v in words.items()]
     put('localization/english/ny_rel_core_l_english.yml','\n'.join(loc)+'\n')
-    put('common/scripted_effects/ny_rel_core.txt','''ny_rel_init = {
-    if = {
-        limit = { ny_rel_tribe = yes NOT = { has_variable = ny_rel_stage } }
-        set_variable = { name = ny_rel_stage value = 1 }
-    }
-}
-''')
-    for path,anchor in [('common/scripted_effects/ny_genesis_watch.txt','ny_genesis_watch = {'),('common/on_action/ny_genesis_opening.txt','effect = {')]:
-        once(path,anchor,anchor+'\n ny_rel_init = yes')
+    for path,text in state.items():put(path,text)
+    for path,anchor,call in [('common/scripted_effects/ny_genesis_watch.txt','ny_genesis_watch = {','ny_rel_tick'),('common/on_action/ny_genesis_opening.txt','effect = {','ny_rel_init')]:
+        once(path,anchor,anchor+'\n '+call+' = yes')

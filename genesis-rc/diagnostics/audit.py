@@ -2,6 +2,7 @@
 import json,re,zipfile,sys
 from pathlib import Path
 from collections import Counter
+from religion import check as religion_check
 
 def read_save(path):
     if zipfile.is_zipfile(path):
@@ -93,7 +94,7 @@ def audit(text,base):
         for i,b in re.findall(r'(?ms)^\t\t(\d+)=\{(.*?)^\t\t\}',manager):
             name=re.search(r'\bdeity="([^"]+)"',b)
             if name:gods[i]=name[1]
-        check('Deities',len(set(expected.values()))==31 and set(expected.values())<=set(gods.values()),'ny_rel registry')
+        check('Deities',len(set(expected.values()))==33 and set(expected.values())<=set(gods.values()),'ny_rel registry')
         if val(text,'date').strip('"') in ('1693.1.1','1693.2.1','1693.3.1'):
             setup=source('setup/main/00_default.txt')
             for n in range(1,13):
@@ -104,6 +105,7 @@ def audit(text,base):
                 slots=block.partition('\n\t\t\tpantheon=')[2].partition('\n\t\t\t}')[0]
                 got=sorted(gods.get(i,'?') for i in re.findall(r'(?m)^\s*deity=(\d+)',slots))
                 check('Pantheon',len(wanted)==4 and got==wanted,f'{tag} {got} expected {wanted}')
+        for kind,good,msg in religion_check(text,base,gods,val(text,'date').strip('"')):check(kind,good,msg)
     return dict(date=val(text,'date'),rows=rows,summary={kind:f'{num-errors[kind]}/{num}' for kind,num in totals.items()},issues=problems)
 
 if __name__=='__main__':
