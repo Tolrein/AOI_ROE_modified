@@ -290,9 +290,9 @@ def files(c):
      'common/scripted_guis/ny_rel_core.txt':'''ny_rel_renew_covenant_sgui = {
     scope = country
     is_shown = { ny_rel_can_see_renewal = yes }
-    is_valid = { ny_rel_can_see_renewal = yes ny_rel_can_renew = yes }
+    is_valid = { ny_rel_can_renew = yes }
     ai_is_valid = { always = no }
-    effect = { ny_rel_renew_start = yes }
+    effect = { if = { limit = { ny_rel_can_see_renewal = yes } ny_rel_renew_start = yes } }
 }
 ''',
      'decisions/ny_rel_core.txt':'''country_decisions = {
