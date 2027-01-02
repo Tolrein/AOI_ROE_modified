@@ -1,0 +1,50 @@
+source,target,label,group
+acrean,ny_can_carmel,Karmelsko-szarońska,canaanite
+apeqi,apeqi,Okolice Afeku,canaanite
+ardata,ardata,Zaplecze Ardaty,canaanite
+asdodi,ny_can_south_coast,Południowonadmorska,canaanite
+asqaloni,ny_can_south_coast,Południowonadmorska,canaanite
+batiri,batiri,Płaskowyż Ar,sinai_palestinian
+berotian,ny_can_north_ports,Północnokananejska,canaanite
+beyt_se_ani,ny_can_valleys,Kananejska dolin,canaanite
+byblosian,ny_can_north_ports,Północnokananejska,canaanite
+dani,ny_can_galilee,Galilejska,canaanite
+diboni,diboni,Okolice Dibonu,sinai_palestinian
+dori,ny_can_carmel,Karmelsko-szarońska,canaanite
+elathi,elathi,Okolice Elatu,sinai_palestinian
+gazan,ny_can_south_coast,Południowonadmorska,canaanite
+gezeri,ny_can_shephelah,Kananejska Szefeli,canaanite
+gil_adi,gil_adi,Gilead,sinai_palestinian
+harifi,harifi,Pogranicze Araby,sinai_palestinian
+hatserimi,ny_can_south_frontier,Kananejska pogranicza południowego,canaanite
+hazi,hazi,Dolina Bekaa – Hazi,canaanite
+hebroni,ny_can_hebron,Hebrońska,canaanite
+horonayimi,horonayimi,Okolice Choronaim,sinai_palestinian
+huzaza,huzaza,Danabu i Bekaa,canaanite
+jaffan,ny_can_south_coast,Południowonadmorska,canaanite
+jerichoi,jerichoi,Okolice Jerycha,sinai_palestinian
+kumidui,kumidui,Dolina Bekaa – Kumidu,canaanite
+lakisi,ny_can_shephelah,Kananejska Szefeli,canaanite
+mahanayimi,mahanayimi,Okolice Machanaim,sinai_palestinian
+megiddoi,ny_can_valleys,Kananejska dolin,canaanite
+nabataean,ny_edom_highlands,Południowe wyżyny Edomu – robocza,sinai_palestinian
+ny_early_israelite,ny_early_israelite,Wczesnoizraelska,ny_israelite_group
+qamoni,qamoni,Okolice Kamon,canaanite
+qedesi,ny_can_galilee,Galilejska,canaanite
+rabbat_ammoni,rabbat_ammoni,Okolice Rabby,sinai_palestinian
+raqqati,ny_can_galilee,Galilejska,canaanite
+rehobi,ny_can_galilee,Galilejska,canaanite
+saban,ny_can_south_frontier,Kananejska pogranicza południowego,canaanite
+sama,sama,Północne pogranicze Gileadu,sinai_palestinian
+samarian,ny_can_central_highlands,Środkowowyżynna,canaanite
+sidonian,ny_can_north_ports,Północnokananejska,canaanite
+silohi,ny_can_central_highlands,Środkowowyżynna,canaanite
+siri_basani,siri_basani,Pogranicze Baszanu,canaanite
+sittimi,sittimi,Okolice Szittim,sinai_palestinian
+so_ari,so_ari,Okolice Soaru,sinai_palestinian
+sokohi,ny_can_carmel,Karmelsko-szarońska,canaanite
+sukkoti,sukkoti,Okolice Sukkot,sinai_palestinian
+tidhari,ny_can_south_frontier,Kananejska pogranicza południowego,canaanite
+tyrian,ny_can_north_ports,Północnokananejska,canaanite
+yeru_shalemi,ny_can_central_highlands,Środkowowyżynna,canaanite
+yizra_elite,ny_can_valleys,Kananejska dolin,canaanite
