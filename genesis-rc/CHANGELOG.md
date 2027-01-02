@@ -2,6 +2,12 @@
 
 Wspólny changelog projektu. Zasady: każdy autor dopisuje wpisy na górze, pod najnowszą datą, w sekcji podpisanej swoim imieniem; nie edytujemy cudzych sekcji.
 
+## 2027-01-02 — Claude Code · Zakładki panelu religii
+
+- Warstwy genesis_zzr_ui_01 (gui/religion_view.gui jako różnica względem Better UI) i genesis_zzr_ui_02 (ny_rel_gui_*). Dla N01–N12 pod paskiem etapu jest rząd Deities, Omens, Holy Sites, Priesthood, Reforms. Poprzednie zakładki miały position wewnątrz vbox, co silnik zgłasza jako „Widget cannot have a position in a layout”.
+- Deities i Holy Sites to natywne widoki Better UI. Omeny wywołuje się portretem, wymiana bóstwa pozostaje w Deities. Wybór zakładki jest stanem GUI i nie trafia do zapisu. Wartości bez danych w core mają kreskę.
+- Wymaga religion_core z ny-religion-core (triggery ny_rel_tribe i ny_rel_stage_1–4). Kompilacja na 5d95eb2 przechodzi, gra ładuje kampanię bez błędów tych plików. Panel nie był jeszcze otwierany w grze, test graficzny 1920×1080 i 1600×900 pozostaje do wykonania.
+
 ## 2027-01-02 — Codex · Micpa i NY_Test
 
 - ny_mizpah_convene i ny_mizpah_accept zapisują wartości po ny_era_join. Usunięto nadpisanie 50/50 oraz 55/50. Wymuszone przyjęcie nadal daje 20/40.
