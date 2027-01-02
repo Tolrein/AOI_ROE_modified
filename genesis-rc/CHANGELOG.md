@@ -2,6 +2,15 @@
 
 Wspólny changelog projektu. Zasady: każdy autor dopisuje wpisy na górze, pod najnowszą datą, w sekcji podpisanej swoim imieniem; nie edytujemy cudzych sekcji.
 
+## 2027-01-02 — Claude Code · Panel religii, dopracowanie (punkty 14–21)
+
+- Zakładki mają własne ikony, a aktywna złotą linię. Etapy I–IV mają medaliony na pasku i w Reforms (genesis_zzr_ui_04, gfx/interface/icons/ny_rel_gui).
+- Panel czyta zmienne z religion_core/DANE_PANELU.md: wierność, centralizację, arcykapłana, sanktuarium, Arkę, Lewitów, wierzenia, praktyki i postęp etapu. Brak zmiennej to kreska. Reforms uruchamia ny_rel_renew_covenant_sgui.
+- Holy Sites pokazuje sanktuarium i Arkę w osobnych wierszach oraz komunikat przy pustej liście. „Open offices” nazywa się teraz „Open government”.
+- Nazwy bóstw z tłumaczeniem zajmują do dwóch wierszy. Omens i Reforms mają przewijanie na niskie ekrany.
+- genesis_zzr_ui_03 zmienia gui/select_pantheon_deity.gui z BAR. U czcicieli Jahwe lista bóstw otwiera się na prawo od potwierdzenia omenu. U innych państw w 1920×1080 zostaje w tym samym miejscu, w innych rozdzielczościach jest liczona od środka ekranu.
+- Próba na ny-claude-religion-core a49d30b5: Juda 1920×1080, Efraim i Egipt 1600×900. Egipt ma niezmieniony panel Better UI.
+
 ## 2027-01-02 — Claude Code · Zakładki panelu religii
 
 - Warstwy genesis_zzr_ui_01 (gui/religion_view.gui jako różnica względem Better UI) i genesis_zzr_ui_02 (ny_rel_gui_*). Dla N01–N12 pod paskiem etapu jest rząd Deities, Omens, Holy Sites, Priesthood, Reforms. Poprzednie zakładki miały position wewnątrz vbox, co silnik zgłasza jako „Widget cannot have a position in a layout”.
