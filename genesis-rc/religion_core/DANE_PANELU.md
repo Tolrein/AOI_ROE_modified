@@ -24,6 +24,8 @@ Ustawiane dla każdego państwa z `ny_rel_tribe = yes`. Ten warunek obejmuje ter
 | `ny_rel_levites` | 0–100 | Pozycja Lewitów, wspólna dla wszystkich plemion |
 | `ny_rel_levite_cities` | liczba | Miasta lewickie w granicach państwa |
 
+Pomocnicze, nie do pokazywania: `ny_rel_israel`, `ny_rel_left`. Po porzuceniu religii część zmiennych zostaje, więc panel zawsze sprawdza najpierw `ny_rel_tribe`.
+
 Stan wspólny trzymają zmienne globalne `ny_rel_ark_site` i `ny_rel_levites_standing`. Panel powinien czytać kopie państwowe z tabeli.
 
 ## Reforma

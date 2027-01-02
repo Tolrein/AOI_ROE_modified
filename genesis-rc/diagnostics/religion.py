@@ -29,7 +29,9 @@ def countries(text):
     out={}
     for m in re.finditer(r'(?m)^\t\t(\d+)=\{\n\t\t\ttag="(\w+)"',text):
         end=text.find('\n\t\t}',m.end());block=text[m.start():end+4]
-        if re.search(r'(?m)^\t\t\treligion="ny_yahweh"',block):out[m[2]]=(m[1],block)
+        if re.search(r'(?m)^\t\t\treligion="ny_yahweh"',block):
+            now=re.search(r'(?m)^\t\t\thistorical="(\w+)"',block) # The tag after a formable decision.
+            out[now[1] if now else m[2]]=(m[1],block)
     return out
 
 def rules(base):

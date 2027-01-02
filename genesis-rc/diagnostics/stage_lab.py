@@ -9,6 +9,7 @@ from religion import countries,variables
 from ny_paths import executable
 from packages import MOD
 
+CONVERT='Q41' # Any small state of another religion.
 def running():return [p.pid for p in psutil.process_iter(['name']) if (p.info['name'] or '').lower()=='imperator.exe']
 
 # Month counter per country. N01 passes the real conditions, reform ticks and event. Others jump straight to a stage.
@@ -27,17 +28,31 @@ ny_rel_lab = {
     if = { limit = { var:ny_rel_lab_month = 2 OR = { tag = N03 tag = N11 tag = N08 } } ny_rel_advance = yes }
     if = { limit = { var:ny_rel_lab_month = 4 OR = { tag = N03 tag = N11 } } ny_rel_advance = yes }
     if = { limit = { var:ny_rel_lab_month = 5 tag = N11 } ny_rel_advance = yes }
+    if = { limit = { var:ny_rel_lab_month = 3 tag = N05 } change_country_tag = 1IR }
+    if = { limit = { var:ny_rel_lab_month = 4 tag = N08 } set_country_religion = canaanite_religion }
 }
 ny_rel_lab_outsider = {
     if = { limit = { tag = WAS current_date >= 1693.3.1 NOT = { has_variable = ny_rel_lab_month } }
         set_variable = { name = ny_rel_lab_month value = 0 }
         set_country_religion = ny_yahweh
 OUTSIDER    }
+    if = { limit = { tag = WAS }
+        if = { limit = { ny_rel_open_4 = yes } debug_log = "NYLAB open_4 yes" }
+        else = { debug_log = "NYLAB open_4 no" }
+    }
+    # Returning tribe, and a subject of Ephraim that converts once Ephraim is monotheistic.
+    if = { limit = { tag = N08 current_date >= 1693.7.1 ny_rel_tribe = no } debug_log = "NYLAB N08 returns" ny_rel_embrace = yes }
+    if = { limit = { tag = CONVERT current_date >= 1693.7.1 ny_rel_tribe = no ny_rel_open_4 = yes }
+        c:N11 = { make_subject = { target = root type = feudatory } }
+        debug_log = "NYLAB CONVERT embraces"
+        ny_rel_embrace = yes
+    }
 }
 '''
 # A slot with a recent omen is closed by the game, so one open slot is enough. Each open one is logged.
 HOOK=HOOK.replace('OUTSIDER',''.join(f'        if = {{ limit = {{ any_available_deity = {{ this = deity:omen_ny_rel_{k} }} }} debug_log = "NYLAB outsider_can_choose {k}" }}\n' for k in ('baal','dagan','jire','szemesz','elohe','aszera','olam')))
 def build(source,mod):
+    HOOK=globals()['HOOK'].replace('CONVERT',CONVERT)
     shutil.copytree(source,mod)
     def edit(path,old,new):
         f=mod/path;s=f.read_text('utf-8-sig')
@@ -82,7 +97,7 @@ def run(source,out,months):
         if proc.poll() is None:proc.terminate();proc.wait(timeout=30)
     return report(out)
 
-WANT={'N01':2,'N03':3,'N08':2,'N11':4,'N02':1}
+WANT={'N01':2,'N03':3,'N08':2,'N11':4,'N02':1,CONVERT:4}
 def report(out):
     """Check all saves. Returns the number of problems."""
     bad=0;last={}
@@ -98,7 +113,8 @@ def report(out):
         if got!=s:bad+=1;print('ETAP',t,'oczekiwany',s,'odczytany',got)
     if 'WAS' not in last or 'fidelity' not in last['WAS']:bad+=1;print('Państwo spoza N01–N12 nie dostało danych religii')
     logs=''.join(l.read_text('utf-8-sig',errors='replace') for l in (out/'logs').glob('*.log'))
-    for mark in ('NYLAB can_renew','NYLAB outsider_can_choose'):
+    if '1IR' not in last or 'israel' not in last['1IR']:bad+=1;print('Zmiana tagu zgubiła znacznik Izraela')
+    for mark in ('NYLAB open_4 no','NYLAB open_4 yes','NYLAB can_renew','NYLAB outsider_can_choose'):
         if mark not in logs:bad+=1;print('Brak znacznika',mark)
     err=(out/'logs/error.log').read_text('utf-8-sig',errors='replace').splitlines() if (out/'logs/error.log').exists() else []
     mine=[l for l in err if re.search(r'ny_rel|ny_yahweh|nechusztan|dagan',l) and 'is never used' not in l]

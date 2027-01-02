@@ -3,7 +3,7 @@ import json,sys,unittest
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(HERE),str(HERE.parent)]
-from religion import check_country,started,variables
+from religion import check_country,countries,started,variables
 from religion_core import mechanics,validate
 CAT=json.loads((HERE.parent/'religion_core/catalog.json').read_text('utf8'))
 DB=CAT['deities']
@@ -67,6 +67,15 @@ class Religion(unittest.TestCase):
         self.assertIn('Postęp reformy',bad(p,state(reform_id=1)))
         self.assertIn('Dominacja Jahwe',bad(enter(p,2),state(stage=2)))
         self.assertIn('Profile startowe',bad(p,state(fidelity=40),date='1693.2.1'))
+    def test_formed_tag(self):
+        save='\n\t\t7={\n\t\t\ttag="N05"\n\t\t\thistorical="1IR"\n\t\t\treligion="ny_yahweh"\n\t\t}\n'
+        self.assertEqual(list(countries(save)),['1IR'])
+    def test_other_states_follow_israel(self):
+        out,rules,_=mechanics.files(CAT);event=out['events/ny_rel_core.txt'].split('ny_rel.10 = {')[1]
+        for n in (2,3,4):
+            self.assertIn(f'trigger = {{ ny_rel_open_{n} = yes }}',event)
+            self.assertIn(f'var:ny_rel_stage >= {n} }}',rules)
+        self.assertIn('ny_rel_next_open = yes',rules.split('ny_rel_can_renew = {')[1])
     def test_missing_state_is_not_hidden(self):
         self.assertFalse(started('','1693.2.1'))
         self.assertTrue(started('flag="gamestart_drought_set"','1693.1.1'))

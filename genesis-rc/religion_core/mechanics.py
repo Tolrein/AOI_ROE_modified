@@ -31,6 +31,18 @@ def effects(c):
     pick=''
     for i,t in enumerate(profiles):pick+=f"        {'if' if not i else 'else_if'} = {{ limit = {{ tag = {t} }} ny_rel_seed_{t} = yes }}\n"
     out+='''ny_rel_init = {
+    # Survives a tag change, so a united Israel or Judah still counts as Israel.
+    if = {
+        limit = { ny_rel_tribe = yes ny_rel_other = no NOT = { has_variable = ny_rel_israel } }
+        set_variable = { name = ny_rel_israel value = 1 }
+    }
+    # A tribe of Israel comes back to the stage it had reached.
+    if = {
+        limit = { ny_rel_tribe = yes has_variable = ny_rel_left }
+        remove_variable = ny_rel_left
+        ny_rel_cults = yes
+        ny_rel_refresh = yes
+    }
     if = {
         limit = { ny_rel_tribe = yes NOT = { has_variable = ny_rel_stage } }
         set_variable = { name = ny_rel_stage value = 1 }
@@ -39,6 +51,41 @@ def effects(c):
         limit = { ny_rel_tribe = yes NOT = { has_variable = ny_rel_fidelity } }
 '''+pick+'''        else = { ny_rel_seed_other = yes }
         ny_rel_refresh = yes
+        if = {
+            limit = { ny_rel_israelite = no ny_rel_open_2 = yes }
+            trigger_event = { id = ny_rel.10 }
+        }
+    }
+}
+ny_rel_embrace = {
+    if = { limit = { ny_rel_tribe = no has_variable = ny_rel_stage NOT = { has_variable = ny_rel_left } } ny_rel_leave = yes }
+    change_religion_effect = { RELIGION = ny_yahweh }
+    hidden_effect = { ny_rel_init = yes }
+}
+# Israel keeps its stage for a later return. Others choose again when they return.
+ny_rel_leave = {
+    ny_rel_reform_clear = yes
+    if = { limit = { has_variable = ny_rel_high_priest } remove_variable = ny_rel_high_priest }
+    if = {
+        limit = { ny_rel_israelite = yes }
+        set_variable = { name = ny_rel_left value = 1 }
+    }
+    else = {
+        remove_variable = ny_rel_stage
+        if = { limit = { has_variable = ny_rel_fidelity } remove_variable = ny_rel_fidelity }
+    }
+}
+ny_rel_find_teacher = {
+    save_scope_as = ny_rel_convert
+    ordered_country = {
+        limit = {
+            num_of_cities >= 1
+            ny_rel_israelite = yes
+            ny_rel_tribe = yes
+            ny_rel_teacher_value >= 1
+        }
+        order_by = ny_rel_teacher_value
+        save_scope_as = ny_rel_teacher
     }
 }
 ny_rel_refresh = {
@@ -114,6 +161,10 @@ ny_rel_tick = {
         ny_rel_reform_tick = yes
         ny_rel_refresh_progress = yes
     }
+    else_if = {
+        limit = { has_variable = ny_rel_stage NOT = { has_variable = ny_rel_left } }
+        ny_rel_leave = yes
+    }
 }
 '''
     def add(var,v):return f'change_variable = {{ name = ny_rel_{var} add = {v} }}'
@@ -149,11 +200,11 @@ ny_rel_reform_tick = {{
     if = {{
         limit = {{ has_variable = ny_rel_reform_id NOT = {{ has_variable = ny_rel_reform_wait }} }}
         if = {{
-            limit = {{ has_variable = ny_rel_high_priest }}
+            limit = {{ has_variable = ny_rel_high_priest ny_rel_next_open = yes }}
             change_variable = {{ name = ny_rel_reform_progress add = 2 }}
         }}
         if = {{
-            limit = {{ var:ny_rel_reform_progress >= 100 }}
+            limit = {{ var:ny_rel_reform_progress >= 100 ny_rel_next_open = yes }}
             set_variable = {{ name = ny_rel_reform_progress value = 100 }}
             set_variable = {{ name = ny_rel_reform_wait value = 1 }}
             if = {{ limit = {{ ny_rel_stage_1 = yes }} trigger_event = {{ id = ny_rel.2 }} }}
@@ -175,16 +226,23 @@ ny_rel_advance = {
 }
 '''
     for stage in (2,3,4):
-        out+=f'ny_rel_enter_{stage} = {{\n    set_variable = {{ name = ny_rel_stage value = {stage} }}\n    ny_rel_reform_clear = yes\n'
-        for cat in CATEGORIES:
-            keep=' '.join(f'has_deity_in_pantheon = deity:omen_{k}' for k in allowed(db,stage,cat))
-            out+=f'    if = {{ limit = {{ NOT = {{ OR = {{ {keep} }} }} }} add_deity_to_pantheon = {{ deity = deity:omen_{SUCCESSOR[stage][cat]} }} }}\n'
+        out+=f'ny_rel_enter_{stage} = {{\n    set_variable = {{ name = ny_rel_stage value = {stage} }}\n    ny_rel_reform_clear = yes\n    ny_rel_cults = yes\n    ny_rel_shift_{stage} = yes\n    add_stability = -5\n    ny_rel_refresh_progress = yes\n}}\n'
+        out+=f'ny_rel_shift_{stage} = {{\n'
         keep=SHARE_SHIFT[stage]
         for k in ('el','mixed','local'):out+=f'    change_variable = {{ name = ny_rel_share_{k} multiply = {keep} }}\n'
         out+='    set_variable = { name = ny_rel_share_yahweh value = 100 }\n'+''.join(f'    change_variable = {{ name = ny_rel_share_yahweh subtract = var:ny_rel_share_{k} }}\n' for k in ('el','mixed','local'))
         for k,m in zip(PRACTICES,PRACTICE_SHIFT[stage]):
             if m!=1:out+=f'    change_variable = {{ name = ny_rel_practice_{k} multiply = {m} }}\n'
-        out+='    add_stability = -5\n    ny_rel_refresh_progress = yes\n}\n'
+        # A convert takes the customs of every stage up to the chosen one.
+        out+=f'}}\nny_rel_adopt_{stage} = {{\n    set_variable = {{ name = ny_rel_stage value = {stage} }}\n    ny_rel_cults = yes\n'+''.join(f'    ny_rel_shift_{n} = yes\n' for n in range(2,stage+1))+'    ny_rel_refresh_progress = yes\n}\n'
+    out+='# Replaces only the cults that the current stage does not allow.\nny_rel_cults = {\n'
+    for i,stage in enumerate((2,3,4)):
+        out+=f"    {'else_if' if i else 'if'} = {{\n        limit = {{ ny_rel_stage_{stage} = yes }}\n"
+        for cat in CATEGORIES:
+            keep=' '.join(f'has_deity_in_pantheon = deity:omen_{k}' for k in allowed(db,stage,cat))
+            out+=f'        if = {{ limit = {{ NOT = {{ OR = {{ {keep} }} }} }} add_deity_to_pantheon = {{ deity = deity:omen_{SUCCESSOR[stage][cat]} }} }}\n'
+        out+='    }\n'
+    out+='}\n'
     return out
 
 def values(c):
@@ -226,14 +284,34 @@ ny_rel_stage_progress_value = {
     min = 0
     max = 100
 }
+# Scope: a tribe of Israel. How close it is to scope:ny_rel_convert. AI takes the stage of the closest one.
+ny_rel_teacher_value = {
+    value = 0
+    if = { limit = { scope:ny_rel_convert = { is_subject_of = prev } } add = 1000 }
+    if = { limit = { alliance_with = scope:ny_rel_convert } add = 500 }
+    if = { limit = { opinion = { target = scope:ny_rel_convert value >= 50 } } add = 50 }
+    if = { limit = { opinion = { target = scope:ny_rel_convert value >= 100 } } add = 50 }
+    if = { limit = { opinion = { target = scope:ny_rel_convert value >= 150 } } add = 50 }
+}
 '''
     return s
 
 def triggers(c):
     tags=' '.join('tag = '+t for t in c['profiles'])
+    # Stage N is open to other states while a living tribe of Israel holds it or a later one.
+    opens=''.join(f'ny_rel_open_{n} = {{ any_country = {{ num_of_cities >= 1 ny_rel_israelite = yes ny_rel_tribe = yes has_variable = ny_rel_stage var:ny_rel_stage >= {n} }} }}\n' for n in (2,3,4))
     ai=' '.join(f'AND = {{ ny_rel_stage_{int(k)-1} = yes current_date >= {r["ai_from"]}.1.1 }}' for k,r in c['reform'].items())
     return f'''ny_rel_tribe = {{ religion = ny_yahweh }}
 ny_rel_other = {{ NOT = {{ OR = {{ {tags} }} }} }}
+ny_rel_israelite = {{ OR = {{ {tags} has_variable = ny_rel_israel }} }}
+{opens}ny_rel_next_open = {{
+    OR = {{
+        ny_rel_israelite = yes
+        AND = {{ ny_rel_stage_1 = yes ny_rel_open_2 = yes }}
+        AND = {{ ny_rel_stage_2 = yes ny_rel_open_3 = yes }}
+        AND = {{ ny_rel_stage_3 = yes ny_rel_open_4 = yes }}
+    }}
+}}
 ny_rel_can_see_renewal = {{
     ny_rel_tribe = yes
     has_variable = ny_rel_fidelity
@@ -245,6 +323,7 @@ ny_rel_can_renew = {{
     custom_tooltip = {{ text = ny_rel_need_centralization var:ny_rel_cult_centralization >= ny_rel_req_centralization }}
     custom_tooltip = {{ text = ny_rel_need_priest has_variable = ny_rel_high_priest }}
     custom_tooltip = {{ text = ny_rel_need_sanctuary OR = {{ NOT = {{ has_variable = ny_rel_sanctuary_status }} var:ny_rel_sanctuary_status = 1 }} }}
+    custom_tooltip = {{ text = ny_rel_need_israel ny_rel_next_open = yes }}
     political_influence >= {REFORM_COST}
     stability >= 40
     war = no
@@ -259,6 +338,12 @@ def files(c):
      'ny_rel_need_fidelity':'Fidelity of at least [GuiScope.SetRoot(Player.MakeScope).ScriptValue(\'ny_rel_req_fidelity\')|0]',
      'ny_rel_need_centralization':'Cult centralization of at least [GuiScope.SetRoot(Player.MakeScope).ScriptValue(\'ny_rel_req_centralization\')|0]',
      'ny_rel_need_priest':'A high priest is in office','ny_rel_need_sanctuary':'We hold our main sanctuary',
+     'ny_rel_need_israel':'We are a tribe of Israel, or one of its tribes already follows the next stage',
+     'ny_rel_embrace_yahweh':'Embrace the God of Israel',
+     'ny_rel_embrace_yahweh_desc':'Leave the gods of our fathers and join the people of Yahweh. A tribe of Israel returns to the religious stage it had reached. Any other state may choose a stage, but no further than the tribes of Israel have gone. Without a tribe that confesses Yahweh as the only God, no other state can become monotheistic.',
+     'ny_rel_t10':'How Shall We Serve Yahweh?','ny_rel_d10':'Our people have turned to the God of Israel. The tribes do not all serve Him in the same way, and our elders ask whose custom we should follow. We can go no further than Israel itself has gone.',
+     'ny_rel_adopt1':'Honour Him beside our old gods (Polytheism)','ny_rel_adopt2':'Set Him above all others (Yahwism)',
+     'ny_rel_adopt3':'Serve Him alone (Monolatry)','ny_rel_adopt4':'Confess that there is no other God (Judaism)',
      'ny_rel_t2':'Yahweh Alone Leads Us','ny_rel_d2':'The elders have renewed the covenant. Yahweh now stands above every other name in our shrines. The gods of Canaan lose their place in the pantheon, while the names of El are still spoken beside His.',
      'ny_rel_t3':'No Other Gods Before Him','ny_rel_d3':'The high places are to be torn down and the sacred poles cut. Where the bronze serpent was honoured, it will be broken, for the people have burned incense to it. (2 Kings 18:4)\\n\\nOnly the names of Yahweh will remain in the pantheon.',
      'ny_rel_t4':'The Book of the Covenant','ny_rel_d4':'The law is read aloud before all the people. Yahweh is no longer only our God, but the only God. Our faith no longer depends on a throne or a border.',
@@ -284,6 +369,24 @@ def files(c):
     }}
 }}
 '''
+    events+='''ny_rel.10 = {
+    type = country_event
+    title = ny_rel_t10
+    desc = ny_rel_d10
+    picture = ny_council
+    trigger = { ny_rel_tribe = yes ny_rel_israelite = no ny_rel_stage_1 = yes }
+    immediate = { ny_rel_find_teacher = yes }
+    option = {
+        name = ny_rel_adopt1
+        ai_chance = { base = 1 }
+    }
+'''+''.join(f'''    option = {{
+        name = ny_rel_adopt{n}
+        trigger = {{ ny_rel_open_{n} = yes }}
+        ai_chance = {{ base = 0 modifier = {{ add = 1000 exists = scope:ny_rel_teacher scope:ny_rel_teacher = {{ ny_rel_stage_{n} = yes }} }} }}
+        ny_rel_adopt_{n} = yes
+    }}
+''' for n in (2,3,4))+'}\n'
     return {
      'common/scripted_effects/ny_rel_core.txt':effects(c),
      'common/script_values/ny_rel_core.txt':values(c),
@@ -301,6 +404,19 @@ def files(c):
         allow = { ny_rel_can_renew = yes }
         effect = { ny_rel_renew_start = yes }
         ai_will_do = { base = 1 }
+    }
+    # BAR removed the vanilla conversion decisions. These are the vanilla conditions.
+    ny_rel_embrace_yahweh = {
+        potential = {
+            num_of_cities >= 1
+            potential_change_religion_trigger = { RELIGION = ny_yahweh }
+        }
+        allow = { could_change_religion_trigger = { RELIGION = ny_yahweh } }
+        effect = { ny_rel_embrace = yes }
+        ai_will_do = {
+            base = 0
+            modifier = { add = 1 capital_scope = { dominant_province_religion = ny_yahweh } }
+        }
     }
 }
 ''',

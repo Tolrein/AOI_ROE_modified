@@ -9,6 +9,7 @@ Wspólny changelog projektu. Zasady: każdy autor dopisuje wpisy na górze, pod 
 - Reforma Odnowienie przymierza: decyzja, scripted GUI dla panelu, postęp miesięczny, wydarzenia i wymiana niedozwolonych kultów przy przejściu etapów.
 - Dane państwa: arcykapłan, wierność, centralizacja, udziały, praktyki, sanktuarium, Arka, Lewici. Nazwy w religion_core/DANE_PANELU.md.
 - ny_rel_tribe obejmuje każde państwo ny_yahweh, więc buntownicy też mogą wybierać bóstwa.
+- Nawrócenie innych państw: decyzja ny_rel_embrace_yahweh i wybór etapu, najwyżej do etapu żyjących plemion Izraela. Ten sam limit mają reformy tych państw. Plemię po powrocie odzyskuje etap.
 - audit.py sprawdza stan religii przez religion.py. stage_lab.py testuje etapy II–IV w silniku bez grafiki. Wyniki i ograniczenia w religion_core/README.md.
 
 ## 2027-01-02 — Codex · Ikony religii v3

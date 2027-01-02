@@ -17,6 +17,18 @@ Przejście wymienia w panteonie tylko kulty, których nowy etap nie dopuszcza.
 
 Decyzja lub przycisk panelu. Wymaga wierności i centralizacji (45/20, potem 65/50 i 80/70), arcykapłana, własnego sanktuarium, pokoju, stabilności 40 i 50 wpływów. Trwa 50 miesięcy i stoi w miejscu przy wakacie arcykapłana. Na końcu wydarzenie pozwala przyjąć nowy etap (−5 stabilności) albo odłożyć go do połowy postępu. AI może zaczynać kolejne reformy dopiero od 1040, 750 i 500 p.n.e. Gracza data nie ogranicza.
 
+## Kto ma reformy
+
+Reformy działają tylko dla religii ny_yahweh („El and Early Yahweh”). Inne religie zostają bez zmian. BAR usunął decyzje o zmianie religii z podstawowej gry, dlatego core dodaje jedną: `ny_rel_embrace_yahweh`, z warunkami z oryginału (200 wpływów, poparcie władzy, dorosły wyznawca w państwie i odpowiedni udział ludności). AI bierze ją pod uwagę, gdy religia Jahwe dominuje w stolicy.
+
+- Nowe państwo, także po buncie, wybiera etap w wydarzeniu `ny_rel.10`, najwyżej do etapu, na którym jest teraz któreś żyjące plemię Izraela. Gdy żadne nie wyszło poza etap I, wydarzenia nie ma i państwo zaczyna od I. Judaizm jest więc zamknięty, dopóki nie przyjmie go plemię.
+- AI przyjmuje etap plemienia, które jest jego zwierzchnikiem, sojusznikiem albo ma o nim opinię co najmniej 50. Bez takiego plemienia wybiera etap I.
+- Ten sam limit obejmuje późniejsze reformy. Gdy plemię na danym etapie zniknie w trakcie, reforma stoi w miejscu. Państwo nie traci etapu, który już przyjęło.
+- Plemię Izraela, które porzuci religię, traci trwającą reformę, a po powrocie wraca do swojego etapu. Inne państwo po powrocie wybiera od nowa.
+- Izrael to N01–N12 oraz państwo, które powstało z plemienia przez zmianę tagu (1IR, 1JU). Trzyma to zmienna `ny_rel_israel`.
+
+Zasadę limitu ustalił Michał. Wybór AI, limit późniejszych reform i powrót są propozycją.
+
 ## Zmiany miesięczne
 
 Wierność rośnie dzięki arcykapłanowi, sanktuarium, Arce, miastom lewickim i epitetom Jahwe w panteonie, a spada przez kulty kananejskie. Centralizację wspierają sanktuarium, Szilo i wierność, a osłabiają wyżyny. Każdy etap ma górny limit. Udziały przesuwają się parami, więc suma zostaje równa 100. Wartości na razie tylko sterują reformami, nie dają własnych premii.
@@ -43,6 +55,8 @@ Arka zaczyna w Szilo. Właściciel prowincji decyduje, czy jest u czcicieli Jahw
 Druga komenda uruchamia grę bez grafiki na kopii moda z wymuszonymi przejściami do etapów II–IV i sprawdza każdy miesięczny zapis.
 
 Wynik z 2027-01-02, Imperator 2.0.5 bez grafiki: siedem miesięcznych zapisów bez różnic i bez wpisów ny_rel w error.log. Juda przeszła do etapu II przez warunki, reformę i wydarzenie. Symeon doszedł do III i stracił Nechusztana, Efraim do IV. Państwo spoza N01–N12 po zmianie religii dostało dane i mogło wybierać bóstwa. Arcykapłan zmieniony przez AI w N11 zgadzał się z urzędem.
+
+Próba nawróceń z 2027-01-02: dziewięć zapisów bez różnic i bez wpisów ny_rel w error.log. Przed wejściem Efraima w etap IV judaizm był zamknięty dla innych, potem się otworzył. Q41, zrobione poddanym Efraima, po nawróceniu samo wybrało etap IV. Aser po porzuceniu religii i powrocie odzyskał etap II. Dan po zmianie tagu na 1IR zachował znacznik Izraela. Efekt decyzji wywołał test, więc jej warunków i decyzji AI nie sprawdzono.
 
 Wierność, centralizację i postęp Judy test ustawiał ręcznie, a Symeona i Efraima przesuwał efektem. Nie sprawdzono tempa zmian w długiej kampanii, decyzji AI, rzeczywistego buntu ani ekranu gry.
 
