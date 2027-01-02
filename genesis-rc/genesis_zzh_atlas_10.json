@@ -1,0 +1,160 @@
+[
+ {
+  "path": "setup/provinces/00_canaan_region.txt",
+  "source": "PREV",
+  "original": "9f708c80b1233b8884e3efc9e5bf227accf763f812c15e03addf09b829179efc",
+  "result": "e23d25a517301133eed90dceb09bb572f90794a99956c043853feb636bd2625c",
+  "ops": [
+   [
+    0,
+    566
+   ],
+   "IHRyaWJlc21lbj17IGN1bHR1cmU9Im55X2Vhcmx5X2lzcmFlbGl0ZSIgcmVsaWdpb249Im55X3lhaHdlaCIgYW1vdW50PTIgfQ0K",
+   [
+    567,
+    570
+   ],
+   "IGNpdGl6ZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCg==",
+   [
+    570,
+    742
+   ],
+   "IHRyaWJlc21lbj17IGN1bHR1cmU9Im55X2Vhcmx5X2lzcmFlbGl0ZSIgcmVsaWdpb249Im55X3lhaHdlaCIgYW1vdW50PTMgfQ0K",
+   [
+    743,
+    746
+   ],
+   "IGNpdGl6ZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCg==",
+   [
+    746,
+    800
+   ],
+   "IHRyaWJlc21lbj17IGN1bHR1cmU9Im55X2Vhcmx5X2lzcmFlbGl0ZSIgcmVsaWdpb249Im55X3lhaHdlaCIgYW1vdW50PTQgfQ0KIGZyZWVtZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0yIH0NCg==",
+   [
+    802,
+    804
+   ],
+   "IGNpdGl6ZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCiBub2JsZXM9eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCg==",
+   [
+    804,
+    1029
+   ],
+   "IHRyaWJlc21lbj17IGN1bHR1cmU9Im55X2Vhcmx5X2lzcmFlbGl0ZSIgcmVsaWdpb249Im55X3lhaHdlaCIgYW1vdW50PTQgfQ0K",
+   [
+    1030,
+    1033
+   ],
+   "IGNpdGl6ZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCg==",
+   [
+    1033,
+    1520
+   ],
+   "IHRyaWJlc21lbj17IGN1bHR1cmU9Im55X2Vhcmx5X2lzcmFlbGl0ZSIgcmVsaWdpb249Im55X3lhaHdlaCIgYW1vdW50PTQgfQ0K",
+   [
+    1521,
+    1524
+   ],
+   "IGNpdGl6ZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCg==",
+   [
+    1524,
+    1614
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_jordan_rift_valley_region.txt",
+  "source": "PREV",
+  "original": "eb8427868da2e93fd3ce1854e6b1d9e07e657593ba021ea8e76a140b44010476",
+  "result": "c2a5dae2233b2a0cbce4bf62738903315b3609142746ac08f85381f5593fb8f6",
+  "ops": [
+   [
+    0,
+    903
+   ],
+   "IHRyaWJlc21lbj17IGN1bHR1cmU9Im55X2Vhcmx5X2lzcmFlbGl0ZSIgcmVsaWdpb249Im55X3lhaHdlaCIgYW1vdW50PTMgfQ0K",
+   [
+    904,
+    907
+   ],
+   "IGNpdGl6ZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCg==",
+   [
+    907,
+    1176
+   ],
+   "IHRyaWJlc21lbj17IGN1bHR1cmU9Im55X2Vhcmx5X2lzcmFlbGl0ZSIgcmVsaWdpb249Im55X3lhaHdlaCIgYW1vdW50PTMgfQ0K",
+   [
+    1177,
+    1180
+   ],
+   "IGNpdGl6ZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCg==",
+   [
+    1180,
+    1369
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_moab_and_edom_region.txt",
+  "source": "PREV",
+  "original": "442e40e703ec51365789a7b65caabecb655fd5f22b6abb216e53f3c4396b9384",
+  "result": "d08c52ae4b30b3f01b951594879449f68e09e4c27ab3c14fa48b52d78663b00b",
+  "ops": [
+   [
+    0,
+    302
+   ],
+   "IHRyaWJlc21lbj17IGN1bHR1cmU9Im55X2Vhcmx5X2lzcmFlbGl0ZSIgcmVsaWdpb249Im55X3lhaHdlaCIgYW1vdW50PTQgfQ0K",
+   [
+    303,
+    306
+   ],
+   "IGNpdGl6ZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCg==",
+   [
+    306,
+    1110
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_phoenicia_region.txt",
+  "source": "PREV",
+  "original": "5a1ea80abdcc8309c8889b45d7d1df0e558f4e75226451255c36aef55fc501ff",
+  "result": "38007bc7c9e968c48b76d89af6a7f7a537018471a9f69698c26aa496e96383d6",
+  "ops": [
+   [
+    0,
+    1411
+   ],
+   "IHRyaWJlc21lbj17IGN1bHR1cmU9Im55X2Vhcmx5X2lzcmFlbGl0ZSIgcmVsaWdpb249Im55X3lhaHdlaCIgYW1vdW50PTQgfQ0K",
+   [
+    1412,
+    1415
+   ],
+   "IGNpdGl6ZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCg==",
+   [
+    1415,
+    1534
+   ],
+   "IHRyaWJlc21lbj17IGN1bHR1cmU9Im55X2Vhcmx5X2lzcmFlbGl0ZSIgcmVsaWdpb249Im55X3lhaHdlaCIgYW1vdW50PTMgfQ0K",
+   [
+    1535,
+    1538
+   ],
+   "IGNpdGl6ZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCg==",
+   [
+    1538,
+    1596
+   ],
+   "IHRyaWJlc21lbj17IGN1bHR1cmU9Im55X2Vhcmx5X2lzcmFlbGl0ZSIgcmVsaWdpb249Im55X3lhaHdlaCIgYW1vdW50PTMgfQ0K",
+   [
+    1597,
+    1600
+   ],
+   "IGNpdGl6ZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCg==",
+   [
+    1600,
+    1602
+   ]
+  ]
+ }
+]

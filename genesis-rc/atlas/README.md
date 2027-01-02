@@ -1,3 +1,7 @@
+## [Etap 10 • Szilo i starszyzna plemion](STAGE_10.md)
+
+## [Etap 09 • Profile społeczne świata](STAGE_09.md)
+
 ## [Etap 08 • Codex • rozmieszczenie ludności i klasy POP](STAGE_08.md)
 
 ## [Etap 07 • Codex • drugi przegląd świata](STAGE_07.md)
