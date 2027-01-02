@@ -1,0 +1,31 @@
+type,parent,child,label,remaining_label,members
+region,west_peloponessos_region,ny_messenia_region,Messenia and the Southern West Coast,Achaea and Elis,mesene_area pylos_area lepreo_area
+region,east_peloponessos_region,ny_laconia_region,Laconia and Kythera,Argolid and Eastern Arcadia,lakonia_area taenaron_cape_area kythera_area thyrea_area
+region,boiotia_region,ny_lokris_region,Locris and the Spercheios,Boeotia,kirra_area lokris_area lamia_area
+region,sapaike_region,ny_strymon_region,Strymon Valley,Nestos and Eastern Thrace,strymon_area bisaltia_area drama_area pangaion_area
+region,kanesh_region,ny_puruna_region,Upper Puruna,Kanesh and the Zamanti,puruna_source_area puruna_valley_area hurma_area
+region,sarazzi_region,ny_zuliya_region,Zuliya Valley,Sapinuwa and Tapikka,zuliya_valley_area suluppa_area zuliya_source_area
+region,seha_region,ny_seha_coast_region,Gulf of Adramyttion and Lesbos,Seha Valley,herakleia_area east_lezpa_area antandros_area ny_district_2239_area
+region,maiandros_region,ny_upper_maeander_region,Upper Maeander and Mira,Lower Maeander,lykos_area mira_area salda_area
+region,west_kizzuwatna_region,ny_cilician_plain_region,Cilician Plain and Coast,Cilician Foothills,lamiya_area tarsa_area adaniya_area
+region,khabur_region,ny_nagar_region,Nagar and Urkesh,Western Upper Khabur,urkesh_area nagar_area nawar_area siimme_area
+region,isin_region,ny_nippur_region,Nippur and Marad,Isin and Adab,eresh_area nippur_area mashkanshapir_area marad_area
+region,tigris_region,ny_der_region,Der and the Eastern Marches,Lower Tigris,asbu_area durnabu_area der_area emutbal_area
+region,tuttul_region,ny_emar_region,Emar and the Euphrates Bend,Tuttul and the Steppe,emar_area yaharissa_area abattum_area bitadini_area ny_district_3737_area
+region,hurria_region,ny_carchemish_region,Carchemish and the Upper Euphrates,Amanus Foothills,sukziya_area ursu_area hassuwa_area karkamisa_area ny_district_4360_area
+region,western_delta_region,ny_western_marshes_region,Western Delta Fringe,Western Delta Interior,west_area western_harpoon_area northern_shield_area ammonia_area
+area,wilion_area,ny_local_1170_area,Southern Troad,,1170 1236 1257 1383 1476 2488
+area,hattusa_area,ny_local_7678_area,Western Hattusa District,,7678 7687 7688 7700 8421
+area,apasa_area,ny_local_1397_area,Southern Apasa District,,1390 1393 1394 1397 1398 1402
+area,kanesh_area,ny_local_7067_area,Southern Kanesh District,,7058 7066 7067 7068 8102 8117
+area,qatna_area,ny_local_3850_area,Eastern Qatna District,,3848 3850 3855 3856 3858
+area,hili_area,ny_local_6875_area,Northwestern Hili District,,6868 6869 6872 6873 6874 6875
+area,guzana_area,ny_local_3704_area,Northwestern Guzana District,,1568 3534 3704 3940 4960 4961
+area,tegea_area,ny_local_143_area,Northern Arcadia,Tegea and Southern Arcadia,135 136 141 143 144 159
+area,larissa_area,ny_local_597_area,Northeastern Larissa Plain,,597 620 621 623 624 625
+area,nahita_area,ny_local_8110_area,Northern Nahita District,,7076 7077 8096 8107 8110 8115
+area,urkesh_area,ny_local_142_area,Southwestern Urkesh District,,142 4992 4994 5195 6733
+area,western_harpoon_area,ny_local_4600_area,Northwestern Harpoon,,4600 4602 4604 4605 4606 4607 4608
+area,dena_area,ny_local_6537_area,Eastern Dena Highlands,,6533 6536 6537 6538 6542 6606
+area,sapaike_area,ny_local_2129_area,Eastern Sapaike,,2129 2142 2143 2146 2147
+area,tiryns_area,ny_local_211_area,Mycenae and Midea,Tiryns and Argos,211 214 215 217

@@ -1,4 +1,4 @@
-"""Atlas 06. Build from the verified Atlas 05 output and the user's BAR."""
+"""Atlas 06 and 07. Build from the verified Atlas 05 output and the user's BAR."""
 from pathlib import Path
 import base64, difflib, hashlib, json, re, sys
 from collections import Counter
@@ -15,13 +15,16 @@ def blocks(text,kind):
     masked=re.sub(r'#[^\n]*',lambda m:' '*len(m[0]),text)
     return list(re.finditer(r'(?m)^(\w+_'+kind+r')\s*=\s*\{\s*(?:areas|provinces)\s*=\s*\{([^{}]*)\}',masked))
 
-def generate(base,bar):
+def generate(base,bar,stage='06'):
+    require(stage in ('06','07'), stage)
+    plan='world' if stage=='06' else 'districts'
+    loc=LOC if stage=='06' else LOC.replace('ny_atlas_world','ny_atlas_districts')
     layer=[]
     def emit(path,data):
         prev=(base/path).exists()
         origin=(base if prev else bar)/path
         src=origin.read_bytes() if origin.exists() else b''
-        require(path==LOC or src,path)
+        require(path==loc or src,path)
         dst=data.encode('utf8')
         aa,bb=src.splitlines(True),dst.splitlines(True)
         ops=[]
@@ -38,7 +41,7 @@ def generate(base,bar):
     forms={}
     for path,kind in [(AREA,'area'),(REGION,'region')]:
         text=(base/path).read_bytes().decode('utf8')
-        if kind=='region':
+        if kind=='region' and stage=='06':
             # BAR uses one name for a land and a sea region. Keep land references stable.
             sea=[m for m in blocks(text,kind) if m[1]=='red_sea_region' and m[2].split()==['red_sea_area']]
             require(len(sea)==1,'BAR Red Sea')
@@ -49,7 +52,7 @@ def generate(base,bar):
         orig={m[1]:m[2].split() for m in ms}
         require(len(orig)==len(ms),'duplicate '+kind)
         edited={k:list(v) for k,v in orig.items()}
-        for row in readcsv('world.csv'):
+        for row in readcsv(plan+'.csv'):
             if row['type']!=kind:
                 continue
             k,new=row['parent'],row['child']
@@ -73,7 +76,7 @@ def generate(base,bar):
         require({m[1]:m[2].split() for m in blocks(text,kind)}==edited,path)
         forms[kind]=edited
         emit(path,text)
-    emit(LOC,'\ufeffl_english:\n'+''.join(' '+k+':0 "'+v+'"\n' for k,v in sorted(names.items())))
+    emit(loc,'\ufeffl_english:\n'+''.join(' '+k+':0 "'+v+'"\n' for k,v in sorted(names.items())))
     # Keep membership tests true for both halves, including mission highlights.
     rx=re.compile(r'\b(is_in_area|is_in_region|this\.area|this\.region)(\s*=\s*(?:area:|region:)?)(\w+)')
     def both(m):
@@ -81,14 +84,16 @@ def generate(base,bar):
         if k not in splits:
             return m[0]
         return 'OR = { '+m[0]+' '+m[1]+m[2]+splits[k]+' }'
-    for row in readcsv('world_scripts.csv'):
+    for row in readcsv(plan+'_scripts.csv'):
         path=row['path']
         src=((base if (base/path).exists() else bar)/path).read_bytes().decode('utf8')
         dst=rx.sub(both,src)
         for k,effect in [('assyria_region','diadochi_flavor_1_region_claim_effect'),('akkad_area','add_provincial_claim_effect')]:
+            if k not in splits:
+                continue
             pattern=r'\b(?:area|region):'+k+r'\s*=\s*\{\s*'+effect+r'\s*=\s*yes\s*\}'
             dst=re.sub(pattern,lambda m:m[0]+' '+m[0].replace(k,splits[k]),dst)
-        if path.endswith('/01_waset_01_upper_egypt.txt'):
+        if stage=='06' and path.endswith('/01_waset_01_upper_egypt.txt'):
             match=re.search(r'region:upper_upper_egypt_region\s*=\s*\{[^{}]*\{[^{}]*\{[^{}]*\}\s*\}\s*\}',dst)
             require(match,path)
             chunk=match[0]

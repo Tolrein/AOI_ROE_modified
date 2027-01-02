@@ -1,3 +1,5 @@
+## [Etap 07 • Codex • drugi przegląd świata](STAGE_07.md)
+
 ## [Etap 06 • Codex • świat, 119 regionów i 720 prowincji](STAGE_06.md)
 
 ## [Etap 05 • Codex • Kanaan, 6 regionów i 37 prowincji](STAGE_05.md)
