@@ -4,12 +4,12 @@ Gałąź: `ny-claude-religion-core`. Właściciel: core. Panel tylko czyta te da
 
 ## Zmienne państwa
 
-Ustawiane dla każdego państwa z `ny_rel_tribe = yes`. Ten warunek obejmuje teraz każde państwo religii `ny_yahweh`, także po buncie, nie tylko N01–N12. Brak zmiennej = kreska, zero = prawdziwe 0.
+Ustawiane dla każdego państwa z `ny_rel_tribe = yes`. Ten warunek obejmuje teraz każde państwo religii `ny_yahweh`, także po buncie, nie tylko N01–N12. Brak zmiennej = kreska, zero = prawdziwe 0. Przy starcie z -play dane pojawiają się po pierwszym miesiącu (od 1693.2.2).
 
 | Zmienna | Typ | Znaczenie |
 |---|---|---|
 | `ny_rel_stage` | 1–4 | Politeizm, Jahwizm, Monolatria, Judaizm |
-| `ny_rel_high_priest` | postać | Urzędujący arcykapłan. Brak zmiennej = wakat. Odświeżana co miesiąc |
+| `ny_rel_high_priest` | postać | Urzędujący arcykapłan. Brak zmiennej = wakat. Nowy od razu, wakat najpóźniej po miesiącu |
 | `ny_rel_fidelity` | 0–100 | Wierność przymierzu |
 | `ny_rel_cult_centralization` | 0–100 | Centralizacja kultu |
 | `ny_rel_stage_progress` | 0–100 | Jak blisko są warunki reformy. Brak w etapie IV |

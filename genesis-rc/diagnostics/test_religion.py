@@ -3,7 +3,7 @@ import json,sys,unittest
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(HERE),str(HERE.parent)]
-from religion import check_country,variables
+from religion import check_country,started,variables
 from religion_core import mechanics,validate
 CAT=json.loads((HERE.parent/'religion_core/catalog.json').read_text('utf8'))
 DB=CAT['deities']
@@ -62,10 +62,15 @@ class Religion(unittest.TestCase):
         self.assertIn('Arcykapłan',bad(p,state(high_priest=8)))
         self.assertIn('Arcykapłan',bad(p,state(high_priest=None)))
         self.assertEqual(bad(p,state(high_priest=None),priest=None),set())
+        self.assertEqual(bad(p,state(),priest=None),set())
         self.assertIn('Sanktuarium i Arka',bad(p,state(ark=None)))
         self.assertIn('Postęp reformy',bad(p,state(reform_id=1)))
         self.assertIn('Dominacja Jahwe',bad(enter(p,2),state(stage=2)))
         self.assertIn('Profile startowe',bad(p,state(fidelity=40),date='1693.2.1'))
+    def test_missing_state_is_not_hidden(self):
+        self.assertFalse(started('','1693.2.1'))
+        self.assertTrue(started('flag="gamestart_drought_set"','1693.1.1'))
+        self.assertTrue(started('','1693.3.1'))
     def test_save_variables(self):
         b='\n\t\t\tvariables={ data={ { flag="ny_rel_stage" data={ type=value identity=200000 } } { flag="ny_rel_reform_progress" data={ type=value } } { flag="ny_rel_high_priest" data={ type=char identity=11 } } } }\n'
         self.assertEqual(variables(b),dict(stage=('value',2),reform_progress=('value',0),high_priest=('char',11)))

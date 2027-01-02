@@ -63,10 +63,11 @@ def check_country(tag,pantheon,var,date,allowed,start,priest=None):
     for k in INDEXES:add('Wskaźniki religii',get(k) is not None and 0<=get(k)<=100,f'{k}={get(k)}')
     add('Sanktuarium i Arka',get('ark') and get('ark_status') in (1,2) and (tag not in start or get('sanctuary') and get('sanctuary_status') in (1,2)),
         f"sanktuarium={get('sanctuary')}/{get('sanctuary_status')} Arka={get('ark')}/{get('ark_status')}")
-    add('Arcykapłan',get('high_priest')==priest,f"zmienna={get('high_priest')} urząd={priest}")
+    # A vacancy from the last days of the month is cleared by the next monthly refresh.
+    add('Arcykapłan',get('high_priest')==priest or (priest is None and get('high_priest')),f"zmienna={get('high_priest')} urząd={priest}")
     add('Postęp reformy',('reform_id' in var)==('reform_progress' in var) and (get('reform_progress') is None or 0<=get('reform_progress')<=100)
         and ('stage_progress' in var)==(stage!=4),f"reforma={get('reform_id')}/{get('reform_progress')} etap={get('stage_progress')}")
-    if stage in (1,2,3,4):
+    if stage in (1,2,3,4) and (tag in start or stage>1): # A fresh convert keeps its old pantheon until it chooses.
         ok=len(pantheon)==4 and {allowed[d][0] for d in pantheon if d in allowed}=={'war','economy','culture','fertility'}
         bad=[d for d in pantheon if d not in allowed or stage not in allowed[d][1] or (allowed[d][2] and tag not in allowed[d][2] and not (allowed[d][3] and tag not in start))]
         add('Panteon etapu',ok and not bad,f'etap {stage:g}: {pantheon}, niedozwolone {bad}')
@@ -77,8 +78,13 @@ def check_country(tag,pantheon,var,date,allowed,start,priest=None):
         add('Profile startowe',not diff and stage==1,f'różnice {diff}')
     return rows
 
+def started(text,date):
+    """False only for a -play campaign before its first monthly pulse: that launch skips on_game_initialized."""
+    return 'flag="ny_rel_fidelity"' in text or 'flag="gamestart_drought_set"' in text or date not in FRESH[:2]
+
 def check(text,base,gods,date):
     """All assertions for a save. gods maps save deity IDs to definition keys."""
+    if not started(text,date):return []
     base=Path(base)
     if not (base/'common/script_values/ny_rel_core.txt').exists():return []
     allowed,start=rules(base),{k:v for k,v in seeds(base).items() if k!='other'}

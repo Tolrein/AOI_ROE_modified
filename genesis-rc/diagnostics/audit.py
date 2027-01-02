@@ -2,7 +2,7 @@
 import json,re,zipfile,sys
 from pathlib import Path
 from collections import Counter
-from religion import check as religion_check
+from religion import check as religion_check,started
 
 def read_save(path):
     if zipfile.is_zipfile(path):
@@ -106,7 +106,8 @@ def audit(text,base):
                 got=sorted(gods.get(i,'?') for i in re.findall(r'(?m)^\s*deity=(\d+)',slots))
                 check('Pantheon',len(wanted)==4 and got==wanted,f'{tag} {got} expected {wanted}')
         for kind,good,msg in religion_check(text,base,gods,val(text,'date').strip('"')):check(kind,good,msg)
-    return dict(date=val(text,'date'),rows=rows,summary={kind:f'{num-errors[kind]}/{num}' for kind,num in totals.items()},issues=problems)
+    extra={} if not registry.exists() or started(text,val(text,'date').strip('"')) else {'Religia':'pominięta, start przez -play ustawia dane dopiero po pierwszym miesiącu'}
+    return dict(date=val(text,'date'),rows=rows,summary=extra|{kind:f'{num-errors[kind]}/{num}' for kind,num in totals.items()},issues=problems)
 
 if __name__=='__main__':
     result=audit(read_save(sys.argv[1]),Path(sys.argv[2]))

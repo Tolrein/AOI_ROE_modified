@@ -32,9 +32,11 @@ ny_rel_lab_outsider = {
     if = { limit = { tag = WAS current_date >= 1693.3.1 NOT = { has_variable = ny_rel_lab_month } }
         set_variable = { name = ny_rel_lab_month value = 0 }
         set_country_religion = ny_yahweh
-    }
+OUTSIDER    }
 }
 '''
+# A slot with a recent omen is closed by the game, so one open slot is enough. Each open one is logged.
+HOOK=HOOK.replace('OUTSIDER',''.join(f'        if = {{ limit = {{ any_available_deity = {{ this = deity:omen_ny_rel_{k} }} }} debug_log = "NYLAB outsider_can_choose {k}" }}\n' for k in ('baal','dagan','jire','szemesz','elohe','aszera','olam')))
 def build(source,mod):
     shutil.copytree(source,mod)
     def edit(path,old,new):
@@ -95,8 +97,11 @@ def report(out):
         got=last.get(t,{}).get('stage',(0,0))[1]
         if got!=s:bad+=1;print('ETAP',t,'oczekiwany',s,'odczytany',got)
     if 'WAS' not in last or 'fidelity' not in last['WAS']:bad+=1;print('Państwo spoza N01–N12 nie dostało danych religii')
+    logs=''.join(l.read_text('utf-8-sig',errors='replace') for l in (out/'logs').glob('*.log'))
+    for mark in ('NYLAB can_renew','NYLAB outsider_can_choose'):
+        if mark not in logs:bad+=1;print('Brak znacznika',mark)
     err=(out/'logs/error.log').read_text('utf-8-sig',errors='replace').splitlines() if (out/'logs/error.log').exists() else []
-    mine=[l for l in err if re.search(r'ny_rel|ny_yahweh|nechusztan|dagan',l)]
+    mine=[l for l in err if re.search(r'ny_rel|ny_yahweh|nechusztan|dagan',l) and 'is never used' not in l]
     print('error.log wpisy ny_rel:',len(mine));print('\n'.join(sorted({re.sub(r'^\[[^\]]*\]','',l)[:300] for l in mine})[:40]))
     for l in (out/'logs').glob('*.log'):
         for x in l.read_text('utf-8-sig',errors='replace').splitlines():

@@ -123,5 +123,15 @@ def apply(output,roots):
     loc+=[f' {k}:0 "{v}"' for k,v in words.items()]
     put('localization/english/ny_rel_core_l_english.yml','\n'.join(loc)+'\n')
     for path,text in state.items():put(path,text)
+    # A new high priest reaches the variable at once. Death or dismissal is caught by the monthly refresh.
+    # job_holder is still empty when this fires, so the character is stored directly.
+    once('common/on_action/00_specific_from_code.txt','on_office_gained = {','''on_office_gained = {
+ effect = {
+  if = {
+   limit = { OR = { has_office = office_high_priest has_office = office_high_priest_monarchy } exists = employer employer = { ny_rel_tribe = yes } }
+   save_scope_as = ny_rel_priest
+   employer = { set_variable = { name = ny_rel_high_priest value = scope:ny_rel_priest } }
+  }
+ }''')
     for path,anchor,call in [('common/scripted_effects/ny_genesis_watch.txt','ny_genesis_watch = {','ny_rel_tick'),('common/on_action/ny_genesis_opening.txt','effect = {','ny_rel_init')]:
         once(path,anchor,anchor+'\n '+call+' = yes')
