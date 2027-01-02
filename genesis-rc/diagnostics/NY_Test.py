@@ -122,4 +122,8 @@ if __name__=='__main__':
     root=tk.Tk()
     app=Test(root)
     root.protocol("WM_DELETE_WINDOW",app.close)
+    import sys
+    if '--scenariusze' in sys.argv:
+        from NY_EventTester import scenarios
+        root.after(100,lambda:scenarios(root))
     root.mainloop()

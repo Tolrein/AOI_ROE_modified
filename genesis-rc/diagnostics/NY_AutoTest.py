@@ -6,7 +6,9 @@ from datetime import datetime
 
 from audit import audit,read_save
 import sys
-BASE=Path.home()/"Documents/Paradox Interactive/Imperator"
+from ny_paths import documents, paired_log
+from packages import MOD as MOD_ROOT
+BASE=MOD_ROOT.parent
 MOD=BASE/"mod/NY_Genesis_RC"
 def require_game():
     import psutil
@@ -15,8 +17,8 @@ def require_game():
     if not pid.value or psutil.Process(pid.value).name().lower()!='imperator.exe':
         raise RuntimeError("Aktywne okno nie należy do gry. Przerwano sterowanie.")
 POINTS=["Zapisz gre w menu","Potwierdz zapis"]
-CFG=Path.home()/"Documents"/"NY_AutoTest_config.json"
-LOGDIR=Path.home()/"Documents"/"NY_AutoTest_logi"; LOGDIR.mkdir(exist_ok=True)
+CFG=documents()/"NY_AutoTest_config.json"
+LOGDIR=documents()/"NY_AutoTest_logi"; LOGDIR.mkdir(exist_ok=True)
 
 class POINT(ctypes.Structure):
     _fields_=[("x",ctypes.c_long),("y",ctypes.c_long)]
@@ -107,7 +109,7 @@ class App:
             self.log("=== KONIEC TESTU ===")
         except Exception as e: self.error(str(e)+"\n"+traceback.format_exc())
     def newest_save(self):
-        base=Path.home()/"Documents"/"Paradox Interactive"/"Imperator"/"save games"
+        base=BASE/"save games"
         files=list(base.rglob("*.rome"))+list(base.rglob("*.imperator")) if base.exists() else []
         return max(files,key=lambda p:p.stat().st_mtime) if files else None
     def analyze_dialog(self):
@@ -136,10 +138,13 @@ class App:
             text=read_save(save)
             result=audit(text,MOD)
             from NY_EventTester import snapshot
-            log=Path.home()/'Documents/Paradox Interactive/Imperator/logs/error.log'
+            log=paired_log(save)
+            self.session_log=log
+            self.log('Log sesji: '+str(log))
             folder=LOGDIR/datetime.now().strftime('manual_%Y%m%d_%H%M%S_%f')
             folder.mkdir()
-            result['events']=snapshot(text,log.read_text('utf8',errors='replace') if log.exists() else '',folder,result['date'])
+            result['events']=snapshot(text,log.read_text('utf8',errors='replace') if log and log.exists() else '',folder,result['date'],save)
+            result['issues'].extend(line for line in result['events'] if line.startswith(('Micpa FAIL','Micpa MISSING','Brak migawki:')))
             for line in result['events']:self.log(line)
             self.log("Data "+result['date']+" • porównanie ze startem. Późniejsze migracje, zgony i nominacje mogą zmienić wynik.")
             self.root.after(0,lambda:[self.table.delete(i) for i in self.table.get_children()])
@@ -149,7 +154,8 @@ class App:
             for issue in result['issues']:self.log(issue)
             self.log("Bieżąca instalacja i ostatni error.log mogą dotyczyć innej sesji.")
             self.log("Plik setup: "+str((MOD/'setup/characters/000_ny_genesis.txt').is_file()))
-            self.scan_error_log(); self.extra_checks(text); self.id_shift_checks()
+            if log:
+                self.scan_error_log(); self.extra_checks(text); self.id_shift_checks()
             loc=(MOD/'localization/english/replace/ny_start_l_english.yml')
             self.check('THE_WORLD',loc.exists() and '1207 BCE' in loc.read_text('utf-8-sig'))
             self.log(" • ".join(k+" "+v for k,v in result['summary'].items()))
@@ -158,7 +164,7 @@ class App:
             return True
         except Exception as e:self.error(str(e))
     def scan_error_log(self):
-        base=Path.home()/"Documents"/"Paradox Interactive"/"Imperator"/"logs"/"error.log"
+        base=self.session_log
         self.log("--- Skan error.log ---")
         if not base.exists(): self.log("Brak error.log: "+str(base)); return
         lines=base.read_text(encoding="utf-8",errors="ignore").splitlines()
@@ -180,7 +186,7 @@ class App:
         intro=re.search(r'ny_genesis_intro\D{0,20}(\d+)',text)
         self.check("Eventy powitalne intro=3", (intro.group(1)=="3") if intro else None, intro.group(0) if intro else "brak zmiennej w save")
         self.check("Egipt WAS w save", ("WAS" in text) or None, f"wystapien WAS: {text.count('WAS')}; szczegolowa liczba terytorium wymaga formatu save")
-        base=Path.home()/"Documents"/"Paradox Interactive"/"Imperator"/"mod"/"NY_Genesis_RC"
+        base=BASE/"mod"/"NY_Genesis_RC"
         gfx=list((base/"gfx"/"interface"/"event_window").glob("*.dds")) if base.exists() else []
         self.check("Grafiki eventowe DDS w modzie", (len(gfx)>=39) if gfx else None, f"znaleziono {len(gfx)} DDS")
         pics=base/"common"/"event_pictures"/"ny_baza_pictures.txt"
@@ -197,7 +203,7 @@ class App:
                 except Exception: pass
         for key in ["Merneptah","ny_shevet","NY_GENESIS_BCE","Inheritance of the Tribes"]:
             self.check("Lokalizacja: "+key,(key in loctext) or None,"")
-        elog=Path.home()/"Documents"/"Paradox Interactive"/"Imperator"/"logs"/"error.log"
+        elog=self.session_log
         if elog.exists():
             lines=elog.read_text(encoding="utf-8",errors="ignore").splitlines()
             from collections import Counter
@@ -209,7 +215,7 @@ class App:
 
     def id_shift_checks(self):
         self.log("--- Przesuniecia numeracji postaci (should have id) ---")
-        elog=Path.home()/"Documents"/"Paradox Interactive"/"Imperator"/"logs"/"error.log"
+        elog=self.session_log
         if not elog.exists(): self.check("Przesuniecia ID postaci",None,"brak error.log"); return
         lines=elog.read_text(encoding="utf-8",errors="ignore").splitlines()
         shifts=[]

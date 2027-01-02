@@ -2,6 +2,13 @@
 
 Wspólny changelog projektu. Zasady: każdy autor dopisuje wpisy na górze, pod najnowszą datą, w sekcji podpisanej swoim imieniem; nie edytujemy cudzych sekcji.
 
+## 2027-01-02 — Codex · Micpa i NY_Test
+
+- ny_mizpah_convene i ny_mizpah_accept zapisują wartości po ny_era_join. Usunięto nadpisanie 50/50 oraz 55/50. Wymuszone przyjęcie nadal daje 20/40.
+- Warstwa genesis_zzn_mizpah_v2 uzupełnia brakujący efekt inicjalizacji Muse na bazie test34. Instalator pomija uzupełnienie, gdy test38 już dostarcza ny_seed_v2. Pozostałych zmian test38 nie przeniesiono. Dotychczasowe warstwy Muse bez zmian.
+- NY_Test integruje scenariusze, ścieżki, historię CSV oraz Micpa.csv. Pięć testów jednostkowych, kompilacje RC i RC z test38, ponowna analiza zapisu 1693.3.1 z wymuszoną akceptacją 12/12. Nie testowano naturalnej decyzji AI.
+- Kod diagnostyki w diagnostics. Pliki EXE budujemy lokalnie.
+
 ## 2027-01-01 — Codex · integracja Muse test34
 
 - Muse AI dostarczył 23 warstwy genesis_zzm_*, dwa DDS i dzienniki CHANGELOG_konfederacja.md oraz CHANGELOG_shevet.md. Zachowane bajt w bajt. Instalator kończy normalizację Codexa przed zzm. Poprawki zgodności są w genesis_zzn_test34_compat.json i genesis_zzn_test34_engine.json. Po zmianie powiązanych plików trzeba sprawdzić kontekst i odnowić PREV po porównaniu treści.

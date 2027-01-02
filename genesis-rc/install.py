@@ -36,6 +36,10 @@ def install(base,steam,dest,check=False):
  finalize(output,Path(__file__).parent,roots['BAR'])
  # Apply Muse's full-file layers last, after RC setup normalization.
  for entry in late:
+  # Test38 already supplies this effect. Never overwrite newer Muse membership.
+  if entry.get('compatibility')=='mizpah_v2':
+   current=output[Path('common/scripted_effects/ny_era_membership.txt')]
+   if digest(current)!=entry['original'] and b'ny_seed_v2' in current and b'ny_era_seed_values = yes' in current:continue
   path,data=render(entry,roots,output)
   if digest(data)!=entry['result']:raise ValueError(path)
   output[path]=data

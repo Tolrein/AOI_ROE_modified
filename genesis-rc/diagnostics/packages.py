@@ -3,7 +3,8 @@ import hashlib,json,os,re,shutil,subprocess,sys,tempfile,time,zipfile
 from pathlib import Path
 import psutil
 HOME=Path.home()
-MOD=HOME/'Documents/Paradox Interactive/Imperator/mod'
+from ny_paths import documents, select_root
+MOD=(select_root() or documents()/'Paradox Interactive/Imperator')/'mod'
 RC=MOD/'genesis-rc'
 BASE=HOME/'Documents/ChatGPT/Nachalat Yahweh/NY_Tribes_preview'
 NAME='NY_Genesis_RC'

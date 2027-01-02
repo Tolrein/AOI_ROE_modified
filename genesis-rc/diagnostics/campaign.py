@@ -4,15 +4,15 @@ import psutil
 from packages import MOD,NAME,verify,game_active
 from audit import audit,read_save
 ROOT=MOD.parent
-LOG=Path.home()/'Documents/NY_AutoTest_logi'
+from ny_paths import documents, executable
+LOG=documents()/'NY_AutoTest_logi'
 def launcher():
     return any((p.info['name'] or '').lower()=='paradox launcher.exe' for p in psutil.process_iter(['name']))
 
 def auto(log,stop,tag='N01',graphics=True):
     if game_active():raise RuntimeError('Gra już działa. Nie zmieniono sesji.')
     verify(MOD/NAME)
-    steam=Path(os.environ['ProgramFiles(x86)'])/'Steam/steamapps'
-    exe=steam/'common/ImperatorRome/binaries/imperator.exe'
+    exe=executable()
     if not exe.exists():raise FileNotFoundError(exe)
     LOG.mkdir(exist_ok=True,parents=True)
     lab=Path(tempfile.mkdtemp(prefix=time.strftime('NY_%Y%m%d_%H%M%S_'),dir=LOG))
@@ -93,7 +93,9 @@ def auto(log,stop,tag='N01',graphics=True):
     content=['NY Test • '+tag+' • '+result['date'],'Grafika: '+str(graphics)]
     content.append(detail)
     from NY_EventTester import snapshot
-    result['events']=snapshot(data,text,lab,result['date'])
+    result['events']=snapshot(data,text,lab,result['date'],save)
+    result['issues'].extend(line for line in result['events'] if line.startswith(('Micpa FAIL','Micpa MISSING','Brak migawki:')))
+    result['summary']['Micpa']=next(line for line in result['events'] if line.startswith('Micpa •'))
     content.extend(result['events'])
     content.extend(k+': '+v for k,v in result['summary'].items())
     content.extend('error.log / '+k+': '+str(v) for k,v in result['log'].items())

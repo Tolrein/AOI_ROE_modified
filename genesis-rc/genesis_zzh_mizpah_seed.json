@@ -1,0 +1,26 @@
+[
+  {
+    "path": "common/scripted_effects/ny_mizpah.txt",
+    "original": "352d0968fd9b23b7bc2d0d43034de42241110cd1c1954034921fa733af871be7",
+    "result": "cb03c49f436851b51bf8bbc9568ce2a22871542b02e0cba1d0cf5eff30154a56",
+    "source": "PREV",
+    "ops": [
+      [
+        0,
+        6
+      ],
+      "ICAgIHNldF92YXJpYWJsZSA9IHsgbmFtZSA9IG55X21penBhaF9pbml0aWFsX3RydXN0IHZhbHVlID0gdmFyOm55X2VyYV90cnVzdCB9Cg==",
+      "ICAgIHNldF92YXJpYWJsZSA9IHsgbmFtZSA9IG55X21penBhaF9pbml0aWFsX3JlYWR5IHZhbHVlID0gdmFyOm55X2VyYV9yZWFkeSB9Cg==",
+      [
+        8,
+        127
+      ],
+      "ICAgICAgICBzZXRfdmFyaWFibGUgPSB7IG5hbWUgPSBueV9taXpwYWhfaW5pdGlhbF90cnVzdCB2YWx1ZSA9IHZhcjpueV9lcmFfdHJ1c3QgfQo=",
+      "ICAgICAgICBzZXRfdmFyaWFibGUgPSB7IG5hbWUgPSBueV9taXpwYWhfaW5pdGlhbF9yZWFkeSB2YWx1ZSA9IHZhcjpueV9lcmFfcmVhZHkgfQo=",
+      [
+        129,
+        211
+      ]
+    ]
+  }
+]

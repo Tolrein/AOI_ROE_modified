@@ -37,8 +37,17 @@ Kod wyjścia 1 oznacza różnice względem startu. Obsługiwany jest zapis tekst
 
 Raport z pełnego testu pokazuje osobno liczbę asercji TAG_LIMIT, liczbę państw z bazy zapisu, maksymalny ID i limit ustawiony przez NY. Ostatnie trzy liczby opisują zapis, a nie wszystkie tymczasowe identyfikatory użyte przez silnik. Asercja pozostaje widoczna nawet przy pełnej zgodności obsady.
 
-### NY_EventTester (Muse AI i Codex)
+### NY_EventTester w NY_Test • Muse AI i Codex
 
-W NY_Test wybierz Scenariusze. Przycisk kopiuje komendę do użycia na kopii zapisu w trybie debug. Oczekiwany efekt wymaga sprawdzenia w grze. Program nie wysyła poleceń do konsoli.
-Analiza ręczna i automatyczna tworzą NY_events.txt i NY_balans.csv dla jednego zapisu. Puste komórki oznaczają brak odczytanej wartości. Trafienia w logu wymagają oceny. Sam znacznik nie dowodzi wykonania wydarzenia.
-Samodzielnie uruchom `python NY_EventTester.py zapis.rome error.log` w katalogu przeznaczonym na wyniki. Powtórzenie nadpisuje oba pliki w tym katalogu.
+Otwórz Scenariusze. Sprawdź najnowszy zapis lub wskaż własny. Wybierz plemię i scenariusz, wklej skopiowaną komendę do konsoli debug na kopii kampanii. Wykonaj opisane kroki. Zapisz grę, kliknij Po i wskaż późniejszy zapis tej samej kampanii. Potwierdź wykonanie i obserwację oddzielnie. Tester odrzuca ten sam stan oraz cofnięcie daty. Nie potrafi zagwarantować wspólnego pochodzenia dwóch różnych zapisów.
+
+- Dla ny_def.20 oczekuje +2 Cohesion, dla ny_def.22 −10 Trust. Zapisz od razu po zdarzeniu, bo inne zmiany liczą się do różnicy. Brak liczb daje BRAK DANYCH.
+- ny_def.21 ma wyłącznie potwierdzenie wizualne. Wymuszenie wydarzenia nie sprawdza jego naturalnego wyzwalacza.
+- Próby 4 i 5 wymagają nowego znacznika zwołania u Judy lub siedziby. Próba 5 wymaga również mandatu. To test znaczników i obserwacji, bez oceny uczestnictwa wszystkich sojuszników.
+- W Dokumentach w NY_AutoTest_logi znajduje się wspólny NY_balans.csv, a w scenario_* porównanie, oba stany i trafienia logu. Puste komórki oznaczają brak zmiennej. Zero typu value jest odrębną wartością. Historia głosowania zawiera ostatni wynik i liczniki, nie wszystkie głosowania między zapisami.
+- Log pochodzi z profilu zapisu i może dotyczyć innej sesji. Dla luźnego pliku poza save games tester nie dobiera obcego logu. Możesz wskazać pliki przez python NY_EventTester.py zapis.rome error.log.
+- Dla niestandardowego profilu ustaw NY_USERDIR na katalog z save games i logs. Przy wielu instalacjach ustaw NY_IMPERATOR_EXE na pełną ścieżkę do imperator.exe. Scenariusze nie wymagają uruchamiania gry przez tester.
+
+### Micpa • Codex
+
+Po przyjęciu plemion przeanalizuj zapis ręcznie. Pierwszy automatyczny zapis może poprzedzać Micpę. Micpa.csv pokazuje osobno stan bieżący, flagę ny_seed_v2 oraz migawkę startową. PASS wymaga poprawnej migawki i flagi. FAIL oznacza niezgodność, OUT brak członkostwa, MISSING brak kraju, NO_SNAPSHOT brak obu wartości początkowych, np. przy starszym zapisie lub innej drodze przyjęcia. Nie resetuj istniejących kampanii. W katalogu diagnostics uruchom `python -B -m unittest test_events test_mizpah`. Budowa aplikacji Windows z zainstalowanymi zależnościami odbywa się przez `python -m PyInstaller --onefile --windowed --name NY_Test_Auto NY_Test.py`.
