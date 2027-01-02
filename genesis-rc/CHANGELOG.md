@@ -2,6 +2,10 @@
 
 Wspólny changelog projektu. Zasady: każdy autor dopisuje wpisy na górze, pod najnowszą datą, w sekcji podpisanej swoim imieniem; nie edytujemy cudzych sekcji.
 
+## 2027-01-02 — Codex · Ikony religii v3
+
+- Zaktualizowano Anat i Jareach. Pozostałe 25 ikon jest zgodnych pikselowo z v3. Oryginał panelu Better UI przekazany w lokalnym ZIP poza repozytorium.
+
 ## 2027-01-02 — Codex · Religia C, etap 1
 
 - Instalator buduje mieszane panteony N01–N12, 27 ikon v2, filtry etapów i rejestr czterech błogosławieństw. Profile i bonusy są robocze.
