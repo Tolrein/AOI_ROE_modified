@@ -2,6 +2,12 @@
 
 Wspólny changelog projektu. Zasady: każdy autor dopisuje wpisy na górze, pod najnowszą datą, w sekcji podpisanej swoim imieniem; nie edytujemy cudzych sekcji.
 
+## 2027-01-02 — Claude Code · przyczyna różnic rodów i urzędów
+
+- Setup daje plemionom do 8 rodów przy limicie 3 dla państw tej rangi. Miesięczne family_events.7 usuwa po jednym rodzie z plemienia, a wygnana głowa rodu traci urząd. Wyjaśnia to wszystkie różnice rodów i urzędów z 1693.3.1 poza arcykapłanem N11.
+- Nowy diagnostics/roster_diff.py podaje w CSV i JSON wartość oczekiwaną, odczytaną, dowód, klasyfikację i przyczynę oraz porównuje dwie kampanie. NY_Test dołącza ten wynik do raportu. Jedenaście testów w test_roster.py. audit.py bez zmian.
+- Analiza istniejących zapisów, bez uruchamiania gry i bez przebudowy EXE. Scenariusz bez zmian, propozycja poprawki w CLAUDE_001.md.
+
 ## 2027-01-02 — Codex · Religia C, etap 1
 
 - Instalator buduje mieszane panteony N01–N12, 27 ikon v2, filtry etapów i rejestr czterech błogosławieństw. Profile i bonusy są robocze.

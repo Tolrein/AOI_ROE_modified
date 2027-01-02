@@ -97,6 +97,10 @@ def auto(log,stop,tag='N01',graphics=True):
     result['issues'].extend(line for line in result['events'] if line.startswith(('Micpa FAIL','Micpa MISSING','Brak migawki:')))
     result['summary']['Micpa']=next(line for line in result['events'] if line.startswith('Micpa •'))
     content.extend(result['events'])
+    from roster_diff import report as roster
+    result['roster']=roster(data,MOD/NAME,lab,result)
+    result['issues'].extend(line for line in result['roster'] if line.startswith('Rody i urzędy FAIL'))
+    content+=['','Przyczyny różnic rodów i urzędów']+result['roster']+['']
     content.extend(k+': '+v for k,v in result['summary'].items())
     content.extend('error.log / '+k+': '+str(v) for k,v in result['log'].items())
     content+=['','Państwo | oczekiwana postać | na tronie | istnieje | zgodność']

@@ -51,3 +51,14 @@ Otwórz Scenariusze. Sprawdź najnowszy zapis lub wskaż własny. Wybierz plemi�
 ### Micpa • Codex
 
 Po przyjęciu plemion przeanalizuj zapis ręcznie. Pierwszy automatyczny zapis może poprzedzać Micpę. Micpa.csv pokazuje osobno stan bieżący, flagę ny_seed_v2 oraz migawkę startową. PASS wymaga poprawnej migawki i flagi. FAIL oznacza niezgodność, OUT brak członkostwa, MISSING brak kraju, NO_SNAPSHOT brak obu wartości początkowych, np. przy starszym zapisie lub innej drodze przyjęcia. Nie resetuj istniejących kampanii. W katalogu diagnostics uruchom `python -B -m unittest test_events test_mizpah`. Budowa aplikacji Windows z zainstalowanymi zależnościami odbywa się przez `python -m PyInstaller --onefile --windowed --name NY_Test_Auto NY_Test.py`.
+
+### Rody i urzędy • Claude Code
+
+`python -X utf8 roster_diff.py ZAPIS BAZA [--porownaj ZAPIS2 BAZA2] [--out KATALOG]` wyjaśnia różnice, które audit.py tylko zlicza. Osoby dopasowuje po kluczu ny_bg i dacie urodzenia, państwa po TAG, więc numery silnika mogą się różnić między kampaniami. NY_Test zapisuje ten sam wynik jako rody_urzedy.csv i rody_urzedy.json w katalogu próby.
+
+- ZMIANA_W_KAMPANII: zapis zawiera datowany ślad zmiany. Kolumna przyczyna podaje family_events.7, śmierć poprzednika albo „nieustalona”.
+- PRZYCZYNA_NIEUSTALONA: wartość jest inna, ale brakuje datowanego śladu.
+- BRAK_DANYCH: brak sekcji, państwa lub osoby. BLAD_PARSOWANIA: uszkodzone albo sprzeczne odwołania w zapisie. WADLIWY_SETUP: sprzeczność w plikach bazy.
+- „FAIL parserów” oznacza inny wynik niż w audit.py i wymaga sprawdzenia przed użyciem raportu.
+
+Testy: `python -B -X utf8 -m unittest test_events test_mizpah test_roster`.

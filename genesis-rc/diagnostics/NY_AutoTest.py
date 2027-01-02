@@ -146,6 +146,10 @@ class App:
             result['events']=snapshot(text,log.read_text('utf8',errors='replace') if log and log.exists() else '',folder,result['date'],save)
             result['issues'].extend(line for line in result['events'] if line.startswith(('Micpa FAIL','Micpa MISSING','Brak migawki:')))
             for line in result['events']:self.log(line)
+            from roster_diff import report as roster
+            result['roster']=roster(text,MOD,folder,result)
+            result['issues'].extend(line for line in result['roster'] if line.startswith('Rody i urzędy FAIL'))
+            for line in result['roster']:self.log(line)
             self.log("Data "+result['date']+" • porównanie ze startem. Późniejsze migracje, zgony i nominacje mogą zmienić wynik.")
             self.root.after(0,lambda:[self.table.delete(i) for i in self.table.get_children()])
             for row in result['rows']:
