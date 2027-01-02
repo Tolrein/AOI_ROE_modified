@@ -110,8 +110,8 @@ def edit(src,edits):
     require(found==edits.keys(),edits.keys()-found)
     return text.encode('utf8')
 
-def build(root,bar):
-    edits,log,paths=plan(root,bar)
+def build(root,bar,planner=plan):
+    edits,log,paths=planner(root,bar)
     layer=[]
     for p in sorted({paths[i] for i in edits}):
         src=p.read_bytes()
@@ -126,9 +126,9 @@ def build(root,bar):
                           original=sha(src),result=sha(dest),ops=ops))
     return layer,log
 
-def verify(root,bar,after):
-    layer,log=build(root,bar)
-    require(layer==json.loads(LAYER.read_bytes()),'stale layer')
+def verify(root,bar,after,planner=plan,layer_file=LAYER):
+    layer,log=build(root,bar,planner)
+    require(layer==json.loads(layer_file.read_bytes()),'stale layer')
     hashes=lambda d:{p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*') if p.is_file()}
     require(hashes(after)=={**hashes(root),**{e['path']:e['result'] for e in layer}},'unexpected file')
     a=load(root,bar);b=load(after,bar)
@@ -141,7 +141,7 @@ def verify(root,bar,after):
                 out[owners.get(i),geo[i][1],c,r]+=n
         return out
     require(sums(a[4])==sums(b[4]),'population totals')
-    edits,_,_=plan(root,bar)
+    edits,_,_=planner(root,bar)
     require({i for i in a[4] if a[4][i]!=b[4][i]}==edits.keys(),'unexpected changes')
     for i,v in edits.items():
         require(owners[i] not in LOCK and {k[2]:n for k,n in b[4][i].items()}==v,i)
