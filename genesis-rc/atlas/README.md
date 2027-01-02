@@ -1,3 +1,5 @@
+## [Etap 06 • Codex • świat, 119 regionów i 720 prowincji](STAGE_06.md)
+
 ## [Etap 05 • Codex • Kanaan, 6 regionów i 37 prowincji](STAGE_05.md)
 
 ## [Etap 03 • Codex • audyt kultur i pilotaż Judy](STAGE_03.md)

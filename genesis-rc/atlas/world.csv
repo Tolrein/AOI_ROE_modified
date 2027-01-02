@@ -1,0 +1,58 @@
+type,parent,child,label,remaining_label,members
+region,crete_region,ny_west_crete_region,Western Crete,Central and Eastern Crete,armenoi_area kydonia_area kissamos_area eleutherna_area
+region,attika_and_euboea_region,ny_euboea_region,Euboea,Attica and Corinthia,artemisio_area chalkis_area karystos_area
+region,ebla_region,ny_syrian_steppe_region,Syrian Steppe,Ebla Plain,khriza_area tunanapa_area akash_area tadmor_oasis_area
+region,red_sea_region,ny_sinai_region,Sinai and Eastern Approaches,Eastern Desert,land_of_turquoise_area south_sinai_area nabatea_area east_sinai_area
+region,nubia_region,ny_kerma_region,Kerma and Southern Nubia,Lower Nubia,kerma_area sye_area dal_area semna_area
+region,upper_upper_egypt_region,ny_first_cataract_region,First Cataract and Edfu,Thebaid,aswan_area land_of_the_bow_area upper_horus_area shrine_area
+region,eastern_delta_region,ny_pelusiac_region,Eastern Delta Frontier,Central Delta,foremost_of_the_east_area plumed_falcon_of_sopedew_area prince_of_the_nord_area eastern_harpoon_area
+region,susa_region,ny_western_susiana_region,Western Susiana,Susa Plain,madaktu_area etuti_area duryakin_area urua_area
+region,turukkum_region,ny_zagros_region,Zagros Foothills,Arrapha and the Lower Zab,tas_area hiptuna_area susarra_area zamua_area
+region,dalmun_region,ny_oman_region,Oman and Gulf Islands,Dilmun and the Western Gulf,ummannar_area tellabraq_area gulfislands_area hili_area
+region,ishuwa_region,ny_upper_mala_region,Upper Euphrates and Malidiya,Eastern Ishuwa,tagarma_area mala_valley_area sinuwa_area malidiya_area
+region,east_wilusa_region,ny_propontis_region,Southern Propontis,Tarsios Valley,aisepios_mouth_area artukka_area coastal_artukka_area enbeilos_area
+region,masa_region,ny_makestos_region,Makestos Valley,Rhyndakos Valley,lower_makestos_area upper_makestos_area abbawiya_area makestos_source_area
+region,akkad_region,ny_diyala_region,Diyala Valley,Akkad,eshnunna_area simudar_area wuuru_area diniktum_area
+region,kish_region,ny_babylon_region,Babylon and Sippar,Kish,babylon_area karballatu_area gudua_area sippar_area
+region,uranduruk_region,ny_lower_euphrates_region,Ur and Eridu,Uruk and Lagash,ur_area eridu_area larsa_area
+region,assyria_region,ny_nineveh_region,Nineveh and the Upper Zab,Assur and Kalhu,nineveh_area urbilum_area zabuelu_area
+region,hattusa_region,ny_upper_hatti_region,Northern Hatti,Hattusa,hurna_area zimishuna_area durhumit_area katapa_area
+area,erymanthos_area,ny_district_146_area,Kleitor,,146 147 150 456 1530 1577
+area,chalkis_area,ny_district_430_area,Eretria,,395 411 427 430 563 2581
+area,east_cyclades_area,ny_district_1027_area,Paros,,1025 1026 1027 1029 1030 8404
+area,sithonia_area,ny_district_1863_area,Dion,,1857 1862 1863 1864 1866
+area,east_lezpa_area,ny_district_2239_area,Sigron,,2239 2240 2241 2242 2243 2244
+area,mouth_of_hebros_area,ny_district_2183_area,Ainos,,2180 2181 2182 2183 2196 2197 2200
+area,tarhuntassa_area,ny_district_3250_area,Ura,,3246 3248 3249 3250 3252
+area,damascus_oasis_area,ny_district_4033_area,Duma,,4031 4032 4033 4037 4042
+area,qarnayim_area,ny_district_3981_area,Âpêq,,3980 3981 4047 4048 4053 4054
+area,ebla_area,ny_district_3801_area,Gharbiya,,3664 3671 3801 3803 3804
+area,tadmor_oasis_area,ny_district_4011_area,Iferni,,30 3515 4011 4016 4130
+area,karkamisa_area,ny_district_4360_area,Tûba,,4360 4361 4366 4441 4442 4443
+area,kerma_area,ny_district_1162_area,Mehtiu,,117 1162 1282 1304 1326 1338 1392 2249
+area,semna_area,ny_district_1459_area,Teherau,,1336 1459 1472 1521 2423
+area,foremost_of_the_east_area,ny_district_4590_area,Senqet,,1258 2319 2320 2340 4590
+area,white_walls_area,ny_district_4626_area,Nebeh,,2127 2133 2211 2258 4626
+area,lower_sycamore_area,ny_district_2277_area,Pemê,,1848 2152 2277 2279 2570
+area,bitelma_area,ny_district_4909_area,Ifile,,4909 4910 4923 4924 4937 4947
+area,emar_area,ny_district_3737_area,Kernaz,,3736 3737 3738 3739 3741 3742
+area,harran_area,ny_district_502_area,Duru,,502 2598 2610 3455 3557 3948
+area,mari_area,ny_district_5707_area,Nagiati,,235 5707 5708 5709 5729 5730 6669
+area,terqa_area,ny_district_626_area,Samanum,,626 2351 5327 5700 5703 5725
+area,ashur_area,ny_district_5304_area,Sislu,,5299 5300 5304 5358 5379 5413 6679
+area,urbilum_area,ny_district_5455_area,Dababi,,5409 5455 5464 5609 6454
+area,umma_area,ny_district_5965_area,Zabalam,,5963 5964 5965 5966 6428 6429 6431
+area,lagash_area,ny_district_5970_area,Nina,,5970 5971 5972 5978 5984 5985 5992
+area,akkad_area,ny_district_6157_area,Akshak,,6156 6157 6242 6243 6652
+area,adab_area,ny_district_6144_area,Kesh,,5958 5959 6144 6145 6420 6421 6422
+area,duryakin_area,ny_district_6178_area,Bitum,,6178 6180 6181 6184 6186
+area,anshan_area,ny_district_6554_area,Laptu,,6553 6554 6555 6556 6608 6609 6620
+area,kanara_area,ny_district_6201_area,Luluban,,5642 5645 5646 5647 5649 5650 6201
+area,arrapha_area,ny_district_5474_area,Ubaru,,5474 5475 5476 5477 5529 5530 5533
+area,failaka_area,ny_district_6716_area,Qitrubu,,179 2425 2490 6716 6717
+area,ummannar_area,ny_district_1807_area,Ubbubu,,1807 6844 6845 6846 6847
+area,tellabraq_area,ny_district_6853_area,Uldu,,6853 6854 6855 6864 6870
+area,arinna_area,ny_district_7667_area,Tahurpa,,7661 7667 7670 7679 7683 7684
+area,sapinuwa_area,ny_district_7090_area,Kammama,,7089 7090 7091 7092 7932 7933 7934
+area,purushanda_area,ny_district_7267_area,Hanzanas-Palhis,,7227 7238 7248 7257 7264 7267 7272
+area,lower_tarsios_area,ny_district_8217_area,Surkas-Tur,,8217 8230 8233 8239 8245 8252
