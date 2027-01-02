@@ -111,7 +111,8 @@ def report(out):
     for t,s in WANT.items():
         got=last.get(t,{}).get('stage',(0,0))[1]
         if got!=s:bad+=1;print('ETAP',t,'oczekiwany',s,'odczytany',got)
-    if 'WAS' not in last or 'fidelity' not in last['WAS']:bad+=1;print('Państwo spoza N01–N12 nie dostało danych religii')
+    if not any('fidelity' in last.get(t,{}) for t in ('WAS','1EG')): # AI may form One Egypt during the run.
+        bad+=1;print('Państwo spoza N01–N12 nie dostało danych religii')
     logs=''.join(l.read_text('utf-8-sig',errors='replace') for l in (out/'logs').glob('*.log'))
     if '1IR' not in last or 'israel' not in last['1IR']:bad+=1;print('Zmiana tagu zgubiła znacznik Izraela')
     for mark in ('NYLAB open_4 no','NYLAB open_4 yes','NYLAB can_renew','NYLAB outsider_can_choose'):
