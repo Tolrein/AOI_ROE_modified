@@ -2,6 +2,12 @@
 
 Wspólny changelog projektu. Zasady: każdy autor dopisuje wpisy na górze, pod najnowszą datą, w sekcji podpisanej swoim imieniem; nie edytujemy cudzych sekcji.
 
+## 2027-01-02 — Codex · Religia C, etap 1
+
+- Instalator buduje mieszane panteony N01–N12, 27 ikon v2, filtry etapów i rejestr czterech błogosławieństw. Profile i bonusy są robocze.
+- Diagnostyka sprawdza rejestr i porównuje początkowe panteony z instalacją. World Forge używa nazw Jahwizm i Judaizm w źródłach JS.
+- Wyniki i ograniczenia w religion_core/README.md. Bez migracji kampanii i bez zmian warstw Muse.
+
 ## 2027-01-02 — Codex · Micpa i NY_Test
 
 - ny_mizpah_convene i ny_mizpah_accept zapisują wartości po ny_era_join. Usunięto nadpisanie 50/50 oraz 55/50. Wymuszone przyjęcie nadal daje 20/40.

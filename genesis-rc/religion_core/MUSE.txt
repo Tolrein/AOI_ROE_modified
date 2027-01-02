@@ -1,0 +1,12 @@
+﻿Muse, pracuj na ny-religion-ui. Codex przygotował lokalnie ny-religion-core. Poczekaj na synchronizację kodu przed testami łączonymi. Nie kopiuj wygenerowanych plików do swoich warstw.
+
+Uwagi z nagrania sprzed zmian
+
+00:00 Zachowaj cztery miejsca i powiązania ze świątyniami, także stan bez sanktuarium.
+00:03 Pozostaw Divine Sacrifice z kosztem z gry, Devotio, relikwie i święte miejsca.
+00:10 Portret otwiera potwierdzenie omenu. Nie łącz tego kliknięcia ze zmianą bóstwa. Dla Ba’al Hadada widać stałe +5% manpower oraz aktywne +3,10% morale przy sile 62%. Termin 1 stycznia 1698 pochodzi z gry. Nie wpisuj liczb na stałe.
+00:13–00:23 Osobna podwójna strzałka otwiera listę po prawej dla War, Economy, Culture, Fertility.
+00:27 Rozdziel opis, bonus stały i aktywny w dymku.
+00:33 Potwierdzenie nakłada się na otwartą listę. Sprawdź kolejność okien, blokadę kliknięć pod dialogiem i powrót po anulowaniu.
+
+Proponuję zakładki Deities (w tym wierzenia), Omens, Holy Sites, Priesthood, Reforms. Zacznij od Deities. Zachowaj natywne akcje gry. Dla GUI stosuj ny_rel_gui_*. W zakresie państwa sprawdzaj ny_rel_tribe = yes i ny_rel_stage_1 do ny_rel_stage_4. Pierwszy trigger etapu działa także przed inicjalizacją zmiennej. Nie ustawiaj jej w GUI. Kolejność to Politeizm, Jahwizm, Monolatria, Judaizm. Reformy jeszcze nie są aktywne. Źródło identyfikatorów i profili to religion_core/catalog.json. Nie duplikuj definicji ani ikon. Testuj Judę i Efraim oraz kontrolnie Egipt z niezmienionym panelem w 1920×1080 i 1600×900. Bez merge do main i publikacji Workshop.

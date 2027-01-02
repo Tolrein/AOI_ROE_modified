@@ -84,6 +84,26 @@ def audit(text,base):
         if office:
             incumbent=jobs.get((countries.get(tag,('',''))[0],office),'')
             check('Urzędy',incumbent==bykey.get(k),name+' '+office+' -> '+label(incumbent))
+    # Only check initial choices before players or AI can reform their pantheon.
+    registry=base/'setup/main/deities/ny_rel_core.txt'
+    if registry.exists():
+        expected=dict(re.findall(r'(\d+) = \{ key = \w+ deity = (\w+)',source('setup/main/deities/ny_rel_core.txt')))
+        manager=text.partition('\ndeity_manager={')[2].partition('\n}')[0]
+        gods={}
+        for i,b in re.findall(r'(?ms)^\t\t(\d+)=\{(.*?)^\t\t\}',manager):
+            name=re.search(r'\bdeity="([^"]+)"',b)
+            if name:gods[i]=name[1]
+        check('Deities',len(set(expected.values()))==31 and set(expected.values())<=set(gods.values()),'ny_rel registry')
+        if val(text,'date').strip('"') in ('1693.1.1','1693.2.1','1693.3.1'):
+            setup=source('setup/main/00_default.txt')
+            for n in range(1,13):
+                tag=f'N{n:02}'
+                head=setup.partition('\n'+tag+' = {\n')[2].partition('\n own_control_core')[0]
+                wanted=sorted(expected.get(i,'missing') for i in re.findall(r'deity = (\d+)',head))
+                block=countries.get(tag,('',''))[1]
+                slots=block.partition('\n\t\t\tpantheon=')[2].partition('\n\t\t\t}')[0]
+                got=sorted(gods.get(i,'?') for i in re.findall(r'(?m)^\s*deity=(\d+)',slots))
+                check('Pantheon',len(wanted)==4 and got==wanted,f'{tag} {got} expected {wanted}')
     return dict(date=val(text,'date'),rows=rows,summary={kind:f'{num-errors[kind]}/{num}' for kind,num in totals.items()},issues=problems)
 
 if __name__=='__main__':

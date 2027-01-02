@@ -3,7 +3,7 @@ const CharacterForge=(()=>{
  const root=$('cf'),h=esc,E=NameEngine
  const statesList={H:'H · historyczna',B:'B · biblijna',T:'T · literacka',R:'R · rekonstrukcja'}
  const sexes={m:'Mężczyzna',f:'Kobieta'}
- const stages={polytheism:'Politeizm',henotheism:'Henoteizm',monolatry:'Monolatria',monotheism:'Monoteizm'}
+ const stages={polytheism:'Politeizm',henotheism:'Jahwizm',monolatry:'Monolatria',monotheism:'Judaizm'}
  const action=(k,t,v='',hot=false)=>'<button data-cf="'+k+'" data-v="'+h(v)+'" class="'+(hot?'on':'')+'">'+h(t)+'</button>'
  const attrs=['martial','finesse','charisma','zeal']
  const id=r=>r.character_id

@@ -1,0 +1,548 @@
+{
+  "deities": {
+    "cewaot": {
+      "id": 1800,
+      "name": "Yahweh Cewa'ot",
+      "category": "war",
+      "group": "YHWH",
+      "passive": [
+        "monthly_military_experience_modifier",
+        "deity_monthly_military_experience_modifier_svalue"
+      ],
+      "omen": [
+        "discipline",
+        "omen_discipline_svalue"
+      ]
+    },
+    "gibbor": {
+      "id": 1801,
+      "name": "Yahweh Gibbor Milchama",
+      "category": "war",
+      "group": "YHWH",
+      "passive": [
+        "military_tech_investment",
+        "deity_military_tech_investment_svalue"
+      ],
+      "omen": [
+        "land_morale_modifier",
+        "omen_land_morale_modifier_svalue"
+      ]
+    },
+    "rachum": {
+      "id": 1802,
+      "name": "Yahweh Rachum we-Channun",
+      "category": "culture",
+      "group": "YHWH",
+      "passive": [
+        "happiness_for_same_religion_modifier",
+        "deity_happiness_for_same_religion_modifier"
+      ],
+      "omen": [
+        "stability_monthly_change",
+        "omen_stability_monthly_change_svalue"
+      ]
+    },
+    "roi": {
+      "id": 1803,
+      "name": "Yahweh Ro'i",
+      "category": "fertility",
+      "group": "YHWH",
+      "passive": [
+        "manpower_recovery_speed",
+        "deity_global_manpower_recovery_speed_svalue"
+      ],
+      "omen": [
+        "cohort_reinforcement_speed",
+        "deity_cohort_reinforcement_speed_svalue"
+      ]
+    },
+    "szofet": {
+      "id": 1804,
+      "name": "Yahweh Szofet",
+      "category": "culture",
+      "group": "YHWH",
+      "passive": [
+        "global_monthly_state_loyalty",
+        "deity_global_monthly_state_loyalty_svalue"
+      ],
+      "omen": [
+        "global_population_happiness",
+        "omen_global_population_happiness"
+      ]
+    },
+    "jire": {
+      "id": 1805,
+      "name": "Yahweh Jire",
+      "category": "economy",
+      "group": "YHWH",
+      "passive": [
+        "global_commerce_modifier",
+        "deity_global_commerce_modifier_svalue"
+      ],
+      "omen": [
+        "global_tax_modifier",
+        "omen_global_tax_modifier_svalue"
+      ]
+    },
+    "nissi": {
+      "id": 1806,
+      "name": "Yahweh Nissi",
+      "category": "war",
+      "group": "YHWH",
+      "passive": [
+        "land_morale_modifier",
+        "deity_land_morale_modifier_svalue"
+      ],
+      "omen": [
+        "ruler_popularity_gain",
+        "omen_ruler_popularity_gain_svalue"
+      ]
+    },
+    "szalom": {
+      "id": 1807,
+      "name": "Yahweh Szalom",
+      "category": "culture",
+      "group": "YHWH",
+      "passive": [
+        "stability_monthly_change",
+        "deity_stability_monthly_change"
+      ],
+      "omen": [
+        "diplomatic_reputation",
+        "deity_diplomatic_reputation_svalue"
+      ]
+    },
+    "cidkenu": {
+      "id": 1808,
+      "name": "Yahweh Cidkenu",
+      "category": "culture",
+      "group": "YHWH",
+      "passive": [
+        "ruler_popularity_gain",
+        "deity_ruler_popularity_gain_svalue"
+      ],
+      "omen": [
+        "monthly_political_influence_modifier",
+        "deity_monthly_political_influence_modifier_svalue"
+      ]
+    },
+    "mekaddesz": {
+      "id": 1809,
+      "name": "Yahweh Mekaddesz",
+      "category": "culture",
+      "group": "YHWH",
+      "passive": [
+        "religious_tech_investment",
+        "omen_religious_tech_investment_svalue"
+      ],
+      "omen": [
+        "global_pop_conversion_speed_modifier",
+        "omen_global_pop_conversion_speed_modifier_svalue"
+      ]
+    },
+    "szaddaj": {
+      "id": 1810,
+      "name": "El Szaddaj",
+      "category": "culture",
+      "group": "El",
+      "passive": [
+        "global_monthly_civilization",
+        "deity_global_monthly_civilization_svalue"
+      ],
+      "omen": [
+        "ruler_popularity_gain",
+        "omen_ruler_popularity_gain_svalue"
+      ]
+    },
+    "eljon": {
+      "id": 1811,
+      "name": "El Eljon",
+      "category": "culture",
+      "group": "El",
+      "passive": [
+        "diplomatic_relations",
+        "deity_diplomatic_relations_svalue"
+      ],
+      "omen": [
+        "diplomatic_reputation",
+        "deity_diplomatic_reputation_svalue"
+      ]
+    },
+    "olam": {
+      "id": 1812,
+      "name": "El Olam",
+      "category": "fertility",
+      "group": "El",
+      "passive": [
+        "global_population_capacity_modifier",
+        "deity_global_population_capacity_modifier_svalue"
+      ],
+      "omen": [
+        "global_population_growth",
+        "omen_global_population_growth"
+      ]
+    },
+    "el_roi": {
+      "id": 1813,
+      "name": "El Ro'i",
+      "category": "fertility",
+      "group": "El",
+      "passive": [
+        "happiness_for_same_religion_modifier",
+        "deity_happiness_for_same_religion_modifier"
+      ],
+      "omen": [
+        "global_population_happiness",
+        "omen_global_population_happiness"
+      ]
+    },
+    "bet_el": {
+      "id": 1814,
+      "name": "El Bet-El",
+      "category": "economy",
+      "group": "El",
+      "passive": [
+        "build_cost",
+        "deity_build_cost_svalue"
+      ],
+      "omen": [
+        "global_commerce_modifier",
+        "omen_global_commerce_modifier_svalue"
+      ]
+    },
+    "elohe": {
+      "id": 1815,
+      "name": "El Elohe Jisrael",
+      "category": "culture",
+      "group": "El",
+      "passive": [
+        "happiness_for_same_religion_modifier",
+        "deity_happiness_for_same_religion_modifier"
+      ],
+      "omen": [
+        "global_tribesmen_happyness",
+        "omen_global_tribesmen_happiness_svalue"
+      ]
+    },
+    "hadad": {
+      "id": 1816,
+      "name": "Hadad",
+      "category": "fertility",
+      "group": "Canaan",
+      "passive": [
+        "manpower_recovery_speed",
+        "deity_global_manpower_recovery_speed_svalue"
+      ],
+      "omen": [
+        "land_morale_modifier",
+        "omen_land_morale_modifier_svalue"
+      ]
+    },
+    "aszera": {
+      "id": 1817,
+      "name": "Aszera",
+      "category": "fertility",
+      "group": "Canaan",
+      "passive": [
+        "global_population_growth",
+        "deity_global_population_growth_svalue"
+      ],
+      "omen": [
+        "global_population_growth",
+        "omen_global_population_growth"
+      ]
+    },
+    "asztoret": {
+      "id": 1818,
+      "name": "Asztoret",
+      "category": "war",
+      "group": "Canaan",
+      "passive": [
+        "land_morale_modifier",
+        "deity_land_morale_modifier_svalue"
+      ],
+      "omen": [
+        "manpower_recovery_speed",
+        "omen_manpower_recovery_speed"
+      ]
+    },
+    "baal": {
+      "id": 1819,
+      "name": "Ba'al",
+      "category": "war",
+      "group": "Canaan",
+      "passive": [
+        "global_manpower_modifier",
+        "deity_global_manpower_modifier_svalue"
+      ],
+      "omen": [
+        "land_morale_modifier",
+        "omen_land_morale_modifier_svalue"
+      ]
+    },
+    "anat": {
+      "id": 1820,
+      "name": "Anat",
+      "category": "war",
+      "group": "Canaan",
+      "passive": [
+        "monthly_military_experience_modifier",
+        "deity_monthly_military_experience_modifier_svalue"
+      ],
+      "omen": [
+        "discipline",
+        "omen_discipline_svalue"
+      ]
+    },
+    "kothar": {
+      "id": 1821,
+      "name": "Kothar-wa-Chasis",
+      "category": "economy",
+      "group": "Canaan",
+      "passive": [
+        "build_cost",
+        "deity_build_cost_svalue"
+      ],
+      "omen": [
+        "research_points_modifier",
+        "omen_research_points_modifier_svalue"
+      ]
+    },
+    "eszmun": {
+      "id": 1822,
+      "name": "Eszmun",
+      "category": "fertility",
+      "group": "Canaan",
+      "passive": [
+        "global_population_capacity_modifier",
+        "deity_global_population_capacity_modifier_svalue"
+      ],
+      "omen": [
+        "global_population_happiness",
+        "omen_global_population_happiness"
+      ]
+    },
+    "szemesz": {
+      "id": 1823,
+      "name": "Szemesz",
+      "category": "culture",
+      "group": "Canaan",
+      "passive": [
+        "monthly_corruption",
+        "deity_monthly_corruption_svalue"
+      ],
+      "omen": [
+        "global_monthly_state_loyalty",
+        "omen_global_monthly_state_loyalty"
+      ]
+    },
+    "jareach": {
+      "id": 1824,
+      "name": "Jareach",
+      "category": "economy",
+      "group": "Canaan",
+      "passive": [
+        "global_capital_trade_routes",
+        "deity_global_capital_trade_routes_svalue"
+      ],
+      "omen": [
+        "global_commerce_modifier",
+        "omen_global_commerce_modifier_svalue"
+      ]
+    },
+    "mot": {
+      "id": 1825,
+      "name": "Mot",
+      "category": "war",
+      "group": "Canaan",
+      "passive": [
+        "experience_decay",
+        "deity_experience_decay_svalue"
+      ],
+      "omen": [
+        "hostile_attrition",
+        "omen_hostile_attrition_svalue"
+      ]
+    },
+    "jam": {
+      "id": 1826,
+      "name": "Jam",
+      "category": "economy",
+      "group": "Canaan",
+      "passive": [
+        "naval_morale_modifier",
+        "deity_naval_morale_modifier_svalue"
+      ],
+      "omen": [
+        "naval_damage_done",
+        "omen_naval_damage_done_svalue"
+      ]
+    }
+  },
+  "profiles": {
+    "N01": {
+      "start": [
+        "cewaot",
+        "bet_el",
+        "szofet",
+        "aszera"
+      ],
+      "regional": [
+        "aszera",
+        "szemesz",
+        "mot"
+      ]
+    },
+    "N02": {
+      "start": [
+        "nissi",
+        "jire",
+        "elohe",
+        "hadad"
+      ],
+      "regional": [
+        "hadad",
+        "szemesz",
+        "baal"
+      ]
+    },
+    "N03": {
+      "start": [
+        "gibbor",
+        "bet_el",
+        "szemesz",
+        "roi"
+      ],
+      "regional": [
+        "szemesz",
+        "mot",
+        "aszera"
+      ]
+    },
+    "N04": {
+      "start": [
+        "anat",
+        "jire",
+        "eljon",
+        "roi"
+      ],
+      "regional": [
+        "anat",
+        "aszera",
+        "szemesz"
+      ]
+    },
+    "N05": {
+      "start": [
+        "asztoret",
+        "kothar",
+        "szalom",
+        "olam"
+      ],
+      "regional": [
+        "asztoret",
+        "kothar",
+        "jam",
+        "anat",
+        "aszera"
+      ]
+    },
+    "N06": {
+      "start": [
+        "baal",
+        "bet_el",
+        "rachum",
+        "hadad"
+      ],
+      "regional": [
+        "baal",
+        "hadad",
+        "eszmun",
+        "aszera"
+      ]
+    },
+    "N07": {
+      "start": [
+        "gibbor",
+        "jire",
+        "szaddaj",
+        "hadad"
+      ],
+      "regional": [
+        "hadad",
+        "baal",
+        "mot"
+      ]
+    },
+    "N08": {
+      "start": [
+        "nissi",
+        "jam",
+        "eljon",
+        "eszmun"
+      ],
+      "regional": [
+        "jam",
+        "eszmun",
+        "jareach",
+        "asztoret",
+        "aszera"
+      ]
+    },
+    "N09": {
+      "start": [
+        "anat",
+        "jire",
+        "elohe",
+        "hadad"
+      ],
+      "regional": [
+        "anat",
+        "hadad",
+        "aszera",
+        "kothar"
+      ]
+    },
+    "N10": {
+      "start": [
+        "cewaot",
+        "jareach",
+        "eljon",
+        "eszmun"
+      ],
+      "regional": [
+        "jareach",
+        "eszmun",
+        "jam",
+        "baal"
+      ]
+    },
+    "N11": {
+      "start": [
+        "cewaot",
+        "bet_el",
+        "mekaddesz",
+        "aszera"
+      ],
+      "regional": [
+        "aszera",
+        "anat",
+        "szemesz"
+      ]
+    },
+    "N12": {
+      "start": [
+        "baal",
+        "jire",
+        "elohe",
+        "el_roi"
+      ],
+      "regional": [
+        "baal",
+        "hadad",
+        "kothar",
+        "mot"
+      ]
+    }
+  }
+}

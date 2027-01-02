@@ -2,7 +2,7 @@
  const E=NameEngine,root=$('nf'),h=esc
  let db,all,scope,settings,page=0,current='',view='browse',results=[],filter={q:'',sex:'',status:'',culture:'',source:'',cat:'',people:'',epoch:'',faith:''}
  const initial=()=>({culture:'early_israelite',tribe:'N01',clan:'',year:E.calendar.startBce,reform:950,sex:'m',count:1000,seed:35,previous:'polytheism',religion:'monolatry',father:'',preview:true})
- const profiles={polytheism:'Politeizm',henotheism:'Henoteizm',monolatry:'Monolatria',monotheism:'Monoteizm'}
+ const profiles={polytheism:'Politeizm',henotheism:'Jahwizm',monolatry:'Monolatria',monotheism:'Judaizm'}
  const sexes={m:'Męskie',f:'Żeńskie',unknown:'Nieustalona'}
  const bt=(k,title,active=false)=>'<button type="button" data-nf="'+k+'" class="'+(active?'on':'')+'">'+h(title)+'</button>'
  const selectField=(id,label,v,options)=>'<label>'+h(label)+'<select id="nf-'+id+'">'+(Array.isArray(options)?options.map(s=>[s,s]):entries(options)).map(([k,t])=>'<option value="'+h(k)+'" '+(k===v?'selected':'')+'>'+h(t)+'</option>').join('')+'</select></label>'

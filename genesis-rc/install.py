@@ -43,6 +43,8 @@ def install(base,steam,dest,check=False):
   path,data=render(entry,roots,output)
   if digest(data)!=entry['result']:raise ValueError(path)
   output[path]=data
+ from religion_core import apply as apply_religion
+ apply_religion(output,roots)
  if not check:
   dest.mkdir(exist_ok=True,parents=True)
   stage=dest/('ny_build_'+uuid.uuid4().hex)
