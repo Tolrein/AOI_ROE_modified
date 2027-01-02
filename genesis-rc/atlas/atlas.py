@@ -16,6 +16,10 @@ def validate(base,mod,deps):
         return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).digest() for p in root.rglob('*') if p.is_file()}
     before,after=manifest(base),manifest(mod)
     changed={k for k in before.keys()|after.keys() if before.get(k)!=after.get(k)}
+    from judah import PATH,change as redistribute
+    if PATH in changed:
+        if redistribute((base/PATH).read_bytes())[0]!=(mod/PATH).read_bytes():raise ValueError('Judah delta')
+        changed.remove(PATH)
     if changed!={LOC,SUB,SETUP}:raise ValueError(('Unexpected diff',changed))
     if change((base/SETUP).read_bytes())[0]!=(mod/SETUP).read_bytes():raise ValueError('Setup outside approved treaty changes')
     for path,filename in [(LOC,'egypt.yml'),(SUB,'influence.txt')]:

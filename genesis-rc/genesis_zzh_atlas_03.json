@@ -1,0 +1,54 @@
+[
+  {
+    "path": "setup/provinces/00_canaan_region.txt",
+    "source": "PREV",
+    "ops": [
+      [
+        0,
+        1055
+      ],
+      "IGZyZWVtZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0yIH0NCiB0cmliZXNtZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD00IH0NCiBmcmVlbWVuPXsgY3VsdHVyZT0ieWVydV9zaGFsZW1pIiByZWxpZ2lvbj0iY2FuYWFuaXRlX3JlbGlnaW9uIiBhbW91bnQ9MSB9DQogdHJpYmVzbWVuPXsgY3VsdHVyZT0ieWVydV9zaGFsZW1pIiByZWxpZ2lvbj0iY2FuYWFuaXRlX3JlbGlnaW9uIiBhbW91bnQ9MSB9DQo=",
+      [
+        1059,
+        1069
+      ],
+      "IGNpdGl6ZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCiBmcmVlbWVuPXsgY3VsdHVyZT0ibnlfZWFybHlfaXNyYWVsaXRlIiByZWxpZ2lvbj0ibnlfeWFod2VoIiBhbW91bnQ9MyB9DQogdHJpYmVzbWVuPXsgY3VsdHVyZT0ibnlfZWFybHlfaXNyYWVsaXRlIiByZWxpZ2lvbj0ibnlfeWFod2VoIiBhbW91bnQ9MyB9DQogZnJlZW1lbj17IGN1bHR1cmU9ImhlYnJvbmkiIHJlbGlnaW9uPSJjYW5hYW5pdGVfcmVsaWdpb24iIGFtb3VudD0yIH0NCiB0cmliZXNtZW49eyBjdWx0dXJlPSJoZWJyb25pIiByZWxpZ2lvbj0iY2FuYWFuaXRlX3JlbGlnaW9uIiBhbW91bnQ9MSB9DQo=",
+      [
+        1073,
+        1083
+      ],
+      "IG5vYmxlcz17IGN1bHR1cmU9Im55X2Vhcmx5X2lzcmFlbGl0ZSIgcmVsaWdpb249Im55X3lhaHdlaCIgYW1vdW50PTEgfQ0KIGNpdGl6ZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCiBmcmVlbWVuPXsgY3VsdHVyZT0ibnlfZWFybHlfaXNyYWVsaXRlIiByZWxpZ2lvbj0ibnlfeWFod2VoIiBhbW91bnQ9MiB9DQogdHJpYmVzbWVuPXsgY3VsdHVyZT0ibnlfZWFybHlfaXNyYWVsaXRlIiByZWxpZ2lvbj0ibnlfeWFod2VoIiBhbW91bnQ9MyB9DQogY2l0aXplbj17IGN1bHR1cmU9ImhlYnJvbmkiIHJlbGlnaW9uPSJjYW5hYW5pdGVfcmVsaWdpb24iIGFtb3VudD0xIH0NCiBmcmVlbWVuPXsgY3VsdHVyZT0iaGVicm9uaSIgcmVsaWdpb249ImNhbmFhbml0ZV9yZWxpZ2lvbiIgYW1vdW50PTIgfQ0KIHRyaWJlc21lbj17IGN1bHR1cmU9ImhlYnJvbmkiIHJlbGlnaW9uPSJjYW5hYW5pdGVfcmVsaWdpb24iIGFtb3VudD0yIH0NCg==",
+      [
+        1087,
+        1097
+      ],
+      "IGZyZWVtZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCiB0cmliZXNtZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0zIH0NCiBmcmVlbWVuPXsgY3VsdHVyZT0iaGVicm9uaSIgcmVsaWdpb249ImNhbmFhbml0ZV9yZWxpZ2lvbiIgYW1vdW50PTEgfQ0KIHRyaWJlc21lbj17IGN1bHR1cmU9ImhlYnJvbmkiIHJlbGlnaW9uPSJjYW5hYW5pdGVfcmVsaWdpb24iIGFtb3VudD0xIH0NCg==",
+      [
+        1101,
+        1111
+      ],
+      "IGZyZWVtZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0yIH0NCiB0cmliZXNtZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0zIH0NCiBmcmVlbWVuPXsgY3VsdHVyZT0iaGVicm9uaSIgcmVsaWdpb249ImNhbmFhbml0ZV9yZWxpZ2lvbiIgYW1vdW50PTEgfQ0KIHRyaWJlc21lbj17IGN1bHR1cmU9ImhlYnJvbmkiIHJlbGlnaW9uPSJjYW5hYW5pdGVfcmVsaWdpb24iIGFtb3VudD0xIH0NCg==",
+      [
+        1115,
+        1125
+      ],
+      "IGZyZWVtZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCiBmcmVlbWVuPXsgY3VsdHVyZT0ibGFraXNpIiByZWxpZ2lvbj0iY2FuYWFuaXRlX3JlbGlnaW9uIiBhbW91bnQ9MyB9DQogdHJpYmVzbWVuPXsgY3VsdHVyZT0ibGFraXNpIiByZWxpZ2lvbj0iY2FuYWFuaXRlX3JlbGlnaW9uIiBhbW91bnQ9MyB9DQogc2xhdmVzPXsgY3VsdHVyZT0ibGFraXNpIiByZWxpZ2lvbj0iY2FuYWFuaXRlX3JlbGlnaW9uIiBhbW91bnQ9MSB9DQo=",
+      [
+        1129,
+        1234
+      ],
+      "IGZyZWVtZW49eyBjdWx0dXJlPSJueV9lYXJseV9pc3JhZWxpdGUiIHJlbGlnaW9uPSJueV95YWh3ZWgiIGFtb3VudD0xIH0NCiBmcmVlbWVuPXsgY3VsdHVyZT0iaGVicm9uaSIgcmVsaWdpb249ImNhbmFhbml0ZV9yZWxpZ2lvbiIgYW1vdW50PTIgfQ0KIHRyaWJlc21lbj17IGN1bHR1cmU9ImhlYnJvbmkiIHJlbGlnaW9uPSJjYW5hYW5pdGVfcmVsaWdpb24iIGFtb3VudD0zIH0NCiBzbGF2ZXM9eyBjdWx0dXJlPSJoZWJyb25pIiByZWxpZ2lvbj0iY2FuYWFuaXRlX3JlbGlnaW9uIiBhbW91bnQ9MSB9DQo=",
+      [
+        1238,
+        1288
+      ],
+      "IGZyZWVtZW49eyBjdWx0dXJlPSJoZWJyb25pIiByZWxpZ2lvbj0iY2FuYWFuaXRlX3JlbGlnaW9uIiBhbW91bnQ9MSB9DQogdHJpYmVzbWVuPXsgY3VsdHVyZT0iaGVicm9uaSIgcmVsaWdpb249ImNhbmFhbml0ZV9yZWxpZ2lvbiIgYW1vdW50PTIgfQ0KIHNsYXZlcz17IGN1bHR1cmU9ImhlYnJvbmkiIHJlbGlnaW9uPSJjYW5hYW5pdGVfcmVsaWdpb24iIGFtb3VudD0xIH0NCg==",
+      [
+        1291,
+        1608
+      ]
+    ],
+    "original": "4cfef6f49e5e448cd6fd4560e6e058c04fdb28fb9b81cbbf0bcaf2fd68379de9",
+    "result": "943fae8b8f04947332864a551f56b0081ec53114cfaf7d51c0d197e1f1cab2db"
+  }
+]

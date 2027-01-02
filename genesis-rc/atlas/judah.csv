@@ -1,0 +1,9 @@
+id,name,before,low,after,high,israel,culture,local,confidence,role
+4278,Etam,8,6,8,10,0 0 2 4 0,yeru_shalemi,0 0 1 1 0,C,północna strefa kontaktów z Jerozolimą
+4283,Bet-Sur,8,7,10,12,0 1 3 3 0,hebroni,0 0 2 1 0,B,skupisko osad na północ od Hebronu
+4284,Hebron,7,8,12,14,1 1 2 3 0,hebroni,0 1 2 2 0,B,siedziba starszyzny i wymiany lokalnej
+4285,Maon,8,4,6,8,0 0 1 3 0,hebroni,0 0 1 1 0,C,pasterskie zaplecze południowe
+4286,Zif,8,5,7,9,0 0 2 3 0,hebroni,0 0 1 1 0,C,mieszana gospodarka wyżynna
+4288,Adoraim,8,5,8,10,0 0 1 0 0,lakisi,0 0 3 3 1,C,zachodnia strefa kontaktów z Lakisz
+4295,Esztemoa,8,4,7,9,0 0 1 0 0,hebroni,0 0 2 3 1,C,rozproszone gospodarstwa południa
+4299,Arad,7,1,4,6,0 0 0 0 0,hebroni,0 0 1 2 1,C,zaplecze strefy suchej bez twierdzy

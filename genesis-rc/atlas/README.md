@@ -1,3 +1,7 @@
+## [Etap 03 • Codex • audyt kultur i pilotaż Judy](STAGE_03.md)
+
+Kompilacja i testy statyczne 6/6. Test w silniku pozostaje do wykonania. Poniżej historia projektu.
+
 # Historical Atlas 1207 p.n.e. • Codex • etap 01
 
 Gałąź ny-historical-atlas startuje z ny-genesis-1.0-rc 8d673c5. Muse rozwija warstwy genesis_zzm_* na dotychczasowej gałęzi. Codex utrzymuje katalog atlas i genesis_zzh_atlas_*.json. Instalator ładuje zzh przed normalizacją i przed zzm. Nie dodawać tu plików przejętych przez Muse. Sprawdzić wynik obu kompilacji przed integracją. Brak zmian w aktywnej instalacji i głównym changelogu Muse.
