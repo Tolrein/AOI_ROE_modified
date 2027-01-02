@@ -1,3 +1,5 @@
+## [Etap 08 • Codex • rozmieszczenie ludności i klasy POP](STAGE_08.md)
+
 ## [Etap 07 • Codex • drugi przegląd świata](STAGE_07.md)
 
 ## [Etap 06 • Codex • świat, 119 regionów i 720 prowincji](STAGE_06.md)

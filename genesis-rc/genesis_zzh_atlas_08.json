@@ -1,0 +1,2367 @@
+[
+ {
+  "path": "setup/provinces/00_canaan_region.txt",
+  "source": "PREV",
+  "original": "943fae8b8f04947332864a551f56b0081ec53114cfaf7d51c0d197e1f1cab2db",
+  "result": "6eb3dbc304187706729f5a095ef08a312358ed738f37e9b8b26de5a758da98fa",
+  "ops": [
+   [
+    0,
+    287
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    288,
+    322
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    323,
+    1612
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_jordan_rift_valley_region.txt",
+  "source": "PREV",
+  "original": "cfe80d50f525ae4f5954c921d7892cf39882604d727f363392e08fc15d0ee3ee",
+  "result": "db875421f4cf452f45f9a675d646c51bcabeadd57cb389cf90a3629c4916fb7b",
+  "ops": [
+   [
+    0,
+    1082
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    1083,
+    1104
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    1105,
+    1367
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_moab_and_edom_region.txt",
+  "source": "PREV",
+  "original": "a17375de9c5f2e4e4b6861b5c9228b6809a14c54ff48a1cd27672d0bb14e3f55",
+  "result": "442e40e703ec51365789a7b65caabecb655fd5f22b6abb216e53f3c4396b9384",
+  "ops": [
+   [
+    0,
+    235
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    236,
+    397
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    398,
+    1110
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_phoenicia_region.txt",
+  "source": "PREV",
+  "original": "da0fec403c8de15e1f53e0e466ecf3c8107a2233daa1633c6a6449a06ea7e358",
+  "result": "292f3e9be25fa3b3acf30febcd66dd52275b5dde6eab0b5c1d32375ed6d87289",
+  "ops": [
+   [
+    0,
+    239
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    240,
+    251
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    251,
+    545
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    546,
+    597
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    598,
+    1369
+   ],
+   "CQlhbW91bnQ9Nw0K",
+   [
+    1370,
+    1382
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    1383,
+    1588
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_aetolia_region.txt",
+  "source": "BAR",
+  "original": "ce0ddd8a2a2135f17ea64a7d01942cbc66ac14ad176d37f9e7c3dbb01dfa61a9",
+  "result": "602c955fc2ae0bc2afd55d2bf76daa9767cbb35575ac9c3e14c1e7ee32a631dc",
+  "ops": [
+   [
+    0,
+    28
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    29,
+    842
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    843,
+    865
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_aleppo_plain_region.txt",
+  "source": "BAR",
+  "original": "412c9d99d78e9953811201a054f2bfc22513cb8c780cd3f7eca2b7385e0f62d7",
+  "result": "ff9e325dc563786a8bc56a14d8fab8ef14b89b4ca6b9ed5b95e55945d204842a",
+  "ops": [
+   [
+    0,
+    447
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    448,
+    456
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    456,
+    1221
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_anshan_region.txt",
+  "source": "BAR",
+  "original": "48e39d59bad23d0ddb4b4b94d43584caf0fd3218f0d2edee720f4d03d923dfd3",
+  "result": "38d73d3952271c074804d1246e7e32af16c325a916a2a4f5575826170dcfa67c",
+  "ops": [
+   [
+    0,
+    342
+   ],
+   "CQlhbW91bnQ9MTMNCg==",
+   [
+    343,
+    351
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    351,
+    861
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_assyria_region.txt",
+  "source": "BAR",
+  "original": "7b165c22e22d13ca27f9b28145df2b6ad8e742d1d63846ec28f4690165a9ca37",
+  "result": "6f963d3150f2837f10a6e2b88b836c1ebe2f9984dd36a4cfab27722a0fb4e589",
+  "ops": [
+   [
+    0,
+    141
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    142,
+    150
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    150,
+    362
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    363,
+    378
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    379,
+    381
+   ],
+   "CQlhbW91bnQ9MTANCg==",
+   [
+    382,
+    390
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    390,
+    867
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    868,
+    883
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    884,
+    1390
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_attika_and_euboea_region.txt",
+  "source": "BAR",
+  "original": "71fd7ac5f0772b51ded7898be7a15b43bdb1713ca3067b3af6da8a22faf702d5",
+  "result": "dd0cf91bbc1c65c22f1f6cbd1a12365cdfde3615f49c2a9461a248eb79b85d7e",
+  "ops": [
+   [
+    0,
+    314
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    315,
+    333
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    334,
+    464
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    465,
+    480
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    481,
+    1024
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    1025,
+    1186
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    1187,
+    1279
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_boiotia_region.txt",
+  "source": "BAR",
+  "original": "be2f08822b7a9d0347ca48ec48bf120a9a737cea343bffe956dfb80c65a3e046",
+  "result": "f8eefb67fa5814d3f70fb1aa007065887b314e80a53e6fdbf15f9bc5f877d742",
+  "ops": [
+   [
+    0,
+    12
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    13,
+    31
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    32,
+    143
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    144,
+    162
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    163,
+    420
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    421,
+    458
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    459,
+    1022
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_crete_region.txt",
+  "source": "BAR",
+  "original": "ebf535f048afcd5e0de2d718647475abd180192cff068120835c92bb491d920c",
+  "result": "349781c9881d75d32c597070be56f79a7ea90da41d98681c2f559ca04ea96a3d",
+  "ops": [
+   [
+    0,
+    9
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    10,
+    60
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    61,
+    98
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    99,
+    133
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    134,
+    155
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    156,
+    215
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    216,
+    453
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    454,
+    469
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    470,
+    529
+   ],
+   "CQlhbW91bnQ9Nw0K",
+   [
+    530,
+    532
+   ],
+   "CQlhbW91bnQ9OA0K",
+   [
+    533,
+    541
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    541,
+    571
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    572,
+    590
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    591,
+    981
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    982,
+    992
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    992,
+    1307
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    1308,
+    1318
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    1318,
+    1329
+   ],
+   "CQlhbW91bnQ9Nw0K",
+   [
+    1330,
+    1341
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    1341,
+    1406
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    1407,
+    1505
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    1506,
+    1624
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_cyclades_region.txt",
+  "source": "BAR",
+  "original": "7f4196621513dc608ae9e86ddb48797aead971daadf51695af2b4478033cf2e3",
+  "result": "72d6532bf24b46efe4580d76ee5433176680f6c8838f2a6d838175b2f0431c09",
+  "ops": [
+   [
+    0,
+    82
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    83,
+    98
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    99,
+    203
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    204,
+    223
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    224,
+    242
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    243,
+    258
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    259,
+    312
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    313,
+    334
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    335,
+    461
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    462,
+    480
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    481,
+    496
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    497,
+    507
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    507,
+    639
+   ],
+   "CQlhbW91bnQ9Nw0K",
+   [
+    640,
+    647
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    647,
+    839
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_dalmun_region.txt",
+  "source": "BAR",
+  "original": "86e12ea3fbc279a8f3ba569ea4fbd5205b994ab9c00bf88761bf63ecac4adf71",
+  "result": "e334a05e887cef5afc9a58896dfeecf130c982d235edbec9bfde2783d5099e6b",
+  "ops": [
+   [
+    0,
+    1508
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    1509,
+    1519
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    1519,
+    1685
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_east_kizzuwatna_region.txt",
+  "source": "BAR",
+  "original": "71e472ca52e4a3793bdc7b5846a9f56bbf4f906b255a53f3efb5a859fd3b9212",
+  "result": "5efe430272d248828084190385b5f9f71382015a6f5a3c12022ebc991c4b20c3",
+  "ops": [
+   [
+    0,
+    137
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    138,
+    242
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    243,
+    738
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    739,
+    802
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    803,
+    994
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_east_peloponessos_region.txt",
+  "source": "BAR",
+  "original": "219788852f9d85d4acea8cdf0b0517219b0435177f727de2df37954e21455775",
+  "result": "4e865d1130f5d3c41475c976a01f9783ed881ff133798ef83ab5f5513d0f9391",
+  "ops": [
+   [
+    0,
+    50
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    51,
+    123
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    124,
+    142
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    143,
+    193
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    194,
+    212
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    213,
+    231
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    232,
+    346
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    347,
+    378
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    379,
+    984
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    985,
+    992
+   ],
+   "DQoJY2l0aXplbj17IGFtb3VudD0xIH0NCglub2JsZXM9eyBhbW91bnQ9MSB9DQo=",
+   [
+    992,
+    1003
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    1004,
+    1057
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    1058,
+    1076
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    1077,
+    1095
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    1096,
+    1106
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    1106,
+    1193
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    1194,
+    1212
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    1213,
+    1450
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_eastern_delta_region.txt",
+  "source": "BAR",
+  "original": "8ffb99e922de83d7e5470c22c7bcb078a021380bb0695afda1530cfa2b24f5cf",
+  "result": "c046e7b1a4081c8d4147b26708ba895ca861ba424f7083fa3b9c46b07255769d",
+  "ops": [
+   [
+    0,
+    894
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    895,
+    916
+   ],
+   "CQlhbW91bnQ9OA0K",
+   [
+    917,
+    924
+   ],
+   "DQoJY2l0aXplbj17IGFtb3VudD0zIH0NCglub2JsZXM9eyBhbW91bnQ9MSB9DQo=",
+   [
+    924,
+    935
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    936,
+    986
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    987,
+    1002
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    1003,
+    1266
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    1267,
+    1583
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_ellipi_region.txt",
+  "source": "BAR",
+  "original": "fa53ae3e5fa864aa326eec49d7bcd9a37866a3ad336c9691057e95a68dd90117",
+  "result": "19c86682bbaa40154ace5f94db08adad2647385d455e4fbe40ea6e9bda1d45db",
+  "ops": [
+   [
+    0,
+    694
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    695,
+    745
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    746,
+    1273
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_gasur_region.txt",
+  "source": "BAR",
+  "original": "7629af914625a689e38bc47188e09ed2fd17b5fdc86f43876144ac1dd90821d9",
+  "result": "da57721a7c4c9f0efd92111d864df71d23beba82ecd729113c17ea6f931dc52f",
+  "ops": [
+   [
+    0,
+    73
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    74,
+    92
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    93,
+    258
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    259,
+    270
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    270,
+    1191
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_hermon_region.txt",
+  "source": "BAR",
+  "original": "3e79b3f7d5326e0ab63aeaafb246a30401802738ed2d60158f4f4bb19dc6a0b6",
+  "result": "08e85127c8a39a5b0791933929125f774b54409521c3a323c6d2bbd3b8d20ff3",
+  "ops": [
+   [
+    0,
+    520
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    521,
+    539
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    540,
+    1118
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_hurria_region.txt",
+  "source": "BAR",
+  "original": "5cd8d516d77b701bac05efb38cadb0dba4017eb9ed7a92daeb62112b2a464956",
+  "result": "f4bba5a4ba86e24782f0e7ae27caa389c9acb3589a6f39c9a427fb84a08a2f7e",
+  "ops": [
+   [
+    0,
+    634
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    635,
+    637
+   ],
+   "CQlhbW91bnQ9MTANCg==",
+   [
+    638,
+    643
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    643,
+    654
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    655,
+    724
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    725,
+    1128
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    1129,
+    1218
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_kadesh_region.txt",
+  "source": "BAR",
+  "original": "1401adf9754b0c56bf1e6de844ea6c2979caf05ccd4214ab6bef2017563814d2",
+  "result": "54926b153bfc798fc240f314246d7fccba1f4fcaf41b2ebb6e172979c278dad2",
+  "ops": [
+   [
+    0,
+    95
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    96,
+    114
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    115,
+    168
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    169,
+    522
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    523,
+    892
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    893,
+    943
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    944,
+    1248
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_karkisa_region.txt",
+  "source": "BAR",
+  "original": "07f6dd0102cd2b2f956801531d08b5f607430051960b7b1843191b37cfb6bbd9",
+  "result": "fa86762233acf1290eebd963e6c526a9d2d6e6cf4e3f03ca43ffaa0c1bd0cbfa",
+  "ops": [
+   [
+    0,
+    996
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    997,
+    1063
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    1064,
+    1207
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_khalkidike_region.txt",
+  "source": "BAR",
+  "original": "b73c303f395bb09f51e0f560586b6498d66240d2594dc865e5f00ecff75527d1",
+  "result": "f18cfd4374170850509bd96ec05b3ea767bdffe23d36c5756109eba80cf07f6e",
+  "ops": [
+   [
+    0,
+    410
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    411,
+    1270
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    1271,
+    1280
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_kish_region.txt",
+  "source": "BAR",
+  "original": "db503d41181fbf56b4cb889b031d813a7f1c7b30cd9a963ed6fdfc37700e7158",
+  "result": "c6d0b6d1fa5a3594dda5c03746b82f9326e024bd7b23f47a1d7f8511776249d1",
+  "ops": [
+   [
+    0,
+    758
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    759,
+    775
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    776,
+    807
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    808,
+    810
+   ],
+   "CQlhbW91bnQ9OQ0K",
+   [
+    811,
+    819
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    819,
+    1420
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_lelegia_region.txt",
+  "source": "BAR",
+  "original": "bda10230e466ed386a6e7e91187db1bbf186834bef16237bf6c917ce3284e808",
+  "result": "06a83d01728567c0890c716527e22092d71bd68d91d47ceb49c05451ed5e230f",
+  "ops": [
+   [
+    0,
+    661
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    662,
+    680
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    681,
+    750
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    751,
+    820
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    821,
+    966
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    967,
+    985
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    986,
+    1126
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_lullubi_region.txt",
+  "source": "BAR",
+  "original": "2a2c63fbc61a4b5eec94db4b21e6f676ec55f31e0ddc9d849da4ae6d79f8732c",
+  "result": "35d9631c5edc57266169c151c02b3ce88fd107b05ff4fd99f0508bcac8de0057",
+  "ops": [
+   [
+    0,
+    1112
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    1113,
+    1123
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    1123,
+    1399
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    1400,
+    1410
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    1410,
+    1573
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_maiandros_region.txt",
+  "source": "BAR",
+  "original": "2df9651f31d52612a01fa2922bf36cb19047bec80c7ceb2fd11c1a3fc17b9c71",
+  "result": "b91d3aa175f2033dcaf3267b18288aa82fff6bd6e8779701b3b22c574f06d55f",
+  "ops": [
+   [
+    0,
+    9
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    10,
+    47
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    48,
+    98
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    99,
+    136
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    137,
+    375
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    376,
+    416
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    417,
+    960
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    961,
+    979
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    980,
+    989
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_mari_region.txt",
+  "source": "BAR",
+  "original": "a259bd11bb07b9798716d0d0790cfaa61db894c941b9a891cfef77759dd68385",
+  "result": "ec2ce6e8be61eda6633a60b7e84e46f5f6e76fa5df84bdc6b63897e708a2b290",
+  "ops": [
+   [
+    0,
+    350
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    351,
+    358
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    358,
+    992
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_memphis_region.txt",
+  "source": "BAR",
+  "original": "42393f14932fb4790d88c269c341873509ed4ae42266ea76cd8e47252bc57420",
+  "result": "272db802d67b2612ff6d4ed259147bb7b15aa3aca78b359a5067a933d11d7b01",
+  "ops": [
+   [
+    0,
+    457
+   ],
+   "CQlhbW91bnQ9MTANCg==",
+   [
+    458,
+    469
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    469,
+    1213
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_new_anatolia.txt",
+  "source": "BAR",
+  "original": "34e7de018260c5a09381d083a64ff8704545c52dbbd76314e9899f6851f54bcd",
+  "result": "597a93663b6b2378bf0bd3ffe84299180ea7eb6ac780ad7334c55efe97dd050e",
+  "ops": [
+   [
+    0,
+    616
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    617,
+    909
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    910,
+    928
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    929,
+    988
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    989,
+    1061
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    1062,
+    1201
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    1202,
+    1274
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    1275,
+    2641
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    2642,
+    2679
+   ],
+   "CQlhbW91bnQ9Nw0K",
+   [
+    2680,
+    2736
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    2737,
+    3097
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    3098,
+    3317
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    3318,
+    3449
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    3450,
+    3506
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    3507,
+    6433
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    6434,
+    6441
+   ],
+   "DQoJY2l0aXplbj17IGFtb3VudD0xIH0NCg==",
+   [
+    6441,
+    7174
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    7175,
+    7192
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    7193,
+    7279
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    7280,
+    7297
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    7298,
+    7316
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    7317,
+    7418
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    7419,
+    7448
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    7449,
+    7748
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    7749,
+    7802
+   ],
+   "CQlhbW91bnQ9Nw0K",
+   [
+    7803,
+    7838
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    7839,
+    8075
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    8076,
+    8129
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    8130,
+    8665
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    8666,
+    8673
+   ],
+   "DQoJY2l0aXplbj17IGFtb3VudD0xIH0NCg==",
+   [
+    8673,
+    8866
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    8867,
+    8968
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    8969,
+    9847
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    9848,
+    9855
+   ],
+   "DQoJY2l0aXplbj17IGFtb3VudD0xIH0NCg==",
+   [
+    9855,
+    9931
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    9932,
+    9949
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    9950,
+    9954
+   ],
+   "DQoJY2l0aXplbj17IGFtb3VudD0xIH0NCg==",
+   [
+    9954,
+    9997
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    9998,
+    10255
+   ],
+   "CQlhbW91bnQ9Nw0K",
+   [
+    10256,
+    11128
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    11129,
+    11133
+   ],
+   "DQoJY2l0aXplbj17IGFtb3VudD0xIH0NCg==",
+   [
+    11133,
+    11257
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    11258,
+    11265
+   ],
+   "DQoJY2l0aXplbj17IGFtb3VudD0xIH0NCg==",
+   [
+    11265,
+    11374
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    11375,
+    11382
+   ],
+   "DQoJY2l0aXplbj17IGFtb3VudD0xIH0NCg==",
+   [
+    11382,
+    11581
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    11582,
+    11586
+   ],
+   "DQoJY2l0aXplbj17IGFtb3VudD0xIH0NCg==",
+   [
+    11586,
+    12510
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    12511,
+    12708
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    12709,
+    12855
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    12856,
+    13283
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    13284,
+    13286
+   ],
+   "CQlhbW91bnQ9OQ0K",
+   [
+    13287,
+    13292
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    13292,
+    13771
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    13772,
+    15236
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    15237,
+    15407
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    15408,
+    15425
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    15426,
+    15430
+   ],
+   "DQoJY2l0aXplbj17IGFtb3VudD0xIH0NCg==",
+   [
+    15430,
+    16100
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    16101,
+    16304
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    16305,
+    16508
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    16509,
+    16628
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    16629,
+    17525
+   ],
+   "CQlhbW91bnQ9Nw0K",
+   [
+    17526,
+    17697
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    17698,
+    17748
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    17749,
+    17832
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    17833,
+    17871
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    17872,
+    17958
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    17959,
+    18030
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    18031,
+    18081
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    18082,
+    18153
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    18154,
+    18174
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    18175,
+    18192
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    18193,
+    18210
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    18211,
+    19419
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    19420,
+    19455
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    19456,
+    20184
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    20185,
+    24849
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_north_lukka_region.txt",
+  "source": "BAR",
+  "original": "3b6f8300b3e1b53a7694ad986c203eef8c13117757405940b825311baada8fa0",
+  "result": "507f84dd53b0b4033e2dec8077ebbe510b108b1952ed28dcc44f02dbbb9f4640",
+  "ops": [
+   [
+    0,
+    264
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    265,
+    283
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    284,
+    455
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    456,
+    500
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    501,
+    887
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    888,
+    951
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    952,
+    1130
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_nurzugum_region.txt",
+  "source": "BAR",
+  "original": "3a29b2cd847f0b72d376ad65d4c82cd0ca126e5b2cbfddaca850e9425a7258af",
+  "result": "c001973d2f4bb3170bf861f75be03fe96870bde62756ed8694a2121486c00b7f",
+  "ops": [
+   [
+    0,
+    28
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    29,
+    33
+   ],
+   "DQoJY2l0aXplbj17IGFtb3VudD0xIH0NCg==",
+   [
+    33,
+    277
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    278,
+    313
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    314,
+    418
+   ],
+   "CQlhbW91bnQ9Nw0K",
+   [
+    419,
+    619
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    620,
+    865
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    866,
+    870
+   ],
+   "DQoJY2l0aXplbj17IGFtb3VudD0xIH0NCg==",
+   [
+    870,
+    926
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_salbake_region.txt",
+  "source": "BAR",
+  "original": "2af1a61b549db106afe4b093b00a5ffebffbbb271a4d6bcda9567ec692058891",
+  "result": "40f2ede0f126e1a72295456ef1ff282b6f60057930d9854408ff0618b0a9982e",
+  "ops": [
+   [
+    0,
+    465
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    466,
+    503
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    504,
+    525
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    526,
+    576
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    577,
+    755
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    756,
+    777
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    778,
+    908
+   ],
+   "CQlhbW91bnQ9Mg0K",
+   [
+    909,
+    930
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    931,
+    1011
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_sapaike_region.txt",
+  "source": "BAR",
+  "original": "1be5aed1a96c520fdb6277aeb7926123f129522ea148984ebd0f9d2cb0820645",
+  "result": "1284e04fdc37b9afad702f45783ae07ea9eb5bbef0a7fb2f57a4b3a89fa1b5cd",
+  "ops": [
+   [
+    0,
+    1171
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    1172,
+    1241
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    1242,
+    1267
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_seha_region.txt",
+  "source": "BAR",
+  "original": "7e2706e1bce41df9e03abcdceb02a58252eaca1a6d1da91a8579be785485230e",
+  "result": "ab6773ae0c61419bbc59d5821b9d5308f3e421d7296868390b05c0440b9f22d7",
+  "ops": [
+   [
+    0,
+    207
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    208,
+    229
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    230,
+    442
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    443,
+    547
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    548,
+    753
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    754,
+    791
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    792,
+    1097
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    1098,
+    1158
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    1159,
+    1220
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_south_lukka_region.txt",
+  "source": "BAR",
+  "original": "ae0199ae8b8e320546df3a349851511f36ec4551848d50d72d649714a3485883",
+  "result": "a75c242c0f0af5180d9bce30c5ed59dd0b15356e19be8ff1f4dbb17ae6e2c7a8",
+  "ops": [
+   [
+    0,
+    137
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    138,
+    175
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    176,
+    509
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    510,
+    659
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    660,
+    691
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    692,
+    736
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    737,
+    771
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    772,
+    825
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    826,
+    844
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    845,
+    927
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    928,
+    943
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    944,
+    975
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    976,
+    1066
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_sporades_region.txt",
+  "source": "BAR",
+  "original": "24ef858adff219293bb24fc5bf25c7a87149903d258b28737b850d07f2ae0552",
+  "result": "45f38774fcb29ad52d83c3e30f9bba9a669d81a5b6353439681bd71db5748616",
+  "ops": [
+   [
+    0,
+    545
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    546,
+    580
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    581,
+    685
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    686,
+    723
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    724,
+    855
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_suhum_region.txt",
+  "source": "BAR",
+  "original": "5a80105a565ee38058376fa79dc590a229fc94b6fc3b1dbc5da5e63440267c51",
+  "result": "0b58fd525730685d4fd3fb41b0e2257c67e7fd631da973bf5706b13118c420fb",
+  "ops": [
+   [
+    0,
+    221
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    222,
+    360
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    361,
+    371
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    371,
+    519
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    520,
+    838
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    839,
+    846
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    846,
+    1106
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_susa_region.txt",
+  "source": "BAR",
+  "original": "ca44c11faf440e37e256e50365884322cad7f925028b366f84560ab869a42af0",
+  "result": "b5b6363d7ff8a56003fad21a07167255723e355489169ab01a7aaf918281f9f6",
+  "ops": [
+   [
+    0,
+    721
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    722,
+    737
+   ],
+   "CQlhbW91bnQ9MTENCg==",
+   [
+    738,
+    740
+   ],
+   "CQlhbW91bnQ9OQ0K",
+   [
+    741,
+    746
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    746,
+    1600
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_thessaly_region.txt",
+  "source": "BAR",
+  "original": "3040dd5896a658b39a69ebf9bef5f318221e9fb8b3f03710996fe3aca0bf83b4",
+  "result": "3e468b601163812fb7797516d480346318cfece441fc211f2db2aa669b99aad6",
+  "ops": [
+   [
+    0,
+    679
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    680,
+    695
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    696,
+    1259
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_turukkum_region.txt",
+  "source": "BAR",
+  "original": "fc6a6fbcfdedfbe7893a9c12aaa9e025a400861d2566d6d9ab888a86bcc38108",
+  "result": "c08fbc0e6c1a9be516144d947300ed758517ac733c4f7be1721d1d74cbad5b67",
+  "ops": [
+   [
+    0,
+    143
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    144,
+    194
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    195,
+    245
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    246,
+    280
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    281,
+    1523
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    1524,
+    1534
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    1534,
+    1748
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_tuttul_region.txt",
+  "source": "BAR",
+  "original": "c1f5a312c49bb8d430f5a06e75a4c076b6427e24bc52b8c3a4e5208bb068f150",
+  "result": "52b249671940041868d57489c09275ed8c53e808d2dbefcef4a7f9e12d579fe7",
+  "ops": [
+   [
+    0,
+    143
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    144,
+    154
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    154,
+    455
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    456,
+    464
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    464,
+    800
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    801,
+    808
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    808,
+    1322
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_tyrsenia_region.txt",
+  "source": "BAR",
+  "original": "1bccde64550889d624c922016a3f0b8e26d43ab22ded17f6d3f06c345643ad81",
+  "result": "37fe3eeab6df97f81eec8c1a594aa513899f84562f3c85d7046cdfc0610ce4b6",
+  "ops": [
+   [
+    0,
+    640
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    641,
+    697
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    698,
+    1004
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_ugarit_region.txt",
+  "source": "BAR",
+  "original": "093bd81fe45f260b0f10c9df09e0a8aa8b2374543c777df04ae43e9a716e7311",
+  "result": "8ade5c66770cbd0760114d264b15c936b2653a3492939101afff5bcc351e9aac",
+  "ops": [
+   [
+    0,
+    108
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    109,
+    124
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    125,
+    127
+   ],
+   "CQlhbW91bnQ9MTANCg==",
+   [
+    128,
+    133
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    133,
+    313
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    314,
+    466
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    467,
+    474
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    474,
+    820
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_upper_upper_egypt_region.txt",
+  "source": "BAR",
+  "original": "2b004ac85017ac4a7911dc1899037d8f05eba64a27e9db9d8858d9e5e12879b7",
+  "result": "e172959bda5674b841250fdf8bcbd042ec7758e38b6bec9978a34a22bf26506f",
+  "ops": [
+   [
+    0,
+    316
+   ],
+   "CQlhbW91bnQ9MTANCg==",
+   [
+    317,
+    328
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    328,
+    1890
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_warmala_region.txt",
+  "source": "BAR",
+  "original": "10877ba771d13e7e5c9e4a3b17dfc5b7c287799cdbb857bd98cf0bbe3fbacbcd",
+  "result": "207795bb518ae9124d1c6e58e7314d7630a84a62e5b72e6a0342f89b7926b1cc",
+  "ops": [
+   [
+    0,
+    143
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    144,
+    165
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    166,
+    184
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    185,
+    254
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    255,
+    535
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    536,
+    573
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    574,
+    914
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    915,
+    1054
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    1055,
+    1134
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_west_kizzuwatna_region.txt",
+  "source": "BAR",
+  "original": "2ce329fdc35ca43c80264dd2b495b329caea553d4991e81075767c1274eb68ac",
+  "result": "aafcf22fb702dc4998a4dd2e9d236ccd2bfe4351c7ae33f160378010f5d1f88b",
+  "ops": [
+   [
+    0,
+    47
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    48,
+    114
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    115,
+    357
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    358,
+    427
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    428,
+    1228
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_west_peloponessos_region.txt",
+  "source": "BAR",
+  "original": "8d41c790b875f4234ea522bb7b80f72f6406a3a80ce45000e025e7944d49f628",
+  "result": "378751b3f859f759d3469fd824d900080cd03c8594c5dfded8985758676148cf",
+  "ops": [
+   [
+    0,
+    9
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    10,
+    209
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    210,
+    260
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    261,
+    330
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    331,
+    349
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    350,
+    352
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    353,
+    358
+   ],
+   "DQoJbm9ibGVzPXsgYW1vdW50PTEgfQ0K",
+   [
+    358,
+    547
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    548,
+    585
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    586,
+    623
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    624,
+    690
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    691,
+    722
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    723,
+    757
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    758,
+    1313
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_west_taurus_region.txt",
+  "source": "BAR",
+  "original": "955f7c4da9df0537af7718321daf2898948de39716c195ac1a9fcd40d0d4d081",
+  "result": "ce127869cdae9540cae369bbe1f01b76c3ea22375f42d08348721c8a84a23d99",
+  "ops": [
+   [
+    0,
+    411
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    412,
+    676
+   ],
+   "CQlhbW91bnQ9Ng0K",
+   [
+    677,
+    759
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    760,
+    794
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    795,
+    1008
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    1009,
+    1139
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    1140,
+    1235
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    1236,
+    1270
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    1271,
+    1312
+   ]
+  ]
+ },
+ {
+  "path": "setup/provinces/00_wilusa_region.txt",
+  "source": "BAR",
+  "original": "8350ff9bb3bd3442c52b7f4c05d86204ce8181e6bed4387dc78313d8be2b3271",
+  "result": "cff8d23f46fb5c009f1ac728a105b3bf640e2880df4f688932bcf2eadbb81ccf",
+  "ops": [
+   [
+    0,
+    114
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    115,
+    210
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    211,
+    430
+   ],
+   "CQlhbW91bnQ9NA0K",
+   [
+    431,
+    465
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    466,
+    487
+   ],
+   "CQlhbW91bnQ9NQ0K",
+   [
+    488,
+    574
+   ],
+   "CQlhbW91bnQ9Mw0K",
+   [
+    575,
+    948
+   ]
+  ]
+ }
+]
